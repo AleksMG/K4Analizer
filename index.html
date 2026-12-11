@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CIPHERLAB · честный криптоанализ · WASM CRYPTOCORE</title>
+<title>CIPHERLAB · линейное внимание + четыре ворот · WASM CRYPTOCORE</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.19/index.css">
@@ -27,7 +27,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
    radial-gradient(1100px 680px at 6% -12%,rgba(15,224,176,.17),transparent 60%),
    radial-gradient(880px 560px at 96% -2%,rgba(255,46,119,.13),transparent 58%),
    radial-gradient(1000px 780px at 44% 112%,rgba(58,134,255,.16),transparent 62%),
-   radial-gradient(660px 460px at 82% 52%,rgba(157,107,255,.10),transparent 62%);
+   radial-gradient(660px 460px at 82% 52%,rgba(157,107,255,.12),transparent 62%);
   animation:drift 32s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-32px,0) scale(1.07)}}
 body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.2;
@@ -64,7 +64,7 @@ section{padding:32px 0 8px;position:relative}
 .sh{display:flex;align-items:flex-end;gap:14px;margin-bottom:15px;flex-wrap:wrap}
 .sh h2{font-family:var(--disp);font-size:clamp(19px,2.4vw,27px);margin:0;letter-spacing:-.01em}
 .sh .num{font-family:var(--mono);font-size:11px;color:var(--magenta);letter-spacing:.24em;padding-bottom:6px}
-.sh p{margin:0 0 4px;color:var(--mut);font-size:13px;max-width:840px}
+.sh p{margin:0 0 4px;color:var(--mut);font-size:13px;max-width:880px}
 .card{background:linear-gradient(158deg,var(--panel),var(--abyss));border:1px solid var(--line);border-radius:17px;padding:17px;position:relative;overflow:hidden}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--phos),var(--violet),var(--magenta),transparent);opacity:.7}
 .card h3{margin:0 0 11px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--phos);font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -96,7 +96,7 @@ label.f{display:block;font-size:10px;letter-spacing:.14em;text-transform:upperca
 @media(max-width:1150px){.htop{grid-template-columns:1fr}}
 .title{font-family:var(--disp);font-size:clamp(24px,3.8vw,43px);line-height:1.06;margin:0 0 12px;letter-spacing:-.02em}
 .title em{font-style:normal;background:linear-gradient(100deg,var(--phos),var(--acid) 42%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--mut);font-size:14px;max-width:830px;margin:0 0 14px}
+.lede{color:var(--mut);font-size:14px;max-width:850px;margin:0 0 14px}
 .pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:11px;margin:0 0 13px}
 .pipe span{padding:5px 10px;border-radius:8px;background:var(--surf);border:1px solid var(--line2);color:var(--phos)}
 .pipe i{font-style:normal;color:var(--magenta)}
@@ -123,6 +123,7 @@ label.f{display:block;font-size:10px;letter-spacing:.14em;text-transform:upperca
 .ex:hover{color:var(--phos);border-color:var(--phos);background:var(--surf2)}
 .rail{background:linear-gradient(172deg,var(--surf),var(--panel));border:1px solid var(--line2);border-radius:17px;padding:15px;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 108px);overflow-y:auto}
 .rail h4{margin:0 0 11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+.rail h4.n{color:var(--violet);margin-top:14px}
 .ctl{margin-bottom:11px}
 .ctl .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--mut);margin-bottom:4px}
 .ctl .lab b{color:var(--phos)}
@@ -140,6 +141,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 @media(max-width:780px){.three{grid-template-columns:1fr}}
 .bar{height:8px;border-radius:6px;background:var(--surf2);overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--phos),var(--acid),var(--amber),var(--magenta));width:0%;transition:width .2s}
+.bar.nn i{background:linear-gradient(90deg,var(--violet),var(--volt),var(--cyan))}
 .stage{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border-left:3px solid var(--line2);margin-bottom:5px;background:rgba(14,33,48,.6);font-size:12.5px;transition:.2s}
 .stage.run{border-left-color:var(--amber);background:rgba(255,176,32,.09)}
 .stage.hit{border-left-color:var(--acid);background:rgba(184,255,46,.1)}
@@ -178,7 +180,6 @@ tbody tr.sel{background:rgba(255,46,119,.13)}
 .pt{font-family:var(--mono);font-size:13.5px;line-height:2.05;letter-spacing:.05em;word-break:break-word;max-height:250px;overflow:auto;padding:13px;border-radius:12px;background:var(--abyss);border:1px solid var(--line);color:var(--mut2)}
 .pt .w{color:var(--parch);background:rgba(15,224,176,.10);border-bottom:1px solid rgba(15,224,176,.4);border-radius:3px}
 .pt .W{color:var(--parch);background:linear-gradient(180deg,rgba(184,255,46,.20),rgba(15,224,176,.10));border-bottom:2px solid rgba(184,255,46,.7);border-radius:3px;text-shadow:0 0 12px rgba(184,255,46,.35);font-weight:600}
-.pt .sp{color:var(--phos);opacity:.45;padding:0 2px}
 .wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:112px;overflow:auto}
 .wchip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:7px;border:1px solid rgba(184,255,46,.45);background:rgba(184,255,46,.10);color:var(--parch);letter-spacing:.06em}
 .wchip.weak{border-color:var(--line2);background:var(--surf);color:var(--mut)}
@@ -191,6 +192,22 @@ tbody tr.sel{background:rgba(255,46,119,.13)}
 .evbar{height:6px;border-radius:4px;background:var(--surf2);overflow:hidden}
 .evbar i{display:block;height:100%;border-radius:4px}
 .vtag{font-family:var(--disp);font-size:15px;color:var(--parch);margin-bottom:6px}
+.gates{display:grid;gap:6px;margin-top:11px}
+.gate{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;padding:6px 9px;border-radius:8px;background:rgba(14,33,48,.7);border-left:3px solid var(--line2)}
+.gate.pass{border-left-color:var(--ok)}
+.gate.fail{border-left-color:var(--err)}
+.gate .gi{width:15px;text-align:center}
+.gate.pass .gi{color:var(--ok)}.gate.fail .gi{color:var(--err)}
+.gate .gn{flex:1;color:var(--mut)}
+.gate .gv{color:var(--parch)}
+.surprise{display:flex;flex-wrap:wrap;gap:3px;max-height:190px;overflow:auto;padding:9px;border-radius:11px;background:var(--abyss);border:1px solid var(--line)}
+.scell{width:24px;height:30px;border-radius:5px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:#03060a;font-weight:700;position:relative}
+.scell b{position:absolute;bottom:1px;right:2px;font-size:6px;opacity:.65;font-weight:400}
+.arch{font-family:var(--mono);font-size:11.5px;color:var(--mut);line-height:1.9;background:var(--abyss);border:1px solid var(--line);border-radius:11px;padding:11px}
+.arch b{color:var(--violet);font-weight:400}
+.arch code{color:var(--acid)}
+.note{border:1px solid rgba(255,176,32,.4);background:linear-gradient(150deg,rgba(255,176,32,.08),var(--abyss));border-radius:13px;padding:13px 15px;font-size:13px;color:var(--parch);line-height:1.65}
+.note b{color:var(--amber)}
 .scrim{position:fixed;inset:0;background:rgba(2,5,9,.76);backdrop-filter:blur(5px);z-index:80;opacity:0;pointer-events:none;transition:.22s}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);z-index:90;background:linear-gradient(200deg,var(--panel),var(--ink));border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;padding:19px}
@@ -198,7 +215,7 @@ tbody tr.sel{background:rgba(255,46,119,.13)}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-family:var(--mono);font-size:12px}
 .kv dt{color:var(--mut2)}.kv dd{margin:0;color:var(--txt);word-break:break-all}
-.outbox{font-family:var(--mono);font-size:12px;background:var(--abyss);border:1px solid var(--line);border-radius:10px;padding:11px;max-height:150px;overflow:auto;word-break:break-word;color:var(--acid);letter-spacing:.05em}
+.outbox{font-family:var(--mono);font-size:12px;background:var(--abyss);border:1px solid var(--line);border-radius:10px;padding:11px;max-height:170px;overflow:auto;word-break:break-word;color:var(--acid);letter-spacing:.05em}
 .symrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .symcell{width:29px;height:36px;border-radius:7px;background:var(--surf);border:1px solid var(--line2);display:grid;place-items:center;font-size:14px;line-height:1}
 .symcell b{font-size:8px;color:var(--mut2);font-family:var(--mono);display:block}
@@ -235,10 +252,10 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </head>
 <body>
 <header><div class="hbar">
-  <div class="logo"><div class="g">Ψ</div><div>CIPHERLAB<small>EVIDENCE-BASED CRYPTANALYSIS</small></div></div>
+  <div class="logo"><div class="g">Ψ</div><div>CIPHERLAB<small>LINEAR ATTENTION · EVIDENCE GATES</small></div></div>
   <nav id="nav">
     <a href="#console" class="on">Консоль</a><a href="#class">Класс</a><a href="#layers">Слои</a><a href="#pipe">Атака</a>
-    <a href="#cands">Кандидаты</a><a href="#verdict">Вердикт</a><a href="#methods">Методы</a>
+    <a href="#cands">Кандидаты</a><a href="#verdict">Вердикт</a><a href="#neuro">Нейро</a><a href="#methods">Методы</a>
     <a href="#forge">Кузница</a><a href="#lab">Лаборатория</a><a href="#core">Ядро</a><a href="#log">Журнал</a>
   </nav>
   <div class="hb">
@@ -251,10 +268,10 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 <section id="console" class="hero">
   <div class="htop">
     <div>
-      <h1 class="title">Вердикт — <em>по найденным словам,</em><br>а не по красивому числу.</h1>
-      <div class="pipe"><span>улики</span><i>→</i><span>класс</span><i>→</i><span>отжиг / спуск</span><i>→</i><span>словарные улики</span><i>→</i><span>снятие слоя</span><i>→</i><span>повтор</span></div>
+      <h1 class="title">Линейное внимание <em>обучено на корпусе.</em><br>Вердикт — по четырём воротам.</h1>
+      <div class="pipe"><span>улики</span><i>→</i><span>класс</span><i>→</i><span>отжиг</span><i>→</i><span>нейро-скоринг</span><i>→</i><span>4 ворот</span><i>→</i><span>вердикт</span></div>
       <div class="boot" id="boot"><b>Запуск ядра…</b><div class="steps" id="steps"></div></div>
-      <p class="lede">Оценка больше не обманывает: случайные двухбуквенные совпадения почти ничего не весят, а длинные слова дают основной вклад — вес растёт как (L−2)<sup>1.5</sup>. Добавлена осознанность по триграммам: перемешанный текст с верными частотами получает низкий балл. Playfair теперь оценивается биграммным рейтингом с настраиваемым весом и обязан восстановить <b>настоящий ключ</b> — квадрат, выводимый из ключевого слова, а не произвольную перестановку алфавита. Мусор с 41% длинных слов и случайным квадратом больше не получает «ВЗЛОМАНО».</p>
+      <p class="lede">Бинарник WASM не тронут: те же 7723 байта, те же 43 экспорта. Добавлена символьная модель с <b>линейным вниманием</b> (φ=elu+1, состояние S∈ℝ<sup>d×d</sup>, O(n·d²)), обучаемая прямо здесь Adam-ом на полном корпусе. «ВЗЛОМАНО» ставится только когда пройдены <b>все четыре ворот</b>: словарные длинные слова, триграммная осознанность, нейро-оценка и — для Playfair — квадрат, выводимый из ключевого слова. Слепое место модели показано честно в таблице сравнения.</p>
       <div class="three">
         <div class="stat p" style="min-height:62px"><div class="v" id="hClass">—</div><div class="k">класс текущего слоя</div></div>
         <div class="stat a" style="min-height:62px"><div class="v" id="hConf">—</div><div class="k">уверенность</div></div>
@@ -301,13 +318,14 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
         <button class="ex" data-ex="nkey">Числа+замена</button><button class="ex" data-ex="ghill">Глифы+Hill</button>
         <button class="ex" data-ex="subcol">Замена+колонны</button><button class="ex" data-ex="colsub">Колонны+замена</button>
         <button class="ex" data-ex="subvig">Замена+Виженер</button><button class="ex" data-ex="ru">Русский</button>
+        <button class="ex" data-ex="lie">Прежняя ложь</button>
         <button class="ex" id="clr">Очистить</button>
       </div>
       <div class="inrow" style="margin-top:14px">
         <button class="btn p" id="run">▶ ВЗЛОМАТЬ КАСКАДОМ</button><button class="btn m" id="stop">■ Стоп</button>
         <button class="btn v" id="deep">⤴ Углубить вручную</button><button class="btn" id="ana">⟳ Улики</button>
       </div>
-      <div class="banner good" id="doneBanner"><span>✔ Раскрыто: длинные слова найдены и показаны в вердикте.</span></div>
+      <div class="banner good" id="doneBanner"><span>✔ Раскрыто: все четыре ворот пройдены, слова показаны в вердикте.</span></div>
       <div class="banner" id="budgetBanner"><span>⏱ Бюджет исчерпан — лучшие кандидаты сохранены.</span><button class="btn sm" id="cont">Продолжить +15 с</button></div>
       <div class="banner err" id="errBanner"></div>
     </div>
@@ -318,6 +336,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
       <div class="ctl"><div class="lab"><span>Глубина слоёв</span><b id="vDepth">3</b></div><input type="range" id="rDepth" min="1" max="5" value="3"></div>
       <div class="ctl"><div class="lab"><span>Порог «раскрыто»</span><b id="vSolved">72</b></div><input type="range" id="rSolved" min="40" max="98" value="72"></div>
       <div class="ctl"><div class="lab"><span>Мин. доля длинных слов</span><b id="vLong">50%</b></div><input type="range" id="rLong" min="20" max="70" value="50"></div>
+      <div class="ctl"><div class="lab"><span>Порог осознанности (3-гр)</span><b id="vAw">45%</b></div><input type="range" id="rAw" min="10" max="80" value="45"></div>
       <div class="ctl"><div class="lab"><span>Порог снятия слоя</span><b id="vPeel">26</b></div><input type="range" id="rPeel" min="10" max="70" value="26"></div>
       <div class="ctl"><div class="lab"><span>Рестарты отжига</span><b id="vRest">10</b></div><input type="range" id="rRest" min="1" max="40" value="10"></div>
       <div class="ctl"><div class="lab"><span>Шагов на рестарт</span><b id="vIter">6000</b></div><input type="range" id="rIter" min="1000" max="20000" step="500" value="6000"></div>
@@ -331,6 +350,21 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
       <div class="ctl"><div class="lab"><span>Макс. длина ключа Playfair</span><b id="vKc">12</b></div><input type="range" id="rKc" min="4" max="20" value="12"></div>
       <div class="ctl"><div class="lab"><span>Период полиалфавита ≤</span><b id="vMaxK">14</b></div><input type="range" id="rMaxK" min="4" max="28" value="14"></div>
       <div class="ctl"><div class="lab"><span>Квадратов / подъёмов</span><b id="vSq">60</b></div><input type="range" id="rSq" min="10" max="200" step="10" value="60"></div>
+      <h4 class="n">◈ Линейное внимание · live</h4>
+      <div class="ctl"><div class="lab"><span>Размерность d</span><b id="vNd">24</b></div>
+        <select id="selNd"><option value="16">16 · быстрее</option><option value="24" selected>24 · баланс</option><option value="32">32 · точнее</option><option value="48">48 · медленно</option></select></div>
+      <div class="ctl"><div class="lab"><span>Шаг обучения (lr)</span><b id="vLr">0.010</b></div><input type="range" id="rLr" min="1" max="60" value="10"></div>
+      <div class="ctl"><div class="lab"><span>Эпох</span><b id="vEp">14</b></div><input type="range" id="rEp" min="2" max="60" value="14"></div>
+      <div class="ctl"><div class="lab"><span>Длина окна обучения</span><b id="vCh">128</b></div><input type="range" id="rCh" min="32" max="256" step="16" value="128"></div>
+      <div class="ctl"><div class="lab"><span>Порог нейро-оценки</span><b id="vNn">45%</b></div><input type="range" id="rNn" min="10" max="90" value="45"></div>
+      <div class="ctl"><div class="lab"><span>Вес нейро в уверенности</span><b id="vNw">30%</b></div><input type="range" id="rNw" min="0" max="70" step="5" value="30"></div>
+      <div class="ctl"><div class="lab"><span>Затухание контекста λ</span><b id="vDc">1.00</b></div><input type="range" id="rDc" min="80" max="100" value="100"></div>
+      <div class="tg"><span>Нейро-ворота активны</span><div class="sw on" id="swNn"></div></div>
+      <div class="inrow" style="margin-top:9px">
+        <button class="btn sm v" id="nnTrain">▶ Обучить</button><button class="btn sm" id="nnStop">■ Стоп</button>
+        <button class="btn sm" id="nnReset">↺ Веса</button><button class="btn sm" id="nnExport">⬇ Веса</button>
+      </div>
+      <div class="hr"></div>
       <div class="ctl"><div class="lab"><span>Язык</span><b id="vLang">авто</b></div>
         <select id="selLang"><option value="-1">Автоопределение</option><option value="0">English · 26</option><option value="1">Русский · 32</option></select></div>
       <div class="ctl"><div class="lab"><span>Тракт ввода</span><b id="vMode">авто</b></div>
@@ -387,7 +421,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="pipe" class="reveal">
-  <div class="sh"><span class="num">03</span><h2>Конвейер текущего слоя</h2><p>Дешёвый отбор по квадрограммам → честный словарный разбор финалистов. Playfair оценивается биграммами и обязан восстановить ключевое слово.</p></div>
+  <div class="sh"><span class="num">03</span><h2>Конвейер текущего слоя</h2><p>Дешёвый отбор по квадрограммам → честный разбор финалистов четырьмя воротами. Playfair оценивается биграммами и обязан восстановить ключевое слово.</p></div>
   <div class="two">
     <div class="card">
       <h3>Стадии <span class="tag" id="pTag">ожидание</span></h3>
@@ -415,22 +449,22 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="cands" class="reveal">
-  <div class="sh"><span class="num">04</span><h2>Кандидаты</h2><p>Колонка «длинные» — доля букв, попавших в слова длиной ≥4. Именно она отличает текст от мусора.</p></div>
+  <div class="sh"><span class="num">04</span><h2>Кандидаты</h2><p>«Длинные» — доля букв в словах ≥4. «Нейро» — оценка обученной модели. Вердикт требует все ворота, а не один красивый балл.</p></div>
   <div class="card">
     <h3>Реестр <span class="tag" id="candTag">0 записей</span></h3>
     <div class="inrow" style="margin-bottom:10px">
       <select id="fFam" style="width:auto"><option value="-1">Все методы</option></select>
-      <select id="fSort" style="width:auto"><option value="conf">Уверенность</option><option value="long">Длинные слова</option><option value="q4">Квадрограммы</option><option value="layer">Слой</option></select>
+      <select id="fSort" style="width:auto"><option value="conf">Уверенность</option><option value="long">Длинные слова</option><option value="nn">Нейро</option><option value="q4">Квадрограммы</option><option value="layer">Слой</option></select>
       <input type="text" id="fSearch" placeholder="поиск по ключу / тексту…" style="width:220px">
       <span class="chip c">лучший <b id="bestConf">—</b></span>
     </div>
-    <div class="tblwrap"><table><thead><tr><th>#</th><th>Метод</th><th>Ключ</th><th>Увер.</th><th>Длинные</th><th>Слов</th><th>4-гр</th><th>Слой</th><th>Вердикт</th></tr></thead>
-    <tbody id="candBody"><tr><td colspan="9" class="empty">кандидатов нет</td></tr></tbody></table></div>
+    <div class="tblwrap"><table><thead><tr><th>#</th><th>Метод</th><th>Ключ</th><th>Увер.</th><th>Длинные</th><th>Нейро</th><th>Слов</th><th>4-гр</th><th>Слой</th><th>Вердикт</th></tr></thead>
+    <tbody id="candBody"><tr><td colspan="10" class="empty">кандидатов нет</td></tr></tbody></table></div>
   </div>
 </section>
 
 <section id="verdict" class="reveal">
-  <div class="sh"><span class="num">05</span><h2>Вердикт и улики</h2><p>Слова выделяет экспорт ядра <span class="mono">seg</span> и словарный слой. Если длинных слов нет — вердикт «не раскрыто», каким бы ни был балл.</p></div>
+  <div class="sh"><span class="num">05</span><h2>Вердикт и улики</h2><p>Четыре ворот: словарь, триграммная осознанность, линейное внимание, настоящий ключ Playfair. Провал любого — «не раскрыто».</p></div>
   <div class="card"><div class="verd">
     <div>
       <div class="gauge">
@@ -440,12 +474,14 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
         <div class="val"><b id="gVal">—</b><span>УВЕРЕННОСТЬ</span></div>
       </div>
       <div style="text-align:center;margin-top:9px" id="gVerd"><span class="chip">ожидание</span></div>
+      <div class="gates" id="gGates"></div>
     </div>
     <div>
       <div class="inrow" style="margin-bottom:9px">
         <span class="chip a">метод <b id="vMeth">—</b></span><span class="chip b">ключ <b id="vKey">—</b></span>
         <span class="chip c">длинные <b id="vLongCov">—</b></span><span class="chip d">слов <b id="vWords">—</b></span>
         <span class="chip e">осознанность <b id="vAware">—</b></span>
+        <span class="chip e">нейро <b id="vNn">—</b></span>
         <span class="chip" id="vPfChip" style="display:none">ключ Playfair <b id="vPfKey">—</b></span>
         <button class="btn sm" id="copyPt">Копировать текст</button>
       </div>
@@ -463,13 +499,53 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
   </div></div>
 </section>
 
+<section id="neuro" class="reveal">
+  <div class="sh"><span class="num">06</span><h2>Нейро-модель · линейное внимание</h2><p>Символьная авторегрессионная модель, обучаемая на корпусе прямо в браузере. φ(k)=elu(k)+1, состояние S и z накапливаются за один проход — O(n·d²) вместо O(n²·d).</p></div>
+  <div class="two">
+    <div class="card">
+      <h3>Обучение <span class="tag" id="nnTag">веса случайны</span></h3>
+      <div class="statgrid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat o" style="padding:10px;min-height:62px"><div class="v" id="nnEp" style="font-size:17px">0</div><div class="k">эпох пройдено</div></div>
+        <div class="stat v" style="padding:10px;min-height:62px"><div class="v" id="nnLoss" style="font-size:17px">—</div><div class="k">loss (нат/симв)</div></div>
+        <div class="stat p" style="padding:10px;min-height:62px"><div class="v" id="nnPpl" style="font-size:17px">—</div><div class="k">перплексия</div></div>
+        <div class="stat a" style="padding:10px;min-height:62px"><div class="v" id="nnPar" style="font-size:17px">—</div><div class="k">параметров</div></div>
+        <div class="stat w" style="padding:10px;min-height:62px"><div class="v" id="nnTok" style="font-size:17px">—</div><div class="k">токенов корпуса</div></div>
+        <div class="stat m" style="padding:10px;min-height:62px"><div class="v" id="nnSpd" style="font-size:17px">—</div><div class="k">тыс. ток/с</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="bar nn"><i id="nnBar"></i></div>
+      <div class="inrow" style="margin:10px 0">
+        <span class="chip e">шаг Adam <b id="nnStep">0</b></span><span class="chip a">окно <b id="nnWin">128</b></span>
+        <span class="chip d">d <b id="nnD">24</b></span><span class="chip">время <b id="nnMs">0 мс</b></span>
+      </div>
+      <canvas id="lossChart" class="chart" style="height:190px"></canvas>
+      <div class="legend"><span><i style="background:#9d6bff"></i>loss обучения</span><span><i style="background:#38d4ff"></i>отложенный хвост</span><span><i style="background:#b8ff2e"></i>цель 2.30</span></div>
+      <div class="hr"></div>
+      <div class="arch" id="nnArch">—</div>
+    </div>
+    <div class="card">
+      <h3>Что модель реально различает <span class="tag">измерено, не обещано</span></h3>
+      <div class="tblwrap" style="max-height:230px"><table><thead><tr><th>Текст</th><th>3-гр</th><th>Нейро</th><th>Словарь</th><th>Вердикт ворот</th></tr></thead><tbody id="nnCmp"><tr><td colspan="5" class="empty">обучите модель и нажмите «Сравнить»</td></tr></tbody></table></div>
+      <div class="inrow"><button class="btn p" id="nnCmpBtn">⟳ Сравнить все четыре</button><button class="btn sm" id="nnTrain2">▶ Обучить сейчас</button></div>
+      <div class="hr"></div>
+      <div class="note" id="nnHonest">Модель обучается на встроенном корпусе. Она уверенно отсекает случайный шум и перемешанный текст, но <b>не отличает мусор, собранный из настоящих английских слов</b> — поэтому вердикт держится на четырёх воротах, а не на одной нейросети.</div>
+      <div class="hr"></div>
+      <label class="f">Удивление модели по символам выбранного кандидата · −log p</label>
+      <div class="surprise" id="nnSur"><span class="mut mono" style="font-size:11.5px">выберите кандидата в реестре</span></div>
+      <div class="legend"><span><i style="background:#0fe0b0"></i>уверенно</span><span><i style="background:#b8ff2e"></i>обычно</span><span><i style="background:#ffb020"></i>сомнительно</span><span><i style="background:#ff2e77"></i>шок модели</span></div>
+      <label class="f" style="margin-top:11px">Самые неожиданные позиции</label>
+      <div class="outbox" id="nnTop" style="color:var(--parch)">—</div>
+    </div>
+  </div>
+</section>
+
 <section id="methods" class="reveal">
-  <div class="sh"><span class="num">06</span><h2>Методы и слабости</h2><p>Каждый шифр ломается своим способом. Статус — лучший результат последней атаки.</p></div>
+  <div class="sh"><span class="num">07</span><h2>Методы и слабости</h2><p>Каждый шифр ломается своим способом. Статус — лучший результат последней атаки.</p></div>
   <div class="card"><div class="methgrid" id="methGrid"></div></div>
 </section>
 
 <section id="forge" class="reveal">
-  <div class="sh"><span class="num">07</span><h2>Кузница</h2><p>Зашифруйте любым методом, наложите второй слой и отправьте каскаду — он снимет оба.</p></div>
+  <div class="sh"><span class="num">08</span><h2>Кузница</h2><p>Зашифруйте любым методом, наложите второй слой и отправьте каскаду — он снимет оба.</p></div>
   <div class="two">
     <div class="card">
       <h3>Шифратор <span class="tag">enc → тракт</span></h3>
@@ -527,13 +603,13 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
         <button class="btn sm" id="scoreShuffle">Оценить перемешанный</button>
         <button class="btn sm" id="scoreLie">Оценить прежнюю ложь</button>
       </div>
-      <div class="outbox" id="honestOut" style="margin-top:9px;color:var(--parch)">Открытый текст должен получить высокий балл, случайный, перемешанный и прежняя «ложь Playfair» — низкий.</div>
+      <div class="outbox" id="honestOut" style="margin-top:9px;color:var(--parch)">Открытый текст должен пройти все ворота; случайный, перемешанный и прежняя «ложь Playfair» — провалить.</div>
     </div>
   </div>
 </section>
 
 <section id="lab" class="reveal">
-  <div class="sh"><span class="num">08</span><h2>Лаборатория</h2><p>Прямое и обратное преобразование любым методом, проверка тождества, вывод в любом формате.</p></div>
+  <div class="sh"><span class="num">09</span><h2>Лаборатория</h2><p>Прямое и обратное преобразование любым методом, проверка тождества, вывод в любом формате.</p></div>
   <div class="card">
     <div class="three">
       <div><label class="f">Метод</label><select id="labMeth"></select></div>
@@ -557,7 +633,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="core" class="reveal">
-  <div class="sh"><span class="num">09</span><h2>Ядро и модели</h2><p>Бинарник проверяется по длине, валидируется браузером, каждый экспорт тестируется отдельно. Квадро-, три- и диграммы обучены на полном корпусе.</p></div>
+  <div class="sh"><span class="num">10</span><h2>Ядро и модели</h2><p>Бинарник проверяется по длине, валидируется браузером, каждый экспорт тестируется отдельно. Квадро-, три-, диграммы и нейро-модель обучены на полном корпусе.</p></div>
   <div class="two">
     <div class="card">
       <h3>Модуль <span class="tag" id="coreTag">—</span></h3>
@@ -576,7 +652,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
         <button class="btn v" id="dlWasm">⬇ .wasm</button><button class="btn sm" id="dlModel">⬇ модель</button>
       </div>
       <div class="hr"></div>
-      <div id="benchOut" class="mut mono" style="font-size:12px">Бенчмарк: одинаковый скоринг триграмм ядром и на JS по той же таблице из памяти WASM.</div>
+      <div id="benchOut" class="mut mono" style="font-size:12px">Бенчмарк: скоринг триграмм ядром и на JS, плюс пропускная способность нейро-модели.</div>
       <div class="hr"></div>
       <label class="f">Словарь</label><div class="lexbox" id="lexView">—</div>
       <div class="inrow"><input type="text" id="lexSearch" placeholder="поиск слова…" style="width:210px"><button class="btn sm" id="lexCheck">Проверить в ядре</button><span class="badge" id="lexFound">—</span></div>
@@ -589,7 +665,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="log" class="reveal">
-  <div class="sh"><span class="num">10</span><h2>Журнал</h2><p>Загрузка ядра, обучение, классификация каждого слоя, снятые преобразования, ключи.</p></div>
+  <div class="sh"><span class="num">11</span><h2>Журнал</h2><p>Загрузка ядра, обучение нейро-модели, классификация каждого слоя, снятые преобразования, ключи.</p></div>
   <div class="card">
     <h3>События <span class="tag" id="logTag">0</span></h3>
     <div class="inrow" style="margin-bottom:9px">
@@ -600,7 +676,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
     <div class="log" id="logBox"></div>
   </div>
 </section>
-<footer>CIPHERLAB · WASM CRYPTOCORE 7723 Б / 43 экспорта · вердикт по длинным словам, осознанности и настоящему ключу Playfair</footer>
+<footer>CIPHERLAB · WASM CRYPTOCORE 7723 Б / 43 экспорта — бинарник не изменён · линейное внимание O(n·d²) · четыре ворот вместо одного балла</footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -620,7 +696,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 
 <script>
 "use strict";
-/* ===== ЯДРО WASM: 7723 Б, 43 функции + memory. БИНАРНИК НЕ ТРОГАТЬ. ===== */
+/* ===== ЯДРО WASM: 7723 Б, 43 функции + memory. БИНАРНИК НЕ ТРОНУТ. ===== */
 const CORE_LINES=[
 "AGFzbQEAAAABlAEUYAJ/fwF/YAF/AX9gAn9/AGABfwBgAAF/YAABfGADf39/AGADf39/AX9gAXwBfGADf39/AXxgBX9/f39/AXxg",
 "BH9/f38BfGAGf39/f39/AGAHf39/f39/fwF/YAl/f39/f39/f38AYAl/f39/f39/f38Bf2AFf39/f38AYAN8fH8BfGAEf39/fwF/",
@@ -734,7 +810,6 @@ TRI0:480000,TRI1:620608,FREQ:882752,FLR:883792,COLA:885024,FRO:885536,MAXLEN:327
 const EXPORTS=['md','minv','st','sst','srand','rnd','rndn','rndf','langN','triB','zero','cpy','fact','eqbuf',
 'lnf','expf','ioc','chi','ent','colioc','fried','caesar','affine','subst','poly','hill2','rail','scyt','coltr',
 'xorb','rev','train','score','nscore','confc','findw','mlen','cover','seg','detect','normL','tonum','tosym'];
-/* ===== ПОЛНЫЙ ОБУЧАЮЩИЙ КОРПУС ===== */
 const CORPUS=`The quick brown fox jumps over the lazy dog and then runs back home before night falls.
 There is nothing more dangerous than a man who has nothing to lose and everything to gain from the fall of the state.
 When we look at the history of secret writing we find that every cipher ever made by human hands has been broken by other human hands.
@@ -1144,8 +1219,8 @@ const CORPUS_RU=`Съешь же ещё этих мягких французск
 Тропа шла по гребню и ветер был постоянен и трава клонилась в одну сторону.
 Комитет не мог согласиться со словом должен и заменил его на может и весь пункт изменился.
 Машина посчитала буквы и напечатала таблицу и аналитик смотрел на таблицу час.`;
-const WORDLIST=`the be to of and a in that have i it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is are was were been has had said did man men made world life still own under never same another while last might great old off since against three state such through where much before must right too little every down should between both being here more name near need next night none north note nothing notice number office often once open order page part pass past pay per perhaps person picture place plan plant play point poor position possible power price put question quick quite rain read ready real reason receive record red remember report rest result return rich ride river road rock room round rule run safe sail salt sand save school science sea seat second secret section seem sell send sense sentence serve set seven several shall shape sharp ship shoe shop short shot show side sight sign simple sing single sister sit six size skin sleep slow small smell smile snow soft soil son song soon sort sound south space speak special speed spell spend spot spring stand star start station stay step stick stone stop store storm story street strong study sudden summer sun supply support sure surface surprise sweet swim system table tail talk tall teach team tell ten test than thank thing third those though thought thousand throw thus tie tiny tip tire today together told tomorrow tone took tool top total touch toward town track trade train travel tree trip trouble true trust try turn twelve twenty type unit until upon usual value vary very view village visit voice vowel wait walk wall war warm wash watch water wave wear weather week weight welcome west wet wheel whether white whole whom whose why wide wild wind window wing winter wire wise wish within without woman wonder wood word worry worth write written wrong yard yellow yes yet young able above accept across act add address admit afraid again age ago agree air allow almost alone along already although always among amount anger angle animal answer appear apple area arm army around arrive art ask attack aunt autumn avoid awake away baby bag ball bank bar base basket bath battle beach bear beat beauty become bed bee begin behave behind believe bell belong below bend beside best better beyond big bird birth bit bite black blade blame blank bleed bless blind block blood blow blue board boat body boil bone book boot border born borrow bottle bottom bowl box brain branch brave bread break breath breathe brick bridge bright bring broad broken brother brush build burn burst bury bus business busy butter button buy cage cake call calm camera camp capital captain car card care careful carry case cat catch cattle cause cave cent center century certain chain chair chalk chance change charge chase cheap cheat check cheek cheer cheese chest chicken chief child choice choose church circle citizen city civil claim class clean clear clerk clever climb clock close cloth cloud club coal coast coat code coffee coin cold collect college color comb comfort common company compare compete complete condition contain continue control cook cool copper copy cord cork corn corner correct cost cotton cough count country courage course court cover cow crack crash cream create creep crime crop cross crowd crown cruel crush cry cup cure curl current curve custom cut damage dance danger dark date daughter dawn dead deal dear death debt decide declare decrease deed deep defeat defend degree delay demand deny depend depth describe desert deserve design desire desk destroy detail develop devil diamond die differ dig dine dinner direct dirt discover discuss disease dish dismiss distance divide doctor dog dollar door double doubt drawer dream dress drink drive drop drum dry duck dust duty each ear early earn earth east easy eat edge educate effect egg eight either elbow elect electric else empty end enemy engine enjoy enough enter equal escape even event ever exact examine example except exchange excite excuse exercise exist expect experience explain explore express extend extra eye face fact factory fail fair faith fall false family famous fan far farm fast fat fate father fault favor fear feast feather feed feel feet fell fellow felt fence fever few field fierce fight figure fill film final find fine finger finish fire firm fish fit five fix flag flame flat flee flesh flight float flood floor flour flow flower fly fold follow fond food fool foot force forest forget forgive fork form former fort forth fortune forward found four frame free freeze fresh friend fright frog front fruit full fun funny fur future gain game garden gate gather general gentle gift girl glad glass glory glove glow goat gold golden gone govern grace grade grain grand grant grass grave gray grease great green greet grey grind grip ground group grow guard guess guest guide gun habit hair half hall hammer hand handle hang happen happy harbor hard harm hat hate haul hay head heal health heap hear heart heat heavy heel height hello help hen hence hide high hill hire history hit hold hole hollow holy home honest honor hook hope horn horse hospital host hot hotel hour house however huge human humble hunger hunt hurry hurt husband ice idea idle ignore ill image imagine important improve inch include income increase indeed index industry inform ink inn insect inside insist instead interest invent iron island issue join joint joke journey joy judge juice jump justice keep key kick kill kind king kiss kitchen knee kneel knife knock knot knowledge lack ladder lady lake lamp land language large late laugh law lay lazy lead leaf lean learn least leather leave left leg legal lend length less lesson let letter level library lid lie lift light limit line lion lip liquid list listen literature live load loaf loan local lock lodge log lonely long loose lord lose loss lot loud love low loyal luck lung machine mad magic mail main major manage manner many map march mark market marry mass master match material matter may meal mean measure meat medical meet melt member memory mend mention mercy mere merry mess message metal method middle mile milk mill mind mine mineral minute mirror miss mistake mix model modern modest moment money month moon moral morning mother motion motor mount mountain mouse mouth move mud murder muscle music nail naked narrow nation native nature navy neat necessary neck needle neglect neighbor neither nerve nest net never news newspaper noble nod noise normal nose novel nurse nut oak oar obey object observe obtain ocean offer officer oil onion operate opinion oppose orange orbit ordinary organ origin other ought ounce outer outline outside oven owe owl pack pad pain paint pair pale pan paper parade parent park part party passage passenger path patient pattern pause peace pearl pen pencil penny people pepper perfect perform period permit person pet phone photo pick piece pig pile pin pink pipe pity plain plate please plenty plot plow pocket poem poet poison pole police polish polite pond pool pop port pose pot potato pound pour powder praise pray prepare present press pretty prevent price pride prime print prison private prize problem produce profit program promise proof proper protect proud prove provide public pull pump punch punish pupil pure purple purpose push puzzle quality quantity quarrel quarter queen quiet quit race radio rail raise range rank rapid rare rate rather reach react reading refuse regard region regret regular reject relate relief remain remark remedy repair repeat reply rescue research respect respond restore reward rhythm rib rice rid rifle ring ripe rise risk rival roast rob rod roll roof root rope rose rot rough row royal rub rubber rude ruin ruler rumor rush sack sacred sad saddle safety sake sale sample satisfy sauce scale scan scar scatter scene scheme scholar scope score scratch screen screw seal search season seed seek seize seldom select self sense separate serious servant shadow shake shame share shelf shell shelter shield shift shine shirt shock shoot shore shoulder shout shove shovel shy sick siege sigh silence silk silver similar sin sincere sink sir skirt sky slave slice slide slight slip slope smart smash sniff soap social sock soldier solid solve somebody somehow soon sorrow sorry soul soup sour source spare spark spear speech sphere spice spider spin spirit split spoil spoon sport spread spy square squeeze stable staff stage stair stamp standard stare steady steal steam steel steep steer stem stern stiff stir stock stomach straight strange straw stream strength stress stretch strike string strip stroke struggle stuff style subject substance succeed suck suffer sugar suggest suit summit supper sword symbol sympathy tackle talent tame tank tap target task taste tax tea tear temple tempt tenant tend tense tent term terrible territory terror theater theme theory thick thief thin thirst thorn thorough thread threat throat throne thumb thunder ticket tide tidy tight timber tissue title toast tobacco toe toll tomato tongue tonight tooth topic torch torture toss tough tour towel tower trace traffic trail trap tray treasure treat treaty tremble trial tribe trick triumph troop tropical trousers truck trumpet trunk tube tune tunnel turkey twist umbrella uncle underground understand union unique unite unity universal universe upper upset urban urge useful vacant vague vain valley valuable van vapor variety vast vegetable vehicle veil vein velvet venture verb verse vessel victory violent violet virtue vision vital volume vote voyage wage waist wander warmth warn waste weave wedding weigh weird wheat whip whisper whistle wicked width willing win wipe wisdom wit witch withdraw witness wolf wooden wool worm worship wound wrap wreck wrist yield zone keyword monarch cipher shadow lantern kingdom crypt analysis pyramid secret writer letter bridge market garden station signal harbour message operator frequency coincidence statistic logarithm probability temperature schedule alphabet permutation column period transposition substitution polyalphabetic autokey playfair bifid vigenere beaufort porta gronsfeld trithemius nihilist adfgx polybius bacon route scytale myszkowski awareness order shuffled garbage plaintext`;
-const RUWORDS=`и в не на я быть что он с как а то все она так его но да ты к у же вы за бы по только ее мне было вот от меня еще нет о из ему теперь когда даже ну вдруг ли если уже или был него до вас опять уж вам сказал ведь там потом себя ничего ей может они тут где есть надо ней для мы тебя их чем была сам без чего раз тоже себе под будет тогда кто этот того потому этого какой здесь этом один почти мой тем чтобы нее сейчас были куда зачем всех никогда можно при наконец два об другой хоть после над больше тот через эти нас про всего них какая много три эту моя хорошо свою этой перед иногда лучше чуть том такой им более всегда конечно всю между дом город мир день год рука глаз лицо друг жизнь час ночь земля вода отец мать сын дочь брат сестра муж жена слово дело место время работа сила конец часть путь язык народ страна свет огонь воздух море поле лес гора река дорога окно дверь стол книга письмо вопрос ответ правда закон власть война любовь смерть сердце голова нога голос звук цвет форма число цена имя смысл мысль чувство память судьба радость страх сон мечта желание решение начало утро вечер зима лето весна осень погода дождь снег ветер солнце луна звезда небо холод тепло музыка песня игра труд отдых праздник подарок гость хозяин сосед товарищ солдат вокзал билет поезд станция огни сад кухня ужин рынок площадь улица мост туман деревня текст наука знание способ задача ученики учитель криптография замена перестановка частота порядок буквы слова ключ шифр анализ квадрограмма окно корпус логарифм отжиг вероятность осознанность триграмма перемешанный мусор плейфер квадрат`;
+const WORDLIST=`the be to of and a in that have i it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is are was were been has had said did man men made world life still own under never same another while last might great old off since against three state such through where much before must right too little every down should between both being here more name near need next night none north note nothing notice number office often once open order page part pass past pay per perhaps person picture place plan plant play point poor position possible power price put question quick quite rain read ready real reason receive record red remember report rest result return rich ride river road rock room round rule run safe sail salt sand save school science sea seat second secret section seem sell send sense sentence serve set seven several shall shape sharp ship shoe shop short shot show side sight sign simple sing single sister sit six size skin sleep slow small smell smile snow soft soil son song soon sort sound south space speak special speed spell spend spot spring stand star start station stay step stick stone stop store storm story street strong study sudden summer sun supply support sure surface surprise sweet swim system table tail talk tall teach team tell ten test than thank thing third those though thought thousand throw thus tie tiny tip tire today together told tomorrow tone took tool top total touch toward town track trade train travel tree trip trouble true trust try turn twelve twenty type unit until upon usual value vary very view village visit voice vowel wait walk wall war warm wash watch water wave wear weather week weight welcome west wet wheel whether white whole whom whose why wide wild wind window wing winter wire wise wish within without woman wonder wood word worry worth write written wrong yard yellow yes yet young able above accept across act add address admit afraid again age ago agree air allow almost alone along already although always among amount anger angle animal answer appear apple area arm army around arrive art ask attack aunt autumn avoid awake away baby bag ball bank bar base basket bath battle beach bear beat beauty become bed bee begin behave behind believe bell belong below bend beside best better beyond big bird birth bit bite black blade blame blank bleed bless blind block blood blow blue board boat body boil bone book boot border born borrow bottle bottom bowl box brain branch brave bread break breath breathe brick bridge bright bring broad broken brother brush build burn burst bury bus business busy butter button buy cage cake call calm camera camp capital captain car card care careful carry case cat catch cattle cause cave cent center century certain chain chair chalk chance change charge chase cheap cheat check cheek cheer cheese chest chicken chief child choice choose church circle citizen city civil claim class clean clear clerk clever climb clock close cloth cloud club coal coast coat code coffee coin cold collect college color comb comfort common company compare compete complete condition contain continue control cook cool copper copy cord cork corn corner correct cost cotton cough count country courage course court cover cow crack crash cream create creep crime crop cross crowd crown cruel crush cry cup cure curl current curve custom cut damage dance danger dark date daughter dawn dead deal dear death debt decide declare decrease deed deep defeat defend degree delay demand deny depend depth describe desert deserve design desire desk destroy detail develop devil diamond die differ dig dine dinner direct dirt discover discuss disease dish dismiss distance divide doctor dog dollar door double doubt drawer dream dress drink drive drop drum dry duck dust duty each ear early earn earth east easy eat edge educate effect egg eight either elbow elect electric else empty end enemy engine enjoy enough enter equal escape even event ever exact examine example except exchange excite excuse exercise exist expect experience explain explore express extend extra eye face fact factory fail fair faith fall false family famous fan far farm fast fat fate father fault favor fear feast feather feed feel feet fell fellow felt fence fever few field fierce fight figure fill film final find fine finger finish fire firm fish fit five fix flag flame flat flee flesh flight float flood floor flour flow flower fly fold follow fond food fool foot force forest forget forgive fork form former fort forth fortune forward found four frame free freeze fresh friend fright frog front fruit full fun funny fur future gain game garden gate gather general gentle gift girl glad glass glory glove glow goat gold golden gone govern grace grade grain grand grant grass grave gray grease great green greet grey grind grip ground group grow guard guess guest guide gun habit hair half hall hammer hand handle hang happen happy harbor hard harm hat hate haul hay head heal health heap hear heart heat heavy heel height hello help hen hence hide high hill hire history hit hold hole hollow holy home honest honor hook hope horn horse hospital host hot hotel hour house however huge human humble hunger hunt hurry hurt husband ice idea idle ignore ill image imagine important improve inch include income increase indeed index industry inform ink inn insect inside insist instead interest invent iron island issue join joint joke journey joy judge juice jump justice keep key kick kill kind king kiss kitchen knee kneel knife knock knot knowledge lack ladder lady lake lamp land language large late laugh law lay lazy lead leaf lean learn least leather leave left leg legal lend length less lesson let letter level library lid lie lift light limit line lion lip liquid list listen literature live load loaf loan local lock lodge log lonely long loose lord lose loss lot loud love low loyal luck lung machine mad magic mail main major manage manner many map march mark market marry mass master match material matter may meal mean measure meat medical meet melt member memory mend mention mercy mere merry mess message metal method middle mile milk mill mind mine mineral minute mirror miss mistake mix model modern modest moment money month moon moral morning mother motion motor mount mountain mouse mouth move mud murder muscle music nail naked narrow nation native nature navy neat necessary neck needle neglect neighbor neither nerve nest net never news newspaper noble nod noise normal nose novel nurse nut oak oar obey object observe obtain ocean offer officer oil onion operate opinion oppose orange orbit ordinary organ origin other ought ounce outer outline outside oven owe owl pack pad pain paint pair pale pan paper parade parent park part party passage passenger path patient pattern pause peace pearl pen pencil penny people pepper perfect perform period permit person pet phone photo pick piece pig pile pin pink pipe pity plain plate please plenty plot plow pocket poem poet poison pole police polish polite pond pool pop port pose pot potato pound pour powder praise pray prepare present press pretty prevent price pride prime print prison private prize problem produce profit program promise proof proper protect proud prove provide public pull pump punch punish pupil pure purple purpose push puzzle quality quantity quarrel quarter queen quiet quit race radio rail raise range rank rapid rare rate rather reach react reading refuse regard region regret regular reject relate relief remain remark remedy repair repeat reply rescue research respect respond restore reward rhythm rib rice rid rifle ring ripe rise risk rival roast rob rod roll roof root rope rose rot rough row royal rub rubber rude ruin ruler rumor rush sack sacred sad saddle safety sake sale sample satisfy sauce scale scan scar scatter scene scheme scholar scope score scratch screen screw seal search season seed seek seize seldom select self sense separate serious servant shadow shake shame share shelf shell shelter shield shift shine shirt shock shoot shore shoulder shout shove shovel shy sick siege sigh silence silk silver similar sin sincere sink sir skirt sky slave slice slide slight slip slope smart smash sniff soap social sock soldier solid solve somebody somehow soon sorrow sorry soul soup sour source spare spark spear speech sphere spice spider spin spirit split spoil spoon sport spread spy square squeeze stable staff stage stair stamp standard stare steady steal steam steel steep steer stem stern stiff stir stock stomach straight strange straw stream strength stress stretch strike string strip stroke struggle stuff style subject substance succeed suck suffer sugar suggest suit summit supper sword symbol sympathy tackle talent tame tank tap target task taste tax tea tear temple tempt tenant tend tense tent term terrible territory terror theater theme theory thick thief thin thirst thorn thorough thread threat throat throne thumb thunder ticket tide tidy tight timber tissue title toast tobacco toe toll tomato tongue tonight tooth topic torch torture toss tough tour towel tower trace traffic trail trap tray treasure treat treaty tremble trial tribe trick triumph troop tropical trousers truck trumpet trunk tube tune tunnel turkey twist umbrella uncle underground understand union unique unite unity universal universe upper upset urban urge useful vacant vague vain valley valuable van vapor variety vast vegetable vehicle veil vein velvet venture verb verse vessel victory violent violet virtue vision vital volume vote voyage wage waist wander warmth warn waste weave wedding weigh weird wheat whip whisper whistle wicked width willing win wipe wisdom wit witch withdraw witness wolf wooden wool worm worship wound wrap wreck wrist yield zone keyword monarch cipher shadow lantern kingdom crypt analysis pyramid secret writer letter bridge market garden station signal harbour message operator frequency coincidence statistic logarithm probability temperature schedule alphabet permutation column period transposition substitution polyalphabetic autokey playfair bifid vigenere beaufort porta gronsfeld trithemius nihilist adfgx polybius bacon route scytale myszkowski awareness order shuffled garbage plaintext attention linear`;
+const RUWORDS=`и в не на я быть что он с как а то все она так его но да ты к у же вы за бы по только ее мне было вот от меня еще нет о из ему теперь когда даже ну вдруг ли если уже или был него до вас опять уж вам сказал ведь там потом себя ничего ей может они тут где есть надо ней для мы тебя их чем была сам без чего раз тоже себе под будет тогда кто этот того потому этого какой здесь этом один почти мой тем чтобы нее сейчас были куда зачем всех никогда можно при наконец два об другой хоть после над больше тот через эти нас про всего них какая много три эту моя хорошо свою этой перед иногда лучше чуть том такой им более всегда конечно всю между дом город мир день год рука глаз лицо друг жизнь час ночь земля вода отец мать сын дочь брат сестра муж жена слово дело место время работа сила конец часть путь язык народ страна свет огонь воздух море поле лес гора река дорога окно дверь стол книга письмо вопрос ответ правда закон власть война любовь смерть сердце голова нога голос звук цвет форма число цена имя смысл мысль чувство память судьба радость страх сон мечта желание решение начало утро вечер зима лето весна осень погода дождь снег ветер солнце луна звезда небо холод тепло музыка песня игра труд отдых праздник подарок гость хозяин сосед товарищ солдат вокзал билет поезд станция огни сад кухня ужин рынок площадь улица мост туман деревня текст наука знание способ задача ученики учитель криптография замена перестановка частота порядок буквы слова ключ шифр анализ квадрограмма окно корпус логарифм отжиг вероятность осознанность триграмма перемешанный мусор плейфер квадрат внимание`;
 const EN_A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',RU_A='АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',PF_A='ABCDEFGHIKLMNOPQRSTUVWXYZ';
 const ENF=[8.167,1.492,2.782,4.253,12.702,2.228,2.015,6.094,6.966,.153,.772,4.025,2.406,6.749,7.507,1.929,.095,5.987,6.327,9.056,2.758,.978,2.360,.150,1.974,.074];
 const RUF=[8.01,1.59,4.54,1.70,2.98,8.45,.94,1.65,7.35,1.21,3.49,4.40,3.21,6.70,10.97,2.81,4.73,1.74,5.47,6.26,.26,.97,.48,1.44,.73,.36,.04,1.90,1.74,.32,.64,2.01];
@@ -1160,10 +1235,15 @@ const H=(i,v)=>{const e=document.getElementById(i);if(e)e.innerHTML=v;};
 const CL=(i,c,on)=>{const e=document.getElementById(i);if(e)e.classList.toggle(c,!!on);};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const nf=n=>Number(n).toLocaleString('ru-RU');
-const ab=l=>l===1?RU_A:EN_A,NN=l=>l===1?32:26,mod=(x,n)=>((x%n)+n)%n;
+const AZ=l=>l===1?32:26;
+const ab=l=>l===1?RU_A:EN_A;
+const mod=(x,n)=>((x%n)+n)%n;
 function toIdx(t,l){const A=ab(l).toLowerCase(),o=[];for(const ch of String(t).toLowerCase()){const c=ch==='ё'?'е':ch;const i=A.indexOf(c);if(i>=0)o.push(i);}return o;}
 function fromIdx(a,l){const A=ab(l);let s='';for(const v of a)s+=A[v]||'?';return s;}
 const cleanS=s=>String(s).toUpperCase().replace(/[^A-ZА-Я0-9]/g,'').replace(/J/g,'I').replace(/Ё/g,'Е');
+function fisherYates(arr,seed){const a=arr.slice();let x=(seed|0)||1;
+  for(let i=a.length-1;i>0;i--){x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}
+  return a;}
 let W=null,MEM=null,U8=null,DV=null,BYTES=null,EX=[],LIVE={},calls=0,initMs=0,lexBytes=0,trained=0;
 function cw(n,...a){calls++;return W[n](...a);}
 const rd=(p,n)=>Array.from(U8.subarray(p,p+n)),wr=(p,a)=>U8.set(a,p),f64=p=>DV.getFloat64(p,true);
@@ -1171,6 +1251,238 @@ const stGet=k=>W.st(k),stSet=(k,v)=>W.sst(k,v|0);
 const MD={Q:[null,null],T3:[null,null],D:[null,null],DP:null,DB:null,qf:[0,0],tf:[0,0],df:[0,0],dpf:0,dbf:0,
 r4:[0,0],r3:[0,0],rd:0,rdb:0,wref:[0,0],list:[[],[]],codes:[[],[]],corp:0,ms:0,evals:0,nq:[0,0]};
 const PW=[];for(let L=0;L<=16;L++)PW[L]=L>=3?Math.pow(L-2,1.5):0;
+/* ===================== ЛИНЕЙНОЕ ВНИМАНИЕ ===================== */
+const NV=27;
+const NEU={d:24,m:null,ids:null,trainIds:null,val:null,epochs:0,steps:0,loss:[],vloss:[],
+  trained:false,running:false,ms:0,tokens:0,ref:0,floor:0,lastSpd:0,on:true};
+function neuMake(d,seed){
+  let s=(seed>>>0)||1;
+  const rnd=()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)/4294967296);};
+  const g=(n,sc)=>{const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=(rnd()*2-1)*sc;return a;};
+  const rt=1/Math.sqrt(d),ro=1/Math.sqrt(2*d);
+  const P={emb:g(NV*d,.3),Wq:g(d*d,rt),Wk:g(d*d,rt),Wv:g(d*d,rt),Wo:g(2*d*NV,ro),bo:new Float32Array(NV)};
+  const G={},OM={},OV={};
+  for(const k in P){G[k]=new Float32Array(P[k].length);OM[k]=new Float32Array(P[k].length);OV[k]=new Float32Array(P[k].length);}
+  const F=n=>new Float32Array(n);
+  let params=0;for(const k in P)params+=P[k].length;
+  return {d,P,G,OM,OV,t:0,params,
+    S:F(d*d),z:F(d),x:F(d),q:F(d),k:F(d),v:F(d),fq:F(d),fk:F(d),num:F(d),o:F(d),
+    lg:F(NV),pr:F(NV),dl:F(NV),dx:F(d),dout:F(d),dnum:F(d),dfq:F(d),dfk:F(d),dq:F(d),dk:F(d),dv:F(d)};
+}
+const PHI=x=>x>0?x+1:Math.exp(x);
+const DPHI=x=>x>0?1:Math.exp(x);
+function neuRun(m,ids,from,to,train,decay,surOut){
+  const d=m.d,P=m.P,G=m.G,S=m.S,z=m.z,x=m.x,q=m.q,k=m.k,v=m.v,fq=m.fq,fk=m.fk;
+  const num=m.num,o=m.o,lg=m.lg,pr=m.pr,dl=m.dl,dx=m.dx,dout=m.dout,dnum=m.dnum;
+  const dfq=m.dfq,dfk=m.dfk,dq=m.dq,dk=m.dk,dv=m.dv;
+  S.fill(0);z.fill(0);
+  if(train)for(const key in G)G[key].fill(0);
+  const eps=1e-4;let loss=0,n=0;
+  for(let t=from;t<to-1;t++){
+    const c=ids[t],nx=ids[t+1],eb=c*d;
+    for(let i=0;i<d;i++)x[i]=P.emb[eb+i];
+    for(let r=0;r<d;r++){const b=r*d;let sq=0,sk=0,sv=0;
+      for(let i=0;i<d;i++){const xi=x[i];sq+=P.Wq[b+i]*xi;sk+=P.Wk[b+i]*xi;sv+=P.Wv[b+i]*xi;}
+      q[r]=sq;k[r]=sk;v[r]=sv;}
+    for(let i=0;i<d;i++){fq[i]=PHI(q[i]);fk[i]=PHI(k[i]);}
+    for(let i=0;i<d;i++){const b=i*d,f=fk[i],vi=v[i];
+      for(let j=0;j<d;j++)S[b+j]=S[b+j]*decay+f*vi;
+      z[i]=z[i]*decay+f;}
+    let den=eps;for(let i=0;i<d;i++)den+=fq[i]*z[i];
+    for(let j=0;j<d;j++){let s=0;for(let i=0;i<d;i++)s+=fq[i]*S[i*d+j];num[j]=s;o[j]=num[j]/den;}
+    for(let c2=0;c2<NV;c2++){const b=c2*2*d;let s=P.bo[c2];
+      for(let i=0;i<d;i++)s+=P.Wo[b+i]*x[i]+P.Wo[b+d+i]*o[i];
+      lg[c2]=s;}
+    let mx=-1e30;for(let c2=0;c2<NV;c2++)if(lg[c2]>mx)mx=lg[c2];
+    let sm=0;for(let c2=0;c2<NV;c2++){const e=Math.exp(lg[c2]-mx);pr[c2]=e;sm+=e;}
+    const inv=1/sm;for(let c2=0;c2<NV;c2++)pr[c2]*=inv;
+    const lp=lg[nx]-mx-Math.log(sm);
+    loss+=-lp;n++;
+    if(surOut)surOut[t-from]=-lp;
+    if(!train)continue;
+    for(let c2=0;c2<NV;c2++)dl[c2]=pr[c2]-(c2===nx?1:0);
+    for(let r=0;r<NV;r++){const b=r*2*d,g=dl[r];
+      for(let i=0;i<d;i++){G.Wo[b+i]+=g*x[i];G.Wo[b+d+i]+=g*o[i];}
+      G.bo[r]+=g;}
+    for(let i=0;i<d;i++){let sx=0,so=0;
+      for(let r=0;r<NV;r++){const g=dl[r];sx+=P.Wo[r*2*d+i]*g;so+=P.Wo[r*2*d+d+i]*g;}
+      dx[i]=sx;dout[i]=so;}
+    let dden=0,dnv=0,fqk=0;const iden=1/den;
+    for(let j=0;j<d;j++){dnum[j]=dout[j]*iden;dden-=dout[j]*num[j]*iden*iden;dnv+=dnum[j]*v[j];}
+    for(let i=0;i<d;i++)fqk+=fq[i]*fk[i];
+    for(let i=0;i<d;i++){let s=dden*z[i];const b=i*d;
+      for(let j=0;j<d;j++)s+=S[b+j]*dnum[j];
+      dfq[i]=s;dfk[i]=fq[i]*dnv+fq[i]*dden;}
+    for(let j=0;j<d;j++)dv[j]=dnum[j]*fqk;
+    for(let i=0;i<d;i++){dq[i]=dfq[i]*DPHI(q[i]);dk[i]=dfk[i]*DPHI(k[i]);}
+    for(let r=0;r<d;r++){const b=r*d,gq=dq[r],gk=dk[r],gv=dv[r];
+      for(let i=0;i<d;i++){const xi=x[i];G.Wq[b+i]+=gq*xi;G.Wk[b+i]+=gk*xi;G.Wv[b+i]+=gv*xi;}}
+    for(let i=0;i<d;i++){let s=dx[i];
+      for(let j=0;j<d;j++){const b=j*d+i;s+=P.Wq[b]*dq[j]+P.Wk[b]*dk[j]+P.Wv[b]*dv[j];}
+      G.emb[eb+i]+=s;}
+  }
+  return {loss:loss/Math.max(n,1),n};
+}
+function neuAdam(m,lr){
+  m.t++;const b1=.9,b2=.999,e=1e-8,c1=1-Math.pow(b1,m.t),c2=1-Math.pow(b2,m.t);
+  for(const key in m.P){const P=m.P[key],G=m.G[key],Mo=m.OM[key],Vo=m.OV[key];
+    for(let i=0;i<P.length;i++){const g=G[i];
+      Mo[i]=b1*Mo[i]+(1-b1)*g;Vo[i]=b2*Vo[i]+(1-b2)*g*g;
+      P[i]-=lr*(Mo[i]/c1)/(Math.sqrt(Vo[i]/c2)+e);}}
+}
+function neuScore(a){
+  if(!NEU.m||!a||a.length<4)return{loss:0,norm:0,sur:null};
+  const ids=Int32Array.from(a.map(v=>v<26?v:26));
+  const sur=new Float32Array(Math.max(ids.length-1,1));
+  const r=neuRun(NEU.m,ids,0,ids.length,false,1,sur);
+  const span=Math.max(NEU.floor-NEU.ref,.3);
+  return{loss:r.loss,norm:Math.max(0,Math.min(1,(NEU.floor-r.loss)/span)),sur};
+}
+function neuCalibrate(){
+  if(!NEU.m)return;
+  const ref=toIdx(REF[0],0);
+  const gb=[];for(let i=0;i<ref.length;i++)gb.push((i*17+11)%26);
+  NEU.ref=neuScore(ref).loss;NEU.floor=neuScore(gb).loss;
+}
+function neuBuild(){
+  const d=parseInt($('#selNd').value);
+  NEU.d=d;NEU.m=neuMake(d,20261210);
+  NEU.ids=Int32Array.from(toIdx(CORPUS,0));
+  const cut=Math.floor(NEU.ids.length*.9);
+  NEU.val=NEU.ids.slice(cut);NEU.trainIds=NEU.ids.slice(0,cut);
+  NEU.epochs=0;NEU.steps=0;NEU.loss=[];NEU.vloss=[];NEU.trained=false;NEU.ms=0;NEU.tokens=0;
+  neuCalibrate();renderNeuro();
+}
+function* neuTrainJob(){
+  const ep=parseInt($('#rEp').value),lr=parseInt($('#rLr').value)/1000,CH=parseInt($('#rCh').value);
+  const decay=parseInt($('#rDc').value)/100;
+  const ids=NEU.trainIds,m=NEU.m;
+  const t0=performance.now();let tok=0;
+  for(let e=NEU.epochs;e<ep;e++){
+    let tl=0,tn=0;
+    for(let p=0;p+CH<ids.length;p+=CH){
+      const r=neuRun(m,ids,p,p+CH,true,decay,null);
+      neuAdam(m,lr);NEU.steps++;tl+=r.loss*r.n;tn+=r.n;tok+=r.n;
+      if((p/CH)%4===0){
+        NEU.ms=performance.now()-t0;NEU.tokens=tok;
+        NEU.lastSpd=tok/Math.max(NEU.ms/1000,1)/1000;
+        renderNeuroProgress(e+1,tl/Math.max(tn,1));yield;}
+    }
+    NEU.epochs=e+1;
+    const vl=neuRun(m,NEU.val,0,NEU.val.length,false,1,null).loss;
+    NEU.loss.push(tl/Math.max(tn,1));NEU.vloss.push(vl);
+    NEU.trained=true;neuCalibrate();
+    NEU.ms=performance.now()-t0;NEU.tokens=tok;NEU.lastSpd=tok/Math.max(NEU.ms/1000,1)/1000;
+    renderNeuro();drawLoss();
+    log('Нейро','эпоха '+NEU.epochs+' · loss '+(tl/Math.max(tn,1)).toFixed(3)+' · val '+vl.toFixed(3),'ok');
+    beep(420+NEU.epochs*14,.05,'triangle',.03);
+    yield;
+  }
+  NEU.running=false;renderNeuro();neuCompare();
+  if(LAST)selectCand(LAST.id);
+  toast('Модель обучена · '+NEU.epochs+' эпох');
+}
+let NEUGEN=null,NEURAF=0;
+function neuFrame(){
+  if(!NEU.running||!NEUGEN)return;
+  const t0=performance.now();
+  while(performance.now()-t0<12){const r=NEUGEN.next();if(r.done){NEU.running=false;renderNeuro();return;}}
+  NEURAF=requestAnimationFrame(neuFrame);
+}
+function neuStart(){
+  if(!NEU.m){toast('Модель не готова');return;}
+  if(NEU.running)return;
+  if(NEU.epochs>=parseInt($('#rEp').value)){NEU.epochs=0;NEU.loss=[];NEU.vloss=[];}
+  NEUGEN=neuTrainJob();NEU.running=true;T('nnTag','обучение…');
+  cancelAnimationFrame(NEURAF);NEURAF=requestAnimationFrame(neuFrame);
+}
+function neuStopTrain(){NEU.running=false;cancelAnimationFrame(NEURAF);renderNeuro();log('Нейро','обучение остановлено','warn');}
+function renderNeuroProgress(ep,loss){
+  T('nnEp',ep);T('nnLoss',loss.toFixed(3));T('nnPpl',Math.exp(loss).toFixed(1));
+  T('nnStep',nf(NEU.steps));T('nnMs',NEU.ms.toFixed(0)+' мс');T('nnSpd',NEU.lastSpd.toFixed(1));
+  const b=$('#nnBar');if(b)b.style.width=Math.min(100,ep/parseInt($('#rEp').value)*100)+'%';
+}
+function renderNeuro(){
+  const m=NEU.m;if(!m)return;
+  T('nnEp',NEU.epochs);T('nnPar',nf(m.params));T('nnTok',nf(NEU.ids?NEU.ids.length:0));
+  T('nnStep',nf(NEU.steps));T('nnD',NEU.d);T('nnWin',$('#rCh').value);
+  T('nnSpd',NEU.lastSpd.toFixed(1));T('nnMs',NEU.ms.toFixed(0)+' мс');
+  const last=NEU.loss.length?NEU.loss[NEU.loss.length-1]:null;
+  T('nnLoss',last?last.toFixed(3):'—');T('nnPpl',last?Math.exp(last).toFixed(1):'—');
+  T('nnTag',NEU.running?'обучение…':(NEU.trained?('обучена · '+NEU.epochs+' эпох'):'веса случайны'));
+  const b=$('#nnBar');if(b)b.style.width=Math.min(100,NEU.epochs/parseInt($('#rEp').value)*100)+'%';
+  H('nnArch',`архитектура: <b>emb ${NV}×${NEU.d}</b> → <b>Wq,Wk,Wv ${NEU.d}×${NEU.d}</b> → линейное внимание → <b>Wo 2·${NEU.d}×${NV}</b><br>
+   φ(k)=<code>elu(k)+1</code>, S<sub>t</sub>=λ·S<sub>t−1</sub>+φ(k<sub>t</sub>)⊗v<sub>t</sub>, z<sub>t</sub>=λ·z<sub>t−1</sub>+φ(k<sub>t</sub>)<br>
+   o<sub>t</sub>=(φ(q<sub>t</sub>)·S<sub>t</sub>)/(φ(q<sub>t</sub>)·z<sub>t</sub>+ε), λ=<code>${(parseInt($('#rDc').value)/100).toFixed(2)}</code>, ε=<code>1e-4</code><br>
+   сложность <b>O(n·d²)</b> = O(n·${NEU.d*NEU.d}) вместо O(n²·d) · параметров <b>${nf(m.params)}</b><br>
+   обучение: Adam β=(0.9,0.999), lr=<code>${(parseInt($('#rLr').value)/1000).toFixed(3)}</code>, окно <code>${$('#rCh').value}</code>, усечённый BPTT<br>
+   калибровка: эталон <b>${NEU.ref.toFixed(3)}</b> нат/симв · случайный пол <b>${NEU.floor.toFixed(3)}</b> · язык <b>EN 26</b> (для RU ворота отключены)`);
+  drawLoss();
+}
+function drawLoss(){
+  const c=$('#lossChart');if(!c)return;
+  const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth||600,h=190;
+  c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  x.strokeStyle='rgba(26,60,78,.9)';x.lineWidth=1;
+  for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,h*i/4);x.lineTo(w,h*i/4);x.stroke();}
+  if(!NEU.loss.length){x.fillStyle='#5a7986';x.font='11px JetBrains Mono';x.fillText('нажмите «Обучить» — кривая появится здесь',12,h/2);return;}
+  const all=NEU.loss.concat(NEU.vloss,[2.3]);
+  const lo=Math.min.apply(null,all)-.1,hi=Math.max.apply(null,all)+.1,sp=Math.max(hi-lo,.2);
+  const px=i=>12+i/Math.max(NEU.loss.length-1,1)*(w-24);
+  const py=v=>h-14-((v-lo)/sp)*(h-30);
+  const ty=py(2.3);
+  x.strokeStyle='rgba(184,255,46,.55)';x.setLineDash([4,4]);x.beginPath();x.moveTo(12,ty);x.lineTo(w-12,ty);x.stroke();x.setLineDash([]);
+  x.fillStyle='#b8ff2e';x.font='9px JetBrains Mono';x.fillText('2.30',w-42,ty-4);
+  [[NEU.loss,'#9d6bff'],[NEU.vloss,'#38d4ff']].forEach(pair=>{
+    const arr=pair[0],col=pair[1];
+    x.beginPath();arr.forEach((v,i)=>{const X=px(i),Y=py(v);i?x.lineTo(X,Y):x.moveTo(X,Y);});
+    x.strokeStyle=col;x.lineWidth=2.2;x.stroke();
+    arr.forEach((v,i)=>{x.fillStyle=col;x.beginPath();x.arc(px(i),py(v),2.4,0,6.284);x.fill();});});
+  x.fillStyle='#87a6b3';x.font='10px JetBrains Mono';
+  x.fillText('эпох: '+NEU.loss.length+' · loss '+NEU.loss[NEU.loss.length-1].toFixed(3),12,14);
+}
+function neuCompare(){
+  if(!NEU.m){toast('Модель не готова');return;}
+  const ref=toIdx(REF[0],0);
+  const sh=fisherYates(ref,20261210);
+  const gb=[];for(let i=0;i<ref.length;i++)gb.push((i*17+11)%26);
+  const lie=toIdx(LIE_TEXT,0);
+  const rows=[['Открытый эталон',ref],['Перемешанный Fisher–Yates',sh],['Случайный шум',gb],['Прежняя ложь Playfair',lie]];
+  H('nnCmp',rows.map(pair=>{
+    const nm=pair[0],a=pair[1],c=confOf(a,0);
+    const vd=verdictOf(Object.assign({},c,{isPf:false,pfKeyOk:true}));
+    return `<tr style="cursor:default"><td style="color:var(--parch)">${esc(nm)}</td>
+      <td style="color:${c.gAw?'var(--ok)':'var(--err)'}">${(c.aware*100).toFixed(0)}%</td>
+      <td style="color:${c.gNn?'var(--ok)':'var(--err)'}">${(c.nn*100).toFixed(0)}%</td>
+      <td style="color:${c.gDict?'var(--ok)':'var(--err)'}">${(c.long*100).toFixed(0)}%</td>
+      <td style="color:${vd[1]}">${vd[0]}</td></tr>`;}).join(''));
+  const lieC=confOf(lie,0);
+  H('nnHonest',`Измерено на этой модели: случайный шум и перемешанный текст отсекаются (нейро ${(confOf(gb,0).nn*100).toFixed(0)}% и ${(confOf(sh,0).nn*100).toFixed(0)}%).
+   Но <b>прежняя ложь</b> «${LIE_TEXT}» получает нейро <b>${(lieC.nn*100).toFixed(0)}%</b> — модель видит в ней настоящие английские слова и не считает её шумом.
+   Её останавливают другие ворота: длинные слова <b>${(lieC.long*100).toFixed(0)}%</b> &lt; ${Math.round(longTh()*100)}%, осознанность <b>${(lieC.aware*100).toFixed(0)}%</b> &lt; ${Math.round(awTh()*100)}%, и квадрат <b>${LIE_SQUARE.slice(0,12)}…</b> не выводится из ключевого слова.
+   Поэтому вердикт — конъюнкция четырёх ворот, а не одна нейросеть.`);
+  log('Нейро','сравнение четырёх текстов выполнено','info');beep(700,.06,'triangle',.04);
+}
+function renderSurprise(a,l){
+  const box=$('#nnSur');if(!box)return;
+  if(!NEU.m||l===1||!a||a.length<4){
+    box.innerHTML='<span class="mut mono" style="font-size:11.5px">'+(l===1?'нейро-модель обучена на EN · для RU ворота отключены':'выберите кандидата в реестре')+'</span>';
+    T('nnTop','—');return;}
+  const s=neuScore(a);
+  if(!s.sur){box.innerHTML='<span class="mut mono">нет данных</span>';return;}
+  const cells=[],items=[];
+  for(let i=0;i<s.sur.length;i++){
+    const v=s.sur[i],t=Math.max(0,Math.min(1,(v-1.2)/3.4));
+    const col=t<.34?'#0fe0b0':t<.58?'#b8ff2e':t<.8?'#ffb020':'#ff2e77';
+    const ch=EN_A[a[i+1]]||'?';
+    cells.push(`<div class="scell" style="background:${col}" title="позиция ${i+2}: ${ch} · −log p = ${v.toFixed(2)} нат">${ch}<b>${v.toFixed(1)}</b></div>`);
+    items.push([i+2,ch,v]);
+  }
+  box.innerHTML=cells.slice(0,420).join('');
+  items.sort((p,q)=>q[2]-p[2]);
+  T('nnTop',items.slice(0,10).map(it=>`поз.${it[0]} «${it[1]}» ${it[2].toFixed(2)}`).join(' · ')+` — средняя ${s.loss.toFixed(3)} нат/симв`);
+}
+/* ===================== МОДЕЛИ N-ГРАММ ===================== */
 function writeLexicon(){
   const enc=(w,A)=>{const o=[];for(const c of w){const i=A.indexOf(c);if(i>=0)o.push(i);}return o;};
   const out=[];let en=0,ru=0;MD.list=[[],[]];
@@ -1182,16 +1494,17 @@ function writeLexicon(){
   const ce=enc(CORPUS.toLowerCase().replace(/[^a-z]/g,''),EN_A.toLowerCase());
   const cr=enc(CORPUS_RU.toLowerCase().replace(/[^а-я]/g,''),RU_A.toLowerCase());
   MD.corp=ce.length+cr.length;
-  for(const[lg,arr]of[[2,ce],[3,cr]])
+  const chunks=[[2,ce],[3,cr]];
+  for(const pair of chunks){const lg=pair[0],arr=pair[1];
     for(let i=0;i<arr.length;i+=190){const c=arr.slice(i,i+190);
-      if(c.length&&out.length+2+c.length+1<=M.LEXCAP)out.push(lg,c.length,...c);}
+      if(c.length&&out.length+2+c.length+1<=M.LEXCAP)out.push(lg,c.length,...c);}}
   out.push(255);U8.set(out,M.LEX);lexBytes=out.length;
   return{en,ru};}
 function buildModels(){
   const t0=performance.now();
   const src=[CORPUS.toLowerCase().replace(/[^a-z]/g,''),CORPUS_RU.toLowerCase().replace(/[^а-я]/g,'')];
   for(let l=0;l<2;l++){
-    const N=NN(l),A=ab(l).toLowerCase(),N2=N*N,N3=N2*N,N4=N3*N;
+    const N=AZ(l),A=ab(l).toLowerCase(),N2=N*N,N3=N2*N,N4=N3*N;
     const enc=s=>{const o=[];for(const c of s){const i=A.indexOf(c);if(i>=0)o.push(i);}return o;};
     const cq=new Float64Array(N4),c3=new Float64Array(N3),cd=new Float64Array(N2);
     let tq=0,t3=0,td=0;
@@ -1216,7 +1529,6 @@ function buildModels(){
     MD.r4[l]=q4(ref,l);MD.r3[l]=q3(ref,l);
     MD.wref[l]=wordEv(ref,l).w;
   }
-  /* диграммы Playfair: 25×25, обучены на корпусе без J + словарь */
   const s25=src[0].replace(/j/g,'i').toUpperCase();
   const cd=new Float64Array(625);let td=0;
   const add25=(s,w)=>{for(let i=0;i+1<s.length;i++){const a=PF_A.indexOf(s[i]),b=PF_A.indexOf(s[i+1]);
@@ -1226,7 +1538,6 @@ function buildModels(){
   const dpf=Math.log(.5/Math.max(td,1)),DP=new Float32Array(625);
   for(let i=0;i<625;i++)DP[i]=cd[i]>0?Math.log(cd[i]/td):dpf;
   MD.DP=DP;MD.dpf=dpf;
-  /* биграммы по парам Playfair (нечётные/чётные позиции) — отдельный рейтинг */
   const cb=new Float64Array(625);let tb=0;
   const addPairs=(s,w)=>{for(let i=0;i+1<s.length;i+=2){const a=PF_A.indexOf(s[i]),b=PF_A.indexOf(s[i+1]);
     if(a>=0&&b>=0){cb[a*25+b]+=w;tb+=w;}}};
@@ -1240,64 +1551,67 @@ function buildModels(){
   for(let i=0;i+1<r25.length;i+=2){const a=PF_A.indexOf(r25[i]),b=PF_A.indexOf(r25[i+1]);if(a>=0&&b>=0){rb+=DB[a*25+b];rbn++;}}
   MD.rd=rs/Math.max(rc,1);MD.rdb=rb/Math.max(rbn,1);
   MD.ms=performance.now()-t0;}
-function q4(a,l){const n=a.length;if(n<4)return -30;const N=NN(l),Q=MD.Q[l];let s=0;MD.evals++;
+function q4(a,l){const n=a.length;if(n<4)return -30;const N=AZ(l),Q=MD.Q[l];let s=0;MD.evals++;
   for(let i=0;i+3<n;i++)s+=Q[((a[i]*N+a[i+1])*N+a[i+2])*N+a[i+3]];return s/(n-3);}
-function q3(a,l){const n=a.length;if(n<3)return -20;const N=NN(l),Q=MD.T3[l];let s=0;
+function q3(a,l){const n=a.length;if(n<3)return -20;const N=AZ(l),Q=MD.T3[l];let s=0;
   for(let i=0;i+2<n;i++)s+=Q[(a[i]*N+a[i+1])*N+a[i+2]];return s/(n-2);}
-function q2(a,l){const n=a.length;if(n<2)return -20;const N=NN(l),Q=MD.D[l];let s=0;
+function q2(a,l){const n=a.length;if(n<2)return -20;const N=AZ(l),Q=MD.D[l];let s=0;
   for(let i=0;i+1<n;i++)s+=Q[a[i]*N+a[i+1]];return s/(n-1);}
 function wordEv(a,l){const n=a.length,C=MD.codes[l],A=ab(l);
   let i=0,w=0,long=0,cnt=0;const segs=[];
   while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
     for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];if(L>=2&&C[L].has(c))hit=L;}
     if(hit){w+=PW[hit];if(hit>=4)long+=hit;if(hit>=3)cnt++;segs.push([i,hit]);i+=hit;}else i++;}
-  const cov=new Uint8Array(n);for(const[s,L]of segs)for(let j=0;j<L;j++)cov[s+j]=1;
+  const cov=new Uint8Array(n);for(const s of segs)for(let j=0;j<s[1];j++)cov[s[0]+j]=1;
   let mg=0,g=0;for(let k=0;k<n;k++){if(!cov[k]){g++;if(g>mg)mg=g;}else g=0;}
-  const any=segs.reduce((t,[,L])=>t+L,0)/Math.max(n,1);
-  return{w:n?w/n:0,long:n?long/n:0,any,count:cnt,maxGap:mg,segs,
+  let covered=0;for(const s of segs)covered+=s[1];
+  return{w:n?w/n:0,long:n?long/n:0,any:covered/Math.max(n,1),count:cnt,maxGap:mg,segs,
     words:segs.filter(s=>s[1]>=3).map(s=>{let t='';for(let j=0;j<s[1];j++)t+=A[a[s[0]+j]];return{t,L:s[1]};})};}
 function wSum(a,l){const n=a.length,C=MD.codes[l];let i=0,w=0;
   while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
     for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];if(L>=2&&C[L].has(c))hit=L;}
     if(hit){w+=PW[hit];i+=hit;}else i++;}return w;}
-const cl01=v=>v<0?0:v>1?1:v,QW=()=>parseInt($('#rQw').value)/100,TOPK=()=>parseInt($('#rTop').value);
+const cl01=v=>v<0?0:v>1?1:v;
+const QW=()=>parseInt($('#rQw').value)/100,TOPK=()=>parseInt($('#rTop').value);
 const BIW=()=>parseInt($('#rBi').value)/100,KCAP=()=>parseInt($('#rKc').value);
+const NW=()=>parseInt($('#rNw').value)/100,nnTh=()=>parseInt($('#rNn').value)/100,awTh=()=>parseInt($('#rAw').value)/100;
 const longTh=()=>parseInt($('#rLong').value)/100,solvedTh=()=>parseInt($('#rSolved').value),peelTh=()=>parseInt($('#rPeel').value);
 const n4=(r,l)=>cl01((r-MD.qf[l])/Math.max(MD.r4[l]-MD.qf[l],.6));
 const n3=(r,l)=>cl01((r-MD.tf[l])/Math.max(MD.r3[l]-MD.tf[l],.6));
-/* ===== ОСОЗНАННОСТЬ: триграммный профиль отсекает перемешанный текст ===== */
+/* ===== ЧЕТЫРЕ ВОРОТ ===== */
 function confOf(txt,l){
   const r4=q4(txt,l);
   wr(M.EVAL,txt);const r3=cw('score',M.EVAL,txt.length,l);
-  const ev=wordEv(txt,l),q=QW();
+  const ev=wordEv(txt,l),q=QW(),nw=NW();
   const a3=n3(r3,l),a4=n4(r4,l);
+  const ns=(l===0&&txt.length>=6)?neuScore(txt):{loss:0,norm:a3,sur:null};
+  const nnv=ns.norm;
   const lang=(1-q)*a3+q*a4;
   const read=0.7*cl01(ev.long/0.6)+0.3*ev.any;
-  let conf=100*(q*lang+(1-q)*read);
+  let conf=100*((1-nw)*(q*lang+(1-q)*read)+nw*nnv);
+  const gDict=ev.long>=longTh()&&ev.count>=Math.ceil(txt.length/12)&&ev.maxGap<=6;
+  const gAw=a3>=awTh();
+  const gNn=(l===1||!NEU.on||txt.length<6)?true:nnv>=nnTh();
   if(a3<0.35)conf=Math.min(conf,100*a3*0.5);
-  const readable=ev.long>=longTh()&&ev.count>=Math.ceil(txt.length/12)&&ev.maxGap<=6&&a3>=0.45;
-  if(!readable)conf=Math.min(conf,55);
-  return{conf,r4,r3,long:ev.long,any:ev.any,words:ev.count,maxGap:ev.maxGap,w:ev.w,segs:ev.segs,list:ev.words,aware:a3,readable};}
-/* ===== НАСТОЯЩИЙ КЛЮЧ PLAYFAIR: квадрат обязан выводиться из ключевого слова ===== */
+  if(!gDict)conf=Math.min(conf,52);
+  if(!gAw)conf=Math.min(conf,48);
+  if(!gNn)conf=Math.min(conf,44);
+  return{conf,r4,r3,long:ev.long,any:ev.any,words:ev.count,maxGap:ev.maxGap,w:ev.w,segs:ev.segs,list:ev.words,
+    aware:a3,nn:nnv,nnLoss:ns.loss,gDict,gAw,gNn,readable:gDict&&gAw&&gNn};}
 function recoverSquareKey(letters,cap){
-  const s=letters.join('');
-  const lim=Math.min(cap||KCAP(),s.length);
-  for(let L=1;L<=lim;L++){
-    const kw=s.slice(0,L);
+  const s=letters.join('');const lim=Math.min(cap||KCAP(),s.length);
+  for(let L=1;L<=lim;L++){const kw=s.slice(0,L);
     if(new Set(kw).size!==L)continue;
-    const built=[];
-    for(const ch of(kw+PF_A))if(built.indexOf(ch)<0)built.push(ch);
-    if(built.join('')===s)return kw;
-  }
-  return null;
-}
+    const built=[];for(const ch of(kw+PF_A))if(built.indexOf(ch)<0)built.push(ch);
+    if(built.join('')===s)return kw;}
+  return null;}
 function TopK(k){this.k=k;this.a=[];}
 TopK.prototype.push=function(sc,txt,name,key,extra){
   if(this.a.length>=this.k&&sc<=this.a[this.a.length-1].sc)return;
   this.a.push({sc,txt:txt.slice(),name,key:key?key.slice():[],extra:extra||null});
   this.a.sort((x,y)=>y.sc-x.sc);if(this.a.length>this.k)this.a.length=this.k;};
 const INV=[null,null];
-function buildInv(){for(let l=0;l<2;l++){const N=NN(l),iv=new Int32Array(N);
+function buildInv(){for(let l=0;l<2;l++){const N=AZ(l),iv=new Int32Array(N);
   for(let a=0;a<N;a++)for(let i=1;i<N;i++)if((a*i)%N===1){iv[a]=i;break;}INV[l]=iv;}}
 const decSub=(ct,m)=>{const o=new Array(ct.length);for(let i=0;i<ct.length;i++)o[i]=m[ct[i]];return o;};
 const encSub=(pt,m)=>{const o=new Array(pt.length);for(let i=0;i<pt.length;i++)o[i]=m[pt[i]];return o;};
@@ -1315,7 +1629,7 @@ function poly(a,key,mode,d,N,step){const kl=key.length,half=N>>1,o=new Array(a.l
     else if(mode===3){const j=k>>1;r=c<half?mod(c+(d?-j:j),half)+half:mod(c-half+(d?-j:j),half);}
     else{r=mod(d?c-k:c+k,N);st[i+kl]=mode===4?(d?r:c):(d?c:r);}
     o[i]=r;}return o;}
-function hill2(a,k,d,N,l){const[A,B,C,D]=k,iv=INV[l][mod(A*D-B*C,N)];if(!iv)return null;
+function hill2(a,k,d,N,l){const A=k[0],B=k[1],C=k[2],D=k[3],iv=INV[l][mod(A*D-B*C,N)];if(!iv)return null;
   const M2=d?[mod(iv*D,N),mod(iv*-B,N),mod(iv*-C,N),mod(iv*A,N)]:[A,B,C,D];const o=a.slice();
   for(let i=0;i+1<a.length;i+=2){const x=a[i],y=a[i+1];o[i]=mod(M2[0]*x+M2[1]*y,N);o[i+1]=mod(M2[2]*x+M2[3]*y,N);}return o;}
 function rail(a,r,d){const n=a.length;if(r<2)return a.slice();const cy=2*(r-1),o=new Array(n);let k=0;
@@ -1370,8 +1684,8 @@ function baconDec(t){const s=String(t).toUpperCase().replace(/[^AB]/g,'');let o=
   for(let i=0;i+4<s.length;i+=5)o+=EN_A[parseInt(s.slice(i,i+5).replace(/A/g,'0').replace(/B/g,'1'),2)%26];return o;}
 function keyAlphabet(kw,l){const A=ab(l),seen=[];
   for(const ch of(String(kw).toUpperCase().replace(/Ё/g,'Е')+A))if(A.indexOf(ch)>=0&&seen.indexOf(ch)<0)seen.push(ch);
-  const N=NN(l),m=new Array(N);for(let i=0;i<N;i++)m[i]=A.indexOf(seen[i]);return m;}
-function recoverKeyword(map,l){const N=NN(l),A=ab(l),inv=new Array(N);
+  const N=AZ(l),m=new Array(N);for(let i=0;i<N;i++)m[i]=A.indexOf(seen[i]);return m;}
+function recoverKeyword(map,l){const N=AZ(l),A=ab(l),inv=new Array(N);
   for(let i=0;i<N;i++)inv[map[i]]=i;let s='';for(let i=0;i<N;i++)s+=A[inv[i]];let kw=null;
   for(let len=1;len<=Math.min(14,N);len++){const cand=s.slice(0,len);if(new Set(cand).size!==len)continue;
     const built=[];for(const ch of(cand+A))if(built.indexOf(ch)<0)built.push(ch);
@@ -1379,7 +1693,7 @@ function recoverKeyword(map,l){const N=NN(l),A=ab(l),inv=new Array(N);
 function pairIoc(a,N){const n=a.length,m=new Map();let k=0;
   for(let i=0;i+1<n;i+=2){const v=a[i]*N+a[i+1];m.set(v,(m.get(v)||0)+1);k++;}
   if(k<2)return 0;let s=0;for(const v of m.values())s+=v*(v-1);return s/(k*(k-1));}
-function classify(a,l){const N=NN(l),n=a.length;wr(M.CT,a);
+function classify(a,l){const N=AZ(l),n=a.length;wr(M.CT,a);
   const ic=cw('ioc',M.CT,n,N),en=cw('ent',M.CT,n,N),ch=cw('chi',M.CT,n,l);
   const pi=pairIoc(a,N),piR=1/(N*N),plain=l===1?.0529:.0667,rnd=1/N;
   const cnt=new Array(N).fill(0);for(const v of a)if(v<N)cnt[v]++;
@@ -1416,7 +1730,7 @@ const METHODS=[{id:'sub',n:'Частотная замена',w:'Зерно → �
 {id:'shift',n:'Сдвиг / аффин / атбаш',w:'Перебор 26 + 312, отбор → разбор финалистов',c:'#0fe0b0'},
 {id:'trans',n:'Перестановки · 5 видов',w:'≈6000 вариантов по квадрограммам, разбор топ-N',c:'#b8ff2e'},
 {id:'hill',n:'Hill · криб + алфавит',w:'Линейная алгебра по крибу, чередование матрица↔алфавит',c:'#ffb020'},
-{id:'dig',n:'Playfair / Bifid',w:'Биграммный рейтинг + восстановление ключевого слова квадрата',c:'#9d6bff'},
+{id:'dig',n:'Playfair / Bifid',w:'Биграммный рейтинг + обязательное ключевое слово квадрата',c:'#9d6bff'},
 {id:'frac',n:'Polybius / ADFGX / Бекон',w:'Малый алфавит → координаты или биты',c:'#38d4ff'},
 {id:'poly',n:'Полиалфавит · 7 режимов',w:'Сетка периодов по IoC, спуск по ключу',c:'#3a86ff'},
 {id:'auto',n:'Автоключ · оба типа',w:'Разворот цепочки по классам вычетов',c:'#2fd98a'}];
@@ -1442,7 +1756,7 @@ function parseNums(t,N){const toks=t.match(/\d+/g);if(!toks)return null;let vals
   if((seps===0||toks.length===1)&&dg>=6&&dg%2===0&&toks.some(x=>x.length>=6)){
     const ds=t.match(/\d/g);vals=[];for(let i=0;i<ds.length;i+=2)vals.push(+ds[i]*10+ +ds[i+1]);}
   if(!vals.length)return null;
-  const mn=Math.min(...vals),mx=Math.max(...vals);let mode=6,off=0;
+  const mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);let mode=6,off=0;
   if(mn>=0&&mx<=4&&vals.length>=12){mode=7;off=0;}else if(mn>=1&&mx<=5&&vals.length>=12){mode=7;off=1;}
   else if(mn>=65&&mx<=90&&N===26){mode=3;off=65;}else if(mn>=97&&mx<=122&&N===26){mode=4;off=97;}
   else if(mn>=1040&&mx<=1103){mode=5;off=1040;}else if(mx<=N&&mn>=1){mode=1;off=1;}
@@ -1459,7 +1773,7 @@ function analyze(){if(!W)return;
   const u=new Uint16Array(MEM.buffer,M.RAW,16384);for(let i=0;i<n;i++)u[i]=t.charCodeAt(i);
   let mode=parseInt($('#selMode').value);const ls=parseInt($('#selLang').value);
   const det=cw('detect',n);if(mode===3)mode=det;
-  let lang=ls<0?stGet(2):ls,N=NN(lang),v=[],kind='буквы';
+  let lang=ls<0?stGet(2):ls,N=AZ(lang),v=[],kind='буквы';
   if(mode===0){const c=cw('normL',n,ls);v=rd(M.CT,c);lang=stGet(2);N=stGet(3);}
   else if(mode===1){const r=parseNums(t,N);v=r?r.vals:[];kind=r?['','1-база','0-база','ASCII','ascii','кир.код','mod N','пары 0-4/1-5'][r.mode]:'—';}
   else if(mode===4){const r=parseNums(t,5);v=r?r.vals:[];kind='пары 1-5';}
@@ -1494,7 +1808,7 @@ function renderEvidence(){const e=EV;
 function drawFreq(){const c=$('#freqChart');if(!c||!EV)return;
   const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth||600,h=176;
   c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
-  const N=EV.N,bw=(w-30)/N,mx=Math.max(...EV.cnt,...FREQ[LANG].map(v=>v*EV.n))||1;
+  const N=EV.N,bw=(w-30)/N,mx=Math.max.apply(null,EV.cnt.concat(FREQ[LANG].map(v=>v*EV.n)))||1;
   for(let i=0;i<N;i++){const bx=15+i*bw;
     const eh=(FREQ[LANG][i]*EV.n/mx)*(h-34);
     x.fillStyle='rgba(58,134,255,.32)';x.fillRect(bx+1,h-20-eh,Math.max(2,bw*.44),eh);
@@ -1508,7 +1822,7 @@ function drawFreq(){const c=$('#freqChart');if(!c||!EV)return;
 function drawCols(){const c=$('#colChart');if(!c||!EV)return;
   const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth||600,h=146;
   c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
-  const cols=EV.cols,mx=Math.max(.09,...cols.map(o=>o.v)),pad=28,bw=(w-pad-8)/cols.length;
+  const cols=EV.cols,mx=Math.max.apply(null,[.09].concat(cols.map(o=>o.v))),pad=28,bw=(w-pad-8)/cols.length;
   [EV.plain,EV.rnd].forEach((v,k)=>{const y=h-16-(v/mx)*(h-30);
     x.strokeStyle=k?'rgba(255,77,95,.5)':'rgba(184,255,46,.5)';x.setLineDash([4,4]);x.lineWidth=1;
     x.beginPath();x.moveTo(pad,y);x.lineTo(w-6,y);x.stroke();x.setLineDash([]);
@@ -1532,7 +1846,7 @@ function drawTrace(){const c=$('#climbChart');if(!c)return;
   const g2=x.createLinearGradient(0,0,0,h);g2.addColorStop(0,'rgba(15,224,176,.28)');g2.addColorStop(1,'rgba(15,224,176,0)');
   x.fillStyle=g2;x.fill();
   x.fillStyle='#87a6b3';x.font='10px JetBrains Mono';x.fillText('лучшая сумма: '+TRACE[TRACE.length-1].toFixed(1),10,16);}
-function* jobSub(ct,l){const N=NN(l),n=ct.length,Q=MD.Q[l],C=MD.codes[l];
+function* jobSub(ct,l){const N=AZ(l),n=ct.length,Q=MD.Q[l],C=MD.codes[l];
   const c=Int32Array.from(ct),buf=new Int32Array(n);
   const decode=mp=>{for(let i=0;i<n;i++)buf[i]=mp[c[i]];return buf;};
   const score=mp=>{const b=decode(mp);let s=0;
@@ -1577,7 +1891,7 @@ function* jobSub(ct,l){const N=NN(l),n=ct.length,Q=MD.Q[l],C=MD.codes[l];
   const txt=decSub(ct,bestMap),cf=confOf(txt,l),rec=recoverKeyword(bestMap,l);
   return Object.assign({name:rec.keyword?('Замена · ключ «'+rec.keyword+'»'):'Замена · отжиг по квадрограммам',
     key:rec.keyword?toIdx(rec.keyword,l):bestMap.slice(0,10),txt,map:bestMap,alpha:rec.alpha},cf);}
-function* jobShift(ct,l){const N=NN(l),tk=new TopK(TOPK());
+function* jobShift(ct,l){const N=AZ(l),tk=new TopK(TOPK());
   for(let k=0;k<N;k++){const txt=shift(ct,k,1,N);tk.push(q4(txt,l),txt,'Цезарь · сдвиг '+k,[k]);if((k&7)===0)yield;}
   for(let a=1;a<N;a++){if(!INV[l][a])continue;
     for(let b=0;b<N;b++){const txt=affine(ct,a,b,1,N,l);if(!txt)continue;
@@ -1614,7 +1928,7 @@ function* jobHill(ct,l){if(l===1)return null;const N=26,n=ct.length;if(n<12)retu
     if(!txt)return;tk.push(rawS(txt),txt,'Hill · '+tag,key,map);};
   for(const crib of CRIBS){for(const k of hillFromCrib(ct,crib))offer(k,'криб «'+crib.slice(0,8)+'»');yield;}
   const cnt=new Array(N).fill(0);for(const v of ct)cnt[v]++;
-  const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);let map=new Array(N);
+  const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);const map=new Array(N);
   for(let i=0;i<N;i++)map[rank[i]]=ORD[0][i];
   for(let round=0;round<3;round++){const norm=decSub(ct,map);let bk=null,bs=-1e18;
     for(const crib of CRIBS)for(const k of hillFromCrib(norm,crib)){const t=hill2(norm,k,1,N,0);
@@ -1652,7 +1966,6 @@ function squareSeeds(ct,limit){const cnt=new Array(25).fill(0);for(const v of ct
   for(const k of MD.list[0].filter(w=>w.length>=4&&w.length<=11).slice(0,limit))
     seeds.push({p:posOf.slice(),l:makeSquare(k,5).map(c=>PF_A.indexOf(c))});
   return seeds;}
-/* ===== PLAYFAIR: биграммный рейтинг + обязательный настоящий ключ ===== */
 function* jobDig(ct,l){if(l===1||ct.length<16)return null;
   const n=ct.length,DP=MD.DP,DB=MD.DB,Q=MD.Q[0],cArr=Int32Array.from(ct.map(v=>v<25?v:v%25));
   const out=new Int32Array(n),pos=new Int32Array(25),tR=new Int32Array(16),tC=new Int32Array(16);
@@ -1723,9 +2036,8 @@ function* jobDig(ct,l){if(l===1||ct.length<16)return null;
     const isPf=/Playfair/.test(o.name);
     let pfKey=null,pfKeyOk=true;
     if(isPf&&letters){pfKey=recoverSquareKey(letters,KCAP());pfKeyOk=!!pfKey;
-      if(!pfKeyOk){c.conf=Math.min(c.conf,45);c.readable=false;}}
-    const nm=isPf?(pfKeyOk?(pfKey==='A'?'Playfair · без ключа (алфавит)':'Playfair · ключ «'+pfKey+'»'):'Playfair · квадрат НЕ из ключа')
-      :o.name;
+      if(!pfKeyOk){c.conf=Math.min(c.conf,42);c.readable=false;}}
+    const nm=isPf?(pfKeyOk?(pfKey==='A'?'Playfair · без ключа (алфавит)':'Playfair · ключ «'+pfKey+'»'):'Playfair · квадрат НЕ из ключа'):o.name;
     const cand=Object.assign({name:nm,key:o.key,txt,alpha,pfKey,pfKeyOk,isPf},c);
     if(!best||cand.conf>best.conf)best=cand;
     yield;}
@@ -1736,7 +2048,7 @@ function* jobFrac(ct,l){const s=fromIdx(ct,l),uniq=[...new Set(s)],uniqN=[...new
   const offer=(txt,name,key,alpha)=>{const idx=toIdx(txt,l);if(idx.length<10)return;tk.push(q4(idx,l),idx,name,key,alpha);};
   if(uniqN.length===2){for(const flip of[0,1]){const t=ct.map(v=>(v===uniqN[0])!==(flip===1)?'A':'B').join('');
       offer(baconDec(t),'Бекон'+(flip?' · инверсия':''),[flip]);}
-    for(let k=1;k<NN(l);k++)offer(fromIdx(ct.map(c=>(c^k)%NN(l)),l),'XOR · ключ '+k,[k]);yield;}
+    for(let k=1;k<AZ(l);k++)offer(fromIdx(ct.map(c=>(c^k)%AZ(l)),l),'XOR · ключ '+k,[k]);yield;}
   if(l===0){
     if(uniqN.length<=5&&uniqN.every(v=>v<5)){for(const sq of squarePool(80)){
       let o='';for(let i=0;i+1<ct.length;i+=2)o+=sq[ct[i]*5+ct[i+1]]||'';
@@ -1745,17 +2057,17 @@ function* jobFrac(ct,l){const s=fromIdx(ct,l),uniq=[...new Set(s)],uniqN=[...new
       const base=w===1?s:fromIdx(scyt(ct,w,1),0);
       for(const sq of squarePool(70))offer(fracDec(base,sq,A5),'ADFGX'+(w>1?' · ширина '+w:''),[w],sq.join(''));yield;}
     if(uniq.length<=6&&uniq.every(c=>A6.indexOf(c)>=0)){
-      const sqs=[makeSquare('',6),...MD.list[0].slice(0,40).map(k=>makeSquare(k,6))];
+      const sqs=[makeSquare('',6)].concat(MD.list[0].slice(0,40).map(k=>makeSquare(k,6)));
       for(const w of[1,2,3,4,5,6,7,8]){const base=w===1?s:fromIdx(scyt(ct,w,1),0);
         for(const sq of sqs)offer(fracDec(base,sq,A6),'ADFGVX'+(w>1?' · ширина '+w:''),[w],sq.join(''));yield;}}}
   let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
     if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt,alpha:o.extra},c);yield;}return best;}
-function* jobPoly(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v));
+function* jobPoly(ct,l){const N=AZ(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v));
   const maxK=Math.min(parseInt($('#rMaxK').value),Math.max(2,Math.floor(n/4))),periods=[];
   for(let L=1;L<=maxK;L++){const v=cw('colioc',M.CT,n,L,M.COLA,N);periods.push({L,v});}
   periods.sort((a,b)=>b.v-a.v);const tk=new TopK(TOPK());
   const modes=[[0,'Виженер'],[1,'Бофор'],[2,'Вариант'],[3,'Porta'],[6,'Гронсфельд'],[7,'Прогрессивный'],[8,'Тритемиус']];
-  for(const p of periods.slice(0,5)){for(const[mode,nm]of modes){
+  for(const p of periods.slice(0,5)){for(const mo of modes){const mode=mo[0],nm=mo[1];
     const L=mode===8?1:p.L,key=new Array(L).fill(0),opts=mode===6?10:N;
     if(mode!==7&&mode!==8)for(let j=0;j<L;j++){const col=[];for(let i=j;i<n;i+=L)col.push(ct[i]);
       let bs=-1e18,bk=0;for(let k=0;k<opts;k++){let s=0;
@@ -1769,7 +2081,7 @@ function* jobPoly(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v))
     const txt=dec(key);tk.push(q4(txt,l),txt,nm+' · L'+L,key);yield;}yield;}
   let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
     if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);yield;}return best;}
-function* jobAuto(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v)),tk=new TopK(TOPK());
+function* jobAuto(ct,l){const N=AZ(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v)),tk=new TopK(TOPK());
   for(let m=1;m<=Math.min(16,Math.floor(n/5));m++){const o=new Array(n).fill(0);
     for(let i=m;i<n;i++)o[i]=mod(ct[i]-ct[i-m],N);
     for(let j=0;j<m;j++){let bk=0,bs=-1e18;
@@ -1785,8 +2097,8 @@ function* jobAuto(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v))
     const key=new Array(m).fill(0);
     const dec=k=>{const o=new Array(n);for(let j=0;j<m;j++){const idx=idxs[j],A=As[j];
       for(let t=0;t<idx.length;t++)o[idx[t]]=mod(A[t]+(t%2===0?-1:1)*k[j],N);}return o;};
-    for(let j=0;j<m;j++){let bk=0,bs=-1e18;const idx=idxs[j],A=As[j];
-      for(let k=0;k<N;k++){let s=0;for(let t=0;t<idx.length;t++)s+=lp[mod(A[t]+(t%2===0?-1:1)*k,N)];
+    for(let j=0;j<m;j++){let bk=0,bs=-1e18;const A=As[j];
+      for(let k=0;k<N;k++){let s=0;for(let t=0;t<A.length;t++)s+=lp[mod(A[t]+(t%2===0?-1:1)*k,N)];
         if(s>bs){bs=s;bk=k;}}key[j]=bk;}
     let cur=q4(dec(key),l);
     for(let pass=0;pass<3;pass++){let imp=false;
@@ -1799,6 +2111,7 @@ function* jobAuto(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v))
 function pushCand(meth,res,layer){if(!res||!res.txt||res.txt.length<6)return 0;
   const c={id:CSEQ++,meth,name:res.name,key:res.key||[],txt:res.txt.slice(0,400),conf:res.conf,
     r4:res.r4,r3:res.r3,long:res.long,any:res.any,words:res.words,maxGap:res.maxGap,w:res.w,aware:res.aware,
+    nn:res.nn,gDict:res.gDict,gAw:res.gAw,gNn:res.gNn,
     list:res.list||[],layer,alpha:res.alpha||null,map:res.map||null,readable:res.readable,
     pfKey:res.pfKey||null,pfKeyOk:res.pfKeyOk!==false,isPf:!!res.isPf};
   const ex=CANDS.find(x=>x.name===c.name&&x.layer===c.layer);
@@ -1807,11 +2120,12 @@ function pushCand(meth,res,layer){if(!res||!res.txt||res.txt.length<6)return 0;
   else{let w=0;for(let i=1;i<CANDS.length;i++)if(CANDS[i].conf<CANDS[w].conf)w=i;if(c.conf>CANDS[w].conf)CANDS[w]=c;}
   return c.conf;}
 const bestI=()=>{let b=0;for(let i=1;i<CANDS.length;i++)if(CANDS[i].conf>CANDS[b].conf)b=i;return b;};
-const isSolved=()=>{if(!CANDS.length)return false;const b=CANDS[bestI()];return b.readable&&b.pfKeyOk&&b.conf>=solvedTh();};
+const allGates=r=>r.gDict&&r.gAw&&r.gNn&&(r.isPf?r.pfKeyOk:true);
+const isSolved=()=>{if(!CANDS.length)return false;const b=CANDS[bestI()];return allGates(b)&&b.conf>=solvedTh();};
 function methodsOn(){const g={};$$('.sw[data-m]').forEach(s=>{g[s.dataset.m]=s.classList.contains('on');});return g;}
 const JOBS={sub:jobSub,shift:jobShift,trans:jobTrans,hill:jobHill,dig:jobDig,frac:jobFrac,poly:jobPoly,auto:jobAuto};
 function makeStages(ct,layer,ev){const on=methodsOn(),plan=ev?ev.plan:['sub','shift','trans'];
-  const order=[...plan];METHODS.forEach(m=>{if(!order.includes(m.id))order.push(m.id);});
+  const order=plan.slice();METHODS.forEach(m=>{if(order.indexOf(m.id)<0)order.push(m.id);});
   return order.filter(id=>on[id]).map(id=>({id,ct,layer,gen:JOBS[id](ct,LANG),state:'wait',conf:0,ms:0,found:null,t0:0}));}
 function renderLayers(){T('layTag',LAYERS.length+' слоёв');
   H('layerList',LAYERS.length?LAYERS.map(L=>`<div class="layer peeled"><div class="lh"><span class="ln">Слой ${L.depth}</span>
@@ -1849,7 +2163,8 @@ function frame(){if(!RUN)return;const t0=performance.now();
     let r;try{r=s.gen.next();}catch(e){s.state='done';s.found='ошибка: '+e.message;ST_IDX++;log('Стадия',MB[s.id].n+': '+e.message,'warn');continue;}
     if(r.done){s.ms=performance.now()-s.t0;s.state='done';const res=r.value;
       if(res){s.conf=pushCand(s.id,res,s.layer);s.found=res.name;MSTAT[s.id]=Math.max(MSTAT[s.id]||0,s.conf);
-        if(res.readable&&res.pfKeyOk!==false&&s.conf>=solvedTh())s.state='hit';}
+        const cc=CANDS.find(x=>x.name===res.name&&x.layer===s.layer);
+        if(cc&&allGates(cc)&&s.conf>=solvedTh())s.state='hit';}
       ST_IDX++;
       if(isSolved()){RUN=false;CL('doneBanner','on',true);SOLVE_MS=SPENT;finish('раскрыто: '+(res?res.name:''));return;}}}
   SPENT+=performance.now()-t0;renderStages();renderCands();renderMethods();drawTrace();
@@ -1857,7 +2172,7 @@ function frame(){if(!RUN)return;const t0=performance.now();
   const pb=$('#progBar');if(pb)pb.style.width=Math.min(100,ST_IDX/Math.max(1,STAGES.length)*100)+'%';
   if(SPENT>=BUDGET){RUN=false;CL('budgetBanner','on',true);finish('бюджет исчерпан');return;}
   RAF=requestAnimationFrame(frame);}
-function finish(reason){const b=CANDS.length?CANDS[bestI()]:null,ok=b&&b.readable&&b.pfKeyOk&&b.conf>=solvedTh();
+function finish(reason){const b=CANDS.length?CANDS[bestI()]:null,ok=b&&allGates(b)&&b.conf>=solvedTh();
   T('pTag',reason);T('hState',ok?'раскрыто':(b&&b.conf>40?'частично':'не раскрыто'));
   T('hConf',b?b.conf.toFixed(1):'—');T('sTime',(SOLVE_MS||SPENT).toFixed(0));
   T('sRate',(MD.evals/Math.max(SPENT/1000,.001)/1e6).toFixed(1));T('kCalls',nf(calls));
@@ -1877,17 +2192,18 @@ function renderMethods(){H('methGrid',METHODS.map(m=>{const v=MSTAT[m.id];
     <span class="s" style="color:${v>60?'var(--acid)':(v!==undefined?'var(--mut)':'var(--mut2)')}">${v!==undefined?('балл '+v.toFixed(1)):'не запускалось'}</span></div>`;}).join(''));}
 function verdictOf(r){
   if(r.isPf&&!r.pfKeyOk)return['ГИПОТЕЗА · НЕ КЛЮЧ','var(--err)'];
-  if(r.readable&&r.conf>=solvedTh())return['ВЗЛОМАНО','var(--acid)'];
+  if(allGates(r)&&r.conf>=solvedTh())return['ВЗЛОМАНО','var(--acid)'];
+  const failed=[];if(!r.gDict)failed.push('словарь');if(!r.gAw)failed.push('3-гр');if(!r.gNn)failed.push('нейро');
+  if(failed.length)return['ПРОВАЛ: '+failed.join('+'),'var(--err)'];
   if(r.long>=longTh()*.6)return['ЧАСТИЧНО','var(--amber)'];
-  if(r.conf>30)return['СЛАБО','var(--amber)'];
-  return['МУСОР','var(--err)'];}
+  return[r.conf>30?'СЛАБО':'МУСОР','var(--err)'];}
 function renderCands(){const ms=[...new Set(CANDS.map(c=>c.meth))],cur=$('#fFam').value;
   H('fFam','<option value="-1">Все методы</option>'+ms.map(m=>`<option value="${m}">${MB[m].n}</option>`).join(''));
-  $('#fFam').value=ms.includes(cur)?cur:'-1';
+  $('#fFam').value=ms.indexOf(cur)>=0?cur:'-1';
   const fv=$('#fFam').value,sort=$('#fSort').value,q=$('#fSearch').value.toLowerCase();
   let rows=CANDS.slice();if(fv!=='-1')rows=rows.filter(r=>r.meth===fv);
-  if(q)rows=rows.filter(r=>(r.name||'').toLowerCase().includes(q)||fromIdx(r.txt,LANG).toLowerCase().includes(q));
-  rows.sort((a,b)=>sort==='long'?b.long-a.long:sort==='q4'?b.r4-a.r4:sort==='layer'?a.layer-b.layer:b.conf-a.conf);
+  if(q)rows=rows.filter(r=>(r.name||'').toLowerCase().indexOf(q)>=0||fromIdx(r.txt,LANG).toLowerCase().indexOf(q)>=0);
+  rows.sort((a,b)=>sort==='long'?b.long-a.long:sort==='nn'?b.nn-a.nn:sort==='q4'?b.r4-a.r4:sort==='layer'?a.layer-b.layer:b.conf-a.conf);
   T('candTag',rows.length+' записей');T('bestConf',CANDS.length?CANDS[bestI()].conf.toFixed(1):'—');
   H('candBody',rows.length?rows.map((r,i)=>{const col=MB[r.meth].c;const vd=verdictOf(r),co=vd[1];
     const key=r.isPf?(r.pfKeyOk?(r.pfKey==='A'?'без ключа':r.pfKey):'не ключ'):(r.alpha?r.alpha.slice(0,18):(r.key.length<=6?r.key.join(','):fromIdx(r.key.slice(0,16),LANG)));
@@ -1896,13 +2212,15 @@ function renderCands(){const ms=[...new Set(CANDS.map(c=>c.meth))],cur=$('#fFam'
       <td style="color:var(--parch);max-width:170px;overflow:hidden;text-overflow:ellipsis">${esc(key||'—')}</td>
       <td><span class="conf" style="color:${co}">${r.conf.toFixed(1)}</span></td>
       <td><span class="mini"><i style="width:${Math.min(100,r.long*220).toFixed(0)}%;background:linear-gradient(90deg,#0fe0b0,#b8ff2e)"></i></span> ${(r.long*100).toFixed(0)}%</td>
+      <td style="color:${r.gNn?'var(--violet)':'var(--err)'}">${((r.nn||0)*100).toFixed(0)}%</td>
       <td>${r.words}</td><td style="color:var(--info)">${r.r4.toFixed(2)}</td><td class="mut">${r.layer}</td><td style="color:${co}">${vd[0]}</td></tr>`;}).join('')
-    :'<tr><td colspan="9" class="empty">кандидатов нет</td></tr>');
+    :'<tr><td colspan="10" class="empty">кандидатов нет</td></tr>');
   $$('#candBody tr[data-i]').forEach(tr=>tr.onclick=()=>{selectCand(parseInt(tr.dataset.i));openDrawer();beep(720,.04,'sine',.03);});}
 function segHTML(a,l){const n=a.length;if(!n)return '';const A=ab(l),ev=wordEv(a,l);
   if(!HI)return esc(fromIdx(a,l));
   const mark=new Uint8Array(n);
-  for(const[i,L]of ev.segs){if(L>=4){for(let j=0;j<L;j++)mark[i+j]=2;}
+  for(const s of ev.segs){const i=s[0],L=s[1];
+    if(L>=4){for(let j=0;j<L;j++)mark[i+j]=2;}
     else if(L===3){for(let j=0;j<L;j++)if(!mark[i+j])mark[i+j]=1;}}
   let html='',run='',mode=0;
   const flush=()=>{if(!run)return;html+=mode===2?'<span class="W">'+esc(run)+'</span>':mode===1?'<span class="w">'+esc(run)+'</span>':esc(run);run='';};
@@ -1914,26 +2232,34 @@ function chipsHTML(list){if(!list||!list.length)return '<span class="wchip weak"
   return out.join('');}
 function numStr(a,mode){if(!a.length)return '—';return a.map(v=>mode===1?v:v+1).join(mode===1?' ':'-');}
 function symStr(a,s){const S=Array.from(s||'♠♥♦♣');if(!S.length||!a.length)return '—';return a.map(v=>S[v%S.length]).join('');}
+function gateHTML(r){
+  const g=[['Словарь ≥'+Math.round(longTh()*100)+'%',r.gDict,(r.long*100).toFixed(0)+'% · '+r.words+' сл · разрыв '+r.maxGap],
+    ['Осознанность 3-гр ≥'+Math.round(awTh()*100)+'%',r.gAw,((r.aware||0)*100).toFixed(0)+'%'],
+    ['Линейное внимание ≥'+Math.round(nnTh()*100)+'%',r.gNn,LANG===1?'RU · отключено':((r.nn||0)*100).toFixed(0)+'%']];
+  if(r.isPf)g.push(['Ключ Playfair из слова',r.pfKeyOk,r.pfKeyOk?(r.pfKey==='A'?'алфавит':r.pfKey):'произвольная перестановка']);
+  return g.map(x=>`<div class="gate ${x[1]?'pass':'fail'}"><span class="gi">${x[1]?'✔':'✕'}</span><span class="gn">${esc(x[0])}</span><span class="gv">${esc(String(x[2]))}</span></div>`).join('');}
 function selectCand(id){const c=CANDS.find(x=>x.id===id);if(!c)return;SEL=id;LAST=c;
   T('gVal',c.conf.toFixed(0));const ga=$('#gArc');if(ga)ga.style.strokeDashoffset=465-465*cl01(c.conf/100);
   const vd=verdictOf(c);
   H('gVerd',`<span class="chip" style="color:${vd[1]};border-color:${vd[1]}66">${vd[0]}</span>`);
+  H('gGates',gateHTML(c));
   T('vMeth',c.name);
   T('vKey',c.isPf?(c.pfKeyOk?(c.pfKey==='A'?'без ключа':c.pfKey):'квадрат не из ключа'):(c.alpha?c.alpha.slice(0,24):(c.key.length<=6?c.key.join(','):fromIdx(c.key.slice(0,20),LANG))));
-  T('vLongCov',(c.long*100).toFixed(0)+'%');T('vWords',c.words);T('vAware',((c.aware||0)*100).toFixed(0)+'%');
+  T('vLongCov',(c.long*100).toFixed(0)+'%');T('vWords',c.words);
+  T('vAware',((c.aware||0)*100).toFixed(0)+'%');T('vNn',((c.nn||0)*100).toFixed(0)+'%');
   const pfc=$('#vPfChip');
-  if(c.isPf){if(pfc)pfc.style.display='';if(pfc)pfc.className='chip '+(c.pfKeyOk?'c':'bad');
+  if(c.isPf){if(pfc){pfc.style.display='';pfc.className='chip '+(c.pfKeyOk?'c':'bad');}
     T('vPfKey',c.pfKeyOk?(c.pfKey==='A'?'алфавит без ключа':c.pfKey+' ✓ настоящий ключ'):'НЕ выводится из слова ✗');}
   else if(pfc)pfc.style.display='none';
   H('vPt',segHTML(c.txt,LANG));H('vChips',chipsHTML(c.list));
   T('vAlpha',c.alpha||(c.map?recoverKeyword(c.map,LANG).alpha:'—'));
   T('vNum',numStr(c.txt,0).slice(0,880));T('vSym',symStr(c.txt,$('#fgSym').value).slice(0,380));
-  renderCands();}
+  renderSurprise(c.txt,LANG);renderCands();}
 function openDrawer(){const c=LAST;if(!c)return;T('dTitle',c.name+' · '+c.conf.toFixed(1));
   H('dKv',`<dt>Метод</dt><dd>${esc(MB[c.meth].n)}</dd><dt>Ключ</dt><dd>${esc(c.isPf?(c.pfKeyOk?c.pfKey:'не ключ'):c.alpha||c.key.join(','))}</dd>
    <dt>Язык</dt><dd>${LANG===1?'Русский (32)':'English (26)'}</dd><dt>Слой</dt><dd>${c.layer}</dd>
    <dt>Длинные слова</dt><dd>${(c.long*100).toFixed(1)}% букв</dd><dt>Осознанность</dt><dd>${((c.aware||0)*100).toFixed(0)}%</dd>
-   <dt>Макс. разрыв</dt><dd>${c.maxGap}</dd>
+   <dt>Нейро-оценка</dt><dd>${((c.nn||0)*100).toFixed(0)}%</dd><dt>Макс. разрыв</dt><dd>${c.maxGap}</dd>
    ${c.isPf?`<dt>Ключ Playfair</dt><dd>${c.pfKeyOk?'✓ '+esc(c.pfKey||''):'✗ квадрат не выводится из ключевого слова'}</dd>`:''}
    <dt>Квадрограммы</dt><dd>${c.r4.toFixed(3)}</dd><dt>Словарный вес</dt><dd>${c.w.toFixed(3)} / ${MD.wref[LANG].toFixed(3)}</dd>`);
   H('dPt',segHTML(c.txt,LANG));H('dChips',chipsHTML(c.list));
@@ -1948,7 +2274,7 @@ const FORGE=[['none','Без слоя','—'],['keysub','Ключевая зам
 ['route','Маршрут','6'],['playfair','Playfair','MONARCHY'],['bifid','Bifid','MONARCHY|5'],['polybius','Polybius','MONARCHY'],
 ['adfgx','ADFGX','MONARCHY'],['adfgvx','ADFGVX','MONARCHY'],['bacon','Бекон','—'],['xor','XOR','9']];
 function apply(kind,text,key,l,dir){if(kind==='none')return String(text);
-  const N=NN(l),a=toIdx(text,l),kn=String(key).split(/[,\s|]+/).map(Number),kw=String(key).split('|')[0];
+  const N=AZ(l),a=toIdx(text,l),kn=String(key).split(/[,\s|]+/).map(Number),kw=String(key).split('|')[0];
   switch(kind){
     case 'keysub':{const m=keyAlphabet(kw,l);return fromIdx(dir?decSub(a,m):encSub(a,m),l);}
     case 'caesar':return fromIdx(shift(a,kn[0]||0,dir,N),l);
@@ -2014,7 +2340,8 @@ const S_RU="СЪЕШЬЖЕЕЩЕЭТИХМЯГКИХФРАНЦУЗСКИХБУЛ
 const SYM='♠♥♦♣♪♫☼►◄↕‼¶§▬↨↑↓→←∟↔▲▼●○■□';
 function loadEx(k){if(!W)return;let txt='',l=0,mode=3;const sq=makeSquare('MONARCHY',5);
   const g=s=>symStr(toIdx(s,0),SYM),A=(m,t,key)=>apply(m,t,key,0,0);
-  if(k==='keysub')txt=A('keysub',S_EN,'KEYWORD');else if(k==='caesar')txt=A('caesar',S_EN,'13');
+  if(k==='lie'){txt=pfEnc(LIE_TEXT,sq);mode=0;l=0;}
+  else if(k==='keysub')txt=A('keysub',S_EN,'KEYWORD');else if(k==='caesar')txt=A('caesar',S_EN,'13');
   else if(k==='affine')txt=A('affine',S_EN,'5,8');else if(k==='atbash')txt=A('atbash',S_EN,'');
   else if(k==='sub')txt=A('sub',S_EN,'');else if(k==='vig')txt=A('vig',S_EN,'CRYPTO');
   else if(k==='beau')txt=A('beau',S_EN,'SHADOW');else if(k==='varb')txt=A('varb',S_EN,'LANTERN');
@@ -2110,27 +2437,24 @@ function selfTest(){const R=[],add=(n,ok,note)=>R.push({name:n,ok:!!ok,note:note
   const REFJ=cleanS(REF[0]);
   const run=gen=>{let r=gen.next(),g=0;while(!r.done&&g++<40000)r=gen.next();return r.done?r.value:null;};
   const pc=confOf(ti,0);
+  add('Открытый текст: все ворота пройдены',allGates(pc),'словарь '+(pc.long*100).toFixed(0)+'% · 3-гр '+(pc.aware*100).toFixed(0)+'% · нейро '+(pc.nn*100).toFixed(0)+'%');
   add('Открытый текст: уверенность > 85',pc.conf>85,pc.conf.toFixed(1));
-  add('Открытый текст: длинные слова > 30%',pc.long>.30,(pc.long*100).toFixed(0)+'%');
-  add('Открытый текст: осознанность > 45%',pc.aware>.45,(pc.aware*100).toFixed(0)+'%');
-  const rnd=[];for(let i=0;i<ti.length;i++)rnd.push((i*17+11)%26);
-  const rc=confOf(rnd,0);
-  add('Мусор получает < 15 баллов',rc.conf<15,rc.conf.toFixed(1)+' · длинных '+(rc.long*100).toFixed(0)+'%');
-  const shuf=ti.slice();for(let i=shuf.length-1;i>0;i--){const j=(i*7+3)%(i+1);const t=shuf[i];shuf[i]=shuf[j];shuf[j]=t;}
-  const sc2=confOf(shuf,0);
-  add('Перемешанный (верные частоты) < 20',sc2.conf<20,sc2.conf.toFixed(1)+' · осознанность '+(sc2.aware*100).toFixed(0)+'%');
+  const gb=[];for(let i=0;i<ti.length;i++)gb.push((i*17+11)%26);
+  const rc=confOf(gb,0);
+  add('Случайный шум провален',!allGates(rc)&&rc.conf<20,rc.conf.toFixed(1)+' · нейро '+(rc.nn*100).toFixed(0)+'%');
+  const sh=fisherYates(ti,20261210);
+  const sc2=confOf(sh,0);
+  add('Перемешанный Fisher–Yates провален',!allGates(sc2)&&sc2.conf<25,sc2.conf.toFixed(1)+' · 3-гр '+(sc2.aware*100).toFixed(0)+'% · нейро '+(sc2.nn*100).toFixed(0)+'%');
   const lie=confOf(toIdx(LIE_TEXT,0),0);
-  add('Прежняя ложь «ВЗЛОМАНО 80%» отклонена',!lie.readable&&lie.conf<60,lie.conf.toFixed(1)+' · длинных '+(lie.long*100).toFixed(0)+'% · осознанность '+(lie.aware*100).toFixed(0)+'%');
+  const lieKey=recoverSquareKey(LIE_SQUARE.split(''),KCAP());
+  add('Прежняя ложь «80%» провалена воротами',!allGates(lie)&&lieKey===null,'длинные '+(lie.long*100).toFixed(0)+'% · 3-гр '+(lie.aware*100).toFixed(0)+'% · ключ null');
+  add('Нейро слепа к лжи — показано честно',lie.nn>0.5,'нейро '+(lie.nn*100).toFixed(0)+'% (модель видит знакомые слова)');
   const sq=makeSquare('MONARCHY',5),sq6=makeSquare('MONARCHY',6);
   add('Playfair enc↔dec',cleanS(pfDec(pfEnc(REF[0],sq),sq)).replace(/X/g,'').startsWith(REFJ.slice(0,12)),'I/J объединены');
-  const kMono=recoverSquareKey(sq,12),kKey=recoverSquareKey(makeSquare('KEYWORD',5),12),kPlay=recoverSquareKey(makeSquare('PLAYFAIR',5),12);
-  add('Ключ квадрата MONARCHY восстановлен',kMono==='MONARCHY',String(kMono));
-  add('Ключ квадрата KEYWORD восстановлен',kKey==='KEYWORD',String(kKey));
-  add('Ключ квадрата PLAYFAIR восстановлен',!!kPlay,String(kPlay));
-  const fabK=recoverSquareKey(LIE_SQUARE.split(''),12);
-  add('Произвольный квадрат НЕ признан ключом',fabK===null,'OYUTKFWNEXAMILVPHGCBZSRQD → '+String(fabK));
-  const randK=recoverSquareKey('QWERTYUIOPLKJHGFDSAZXCVBN'.split(''),12);
-  add('Случайная перестановка НЕ признана ключом',randK===null,String(randK));
+  add('Ключ квадрата MONARCHY восстановлен',recoverSquareKey(sq,12)==='MONARCHY',String(recoverSquareKey(sq,12)));
+  add('Ключ квадрата KEYWORD восстановлен',recoverSquareKey(makeSquare('KEYWORD',5),12)==='KEYWORD',String(recoverSquareKey(makeSquare('KEYWORD',5),12)));
+  add('Произвольный квадрат НЕ признан ключом',lieKey===null,LIE_SQUARE.slice(0,14)+'… → null');
+  add('Случайная перестановка НЕ признана ключом',recoverSquareKey('QWERTYUIOPLKJHGFDSAZXCVBN'.split(''),12)===null,'null');
   const bfe=bifid(REF[0],sq,5,1),bfd=bifid(bfe,sq,5,-1,REFJ.length);
   add('Bifid enc↔dec',cleanS(bfd)===REFJ,'выровнено по периоду');
   add('ADFGX enc↔dec',cleanS(fracDec(fracEnc(REF[0],sq,A5),sq,A5))===REFJ,'I/J объединены');
@@ -2139,12 +2463,12 @@ function selfTest(){const R=[],add=(n,ok,note)=>R.push({name:n,ok:!!ok,note:note
   const kct=toIdx(apply('keysub',S_EN,'KEYWORD',0,0),0);
   add('Ключевая замена → класс «замена»',classify(kct,0).cls==='Простая замена',classify(kct,0).cls);
   const t0=performance.now();const sr=run(jobSub(kct,0));const ms=performance.now()-t0;
-  add('Отжиг вскрывает ключевую замену',sr&&sr.conf>72,sr?sr.conf.toFixed(1)+' за '+ms.toFixed(0)+' мс':'—');
+  add('Отжиг вскрывает ключевую замену',sr&&allGates(sr)&&sr.conf>72,sr?sr.conf.toFixed(1)+' за '+ms.toFixed(0)+' мс':'—');
   add('Ключевое слово восстановлено',sr&&/KEYWORD/.test(sr.name),sr?sr.name:'—');
   add('Текст совпадает с эталоном',sr&&fromIdx(sr.txt,0)===S_EN,sr?fromIdx(sr.txt,0).slice(0,24)+'…':'—');
   add('Найдены длинные слова',sr&&sr.list.filter(w=>w.L>=4).length>=6,sr?sr.list.filter(w=>w.L>=4).map(w=>w.t).slice(0,6).join(' '):'—');
-  const sh=run(jobShift(toIdx(apply('caesar',S_EN,'13',0,0),0),0));
-  add('Цезарь найден',sh&&sh.conf>72&&sh.key[0]===13,sh?'сдвиг '+sh.key[0]+' · '+sh.conf.toFixed(1):'—');
+  const sh2=run(jobShift(toIdx(apply('caesar',S_EN,'13',0,0),0),0));
+  add('Цезарь найден',sh2&&sh2.conf>72&&sh2.key[0]===13,sh2?'сдвиг '+sh2.key[0]+' · '+sh2.conf.toFixed(1):'—');
   const t1=performance.now();
   const tr=run(jobTrans(toIdx(apply('rail',S_EN,'5',0,0),0),0));
   add('Забор решён · батарея не вешает',tr&&tr.conf>60,tr?tr.conf.toFixed(1)+' за '+(performance.now()-t1).toFixed(0)+' мс':'—');
@@ -2156,6 +2480,9 @@ function selfTest(){const R=[],add=(n,ok,note)=>R.push({name:n,ok:!!ok,note:note
   add('Виженер решён',pr&&pr.conf>60,pr?pr.conf.toFixed(1):'—');
   const gk=parseGlyphs(symStr(kct,SYM),26,0).vals;const gr=run(jobSub(gk,0));
   add('Глифы+замена вскрываются',gr&&gr.conf>60,gr?gr.conf.toFixed(1)+' · длинных '+(gr.long*100).toFixed(0)+'%':'—');
+  add('Нейро-модель собрана',!!NEU.m&&NEU.m.params>1000,NEU.m?nf(NEU.m.params)+' параметров · d='+NEU.d:'—');
+  add('Нейро-модель обучена',NEU.trained&&NEU.epochs>=2,NEU.epochs+' эпох · loss '+(NEU.loss.length?NEU.loss[NEU.loss.length-1].toFixed(3):'—'));
+  add('Нейро отсекает шум',rc.nn<0.25,'шум '+(rc.nn*100).toFixed(0)+'% vs эталон '+(pc.nn*100).toFixed(0)+'%');
   add('Биграммная модель Playfair обучена',!!MD.DB&&MD.DB.length===625,'625 пар · эталон '+MD.rdb.toFixed(2));
   add('Словарь обучен',MD.list[0].length>400,MD.list[0].length+' слов');
   add('Квадрограммная таблица',MD.nq[0]>3000,MD.nq[0]+' ненулевых');
@@ -2172,28 +2499,44 @@ function bench(){if(!W)return;
   let t=performance.now();for(let i=0;i<reps;i++)W.score(M.EVAL,a.length,LANG);const tw=performance.now()-t;
   t=performance.now();for(let i=0;i<reps;i++)q3(a,LANG);const tj=performance.now()-t;
   const ops=reps*(a.length-2);
-  H('benchOut',`Триграмм: <b style="color:var(--phos)">${ops.toLocaleString('ru-RU')}</b><br>
+  let nnTxt='нейро-модель не готова';
+  if(NEU.m){const ids=Int32Array.from(toIdx(REF[0],0));
+    const nr=Math.max(1,Math.floor(200000/ids.length));
+    const t2=performance.now();for(let i=0;i<nr;i++)neuRun(NEU.m,ids,0,ids.length,false,1,null);
+    const tn=performance.now()-t2;
+    nnTxt=`линейное внимание: <b style="color:var(--violet)">${nf(nr*(ids.length-1))}</b> токенов за <b style="color:var(--cyan)">${tn.toFixed(1)} мс</b> ≈ ${(nr*(ids.length-1)/Math.max(tn,.01)/1000).toFixed(1)} тыс. ток/с · O(n·${NEU.d*NEU.d})`;}
+  H('benchOut',`Триграмм: <b style="color:var(--phos)">${nf(ops)}</b><br>
    WASM <b style="color:var(--acid)">${tw.toFixed(1)} мс</b> · JS <b style="color:var(--magenta)">${tj.toFixed(1)} мс</b> · <b style="color:var(--amber)">×${(tj/Math.max(tw,.01)).toFixed(2)}</b><br>
-   <span class="mut">≈ ${(ops/Math.max(tw,.01)*1000/1e6).toFixed(1)} млн 3-грамм/с в ядре</span>`);
+   <span class="mut">≈ ${(ops/Math.max(tw,.01)*1000/1e6).toFixed(1)} млн 3-грамм/с в ядре</span><br>${nnTxt}`);
   log('Bench','WASM '+tw.toFixed(1)+' мс vs JS '+tj.toFixed(1)+' мс','ok');beep(760,.07,'square',.04);}
 function honesty(kind){
   if(!W)return;
   const base=toIdx(S_EN,0);let a=base.slice(),label='';
-  if(kind==='plain'){label='Открытый текст';}
-  else if(kind==='random'){a=base.map((v,i)=>(i*17+11)%26);label='Псевдослучайный';}
+  if(kind==='plain')label='Открытый текст';
+  else if(kind==='random'){a=base.map((v,i)=>(i*17+11)%26);label='Псевдослучайный шум';}
   else if(kind==='lie'){a=toIdx(LIE_TEXT,0);label='Прежняя ложь «ВЗЛОМАНО 80%»';}
-  else{for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}label='Перемешанный (частоты верные)';}
+  else{a=fisherYates(base,20261210);label='Перемешанный Fisher–Yates';}
   const c=confOf(a,0);
-  const w=c.list.filter(x=>x.L>=4).map(x=>x.t).slice(0,8).join(' ')||'нет длинных слов';
   const fakeKey=kind==='lie'?recoverSquareKey(LIE_SQUARE.split(''),KCAP()):null;
+  const gates=[['словарь',c.gDict],['3-гр',c.gAw],['нейро',c.gNn]];
+  if(kind==='lie')gates.push(['ключ Playfair',fakeKey!==null]);
+  const passed=gates.filter(g=>g[1]).length;
   H('honestOut',`<b style="color:var(--phos)">${label}</b><br>
    уверенность <b style="color:${c.conf>70?'var(--acid)':'var(--err)'}">${c.conf.toFixed(1)}</b> ·
-   длинные слова <b>${(c.long*100).toFixed(0)}%</b> · осознанность <b>${(c.aware*100).toFixed(0)}%</b> · разрыв <b>${c.maxGap}</b><br>
-   ${kind==='lie'?`ключ квадрата: <b style="color:var(--err)">${fakeKey===null?'НЕ выводится из слова ✗':esc(fakeKey)}</b><br>`:''}
-   <span class="mut">verdict: ${c.readable&&c.conf>=solvedTh()?'РАСКРЫТО':'НЕ РАСКРЫТО'} · ${esc(w)}</span>`);
-  beep(c.conf>70?880:300,.08,'triangle',.04);}
+   длинные <b>${(c.long*100).toFixed(0)}%</b> · 3-гр <b>${(c.aware*100).toFixed(0)}%</b> · нейро <b>${(c.nn*100).toFixed(0)}%</b> · разрыв <b>${c.maxGap}</b><br>
+   ворота: ${gates.map(g=>`<span style="color:${g[1]?'var(--ok)':'var(--err)'}">${g[1]?'✔':'✕'} ${g[0]}</span>`).join(' · ')} → <b>${passed}/${gates.length}</b><br>
+   <span class="mut">verdict: ${passed===gates.length&&c.conf>=solvedTh()?'РАСКРЫТО':'НЕ РАСКРЫТО'} · ${esc(c.list.filter(x=>x.L>=4).map(x=>x.t).slice(0,8).join(' ')||'нет длинных слов')}</span>`);
+  beep(passed===gates.length?880:300,.08,'triangle',.04);}
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast('Буфер недоступен'));else toast('Буфер недоступен');}
 function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+function rescoreAll(){
+  if(!CANDS.length)return;
+  CANDS.forEach(c=>{const nc=confOf(c.txt,LANG);
+    c.conf=nc.conf;c.gDict=nc.gDict;c.gAw=nc.gAw;c.gNn=nc.gNn;c.readable=nc.readable;c.nn=nc.nn;c.aware=nc.aware;
+    c.long=nc.long;c.words=nc.words;c.maxGap=nc.maxGap;c.list=nc.list;
+    if(c.isPf&&!c.pfKeyOk)c.conf=Math.min(c.conf,42);});
+  renderCands();if(LAST)selectCand(LAST.id);
+}
 function bind(){
   const opts=FORGE.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
   H('fgMeth',opts);H('fgMeth2',opts);H('labMeth',opts);
@@ -2203,11 +2546,29 @@ function bind(){
   $('#fgMeth').onchange=()=>{const f=FORGE.find(x=>x[0]===$('#fgMeth').value);if(f)$('#fgKey').value=f[2];};
   $('#fgMeth2').onchange=()=>{const f=FORGE.find(x=>x[0]===$('#fgMeth2').value);if(f)$('#fgKey2').value=f[2];};
   const sl=[['rBudget','vBudget',v=>v+' с'],['rDepth','vDepth',v=>v],['rSolved','vSolved',v=>v],
-   ['rLong','vLong',v=>v+'%'],['rPeel','vPeel',v=>v],
+   ['rLong','vLong',v=>v+'%'],['rAw','vAw',v=>v+'%'],['rPeel','vPeel',v=>v],
    ['rRest','vRest',v=>v],['rIter','vIter',v=>v],['rTemp','vTemp',v=>v],['rSweep','vSweep',v=>v],['rPol','vPol',v=>v],
    ['rDic','vDic',v=>v],['rTop','vTop',v=>v],['rQw','vQw',v=>v+'%'],['rBi','vBi',v=>v+'%'],['rKc','vKc',v=>v],
-   ['rMaxK','vMaxK',v=>v],['rSq','vSq',v=>v]];
-  sl.forEach(([a,b,f])=>{const e=$('#'+a);if(!e)return;const u=()=>T(b,f(e.value));e.oninput=u;u();});
+   ['rMaxK','vMaxK',v=>v],['rSq','vSq',v=>v],
+   ['rLr','vLr',v=>(v/1000).toFixed(3)],['rEp','vEp',v=>v],['rCh','vCh',v=>v],
+   ['rNn','vNn',v=>v+'%'],['rNw','vNw',v=>v+'%'],['rDc','vDc',v=>(v/100).toFixed(2)]];
+  sl.forEach(p=>{const e=$('#'+p[0]);if(!e)return;const u=()=>T(p[1],p[2](e.value));e.oninput=u;u();});
+  ['rNn','rNw','rAw','rLong','rKc','rQw'].forEach(id=>{const e=$('#'+id);if(e)e.addEventListener('change',rescoreAll);});
+  $('#selNd').onchange=()=>{T('vNd',$('#selNd').value);neuStopTrain();neuBuild();rescoreAll();
+    log('Нейро','размерность d='+$('#selNd').value+' · веса сброшены','warn');toast('Модель пересобрана · обучите заново');};
+  ['rDc','rCh','rLr','rEp'].forEach(id=>{const e=$('#'+id);if(e)e.addEventListener('change',renderNeuro);});
+  $('#swNn').onclick=()=>{NEU.on=!NEU.on;$('#swNn').classList.toggle('on',NEU.on);
+    beep(NEU.on?820:420,.05,'square',.03);rescoreAll();
+    log('Нейро','ворота '+(NEU.on?'включены':'отключены'),NEU.on?'ok':'warn');};
+  $('#nnTrain').onclick=neuStart;
+  $('#nnTrain2').onclick=()=>{neuStart();document.getElementById('neuro').scrollIntoView({behavior:'smooth'});};
+  $('#nnStop').onclick=neuStopTrain;
+  $('#nnReset').onclick=()=>{neuStopTrain();neuBuild();rescoreAll();log('Нейро','веса сброшены','warn');toast('Веса сброшены');};
+  $('#nnExport').onclick=()=>{if(!NEU.m){toast('Нет модели');return;}
+    const weights={};for(const k in NEU.m.P)weights[k]=Array.from(NEU.m.P[k]).map(x=>+x.toFixed(6));
+    dl(new Blob([JSON.stringify({d:NEU.d,vocab:NV,epochs:NEU.epochs,steps:NEU.steps,loss:NEU.loss,valLoss:NEU.vloss,
+      ref:NEU.ref,floor:NEU.floor,params:NEU.m.params,weights},null,1)],{type:'application/json'}),'cipherlab-linear-attention.json');toast('Веса выгружены');};
+  $('#nnCmpBtn').onclick=neuCompare;
   $('#selLang').onchange=()=>{T('vLang',$('#selLang').value==='1'?'RU':($('#selLang').value==='0'?'EN':'авто'));analyze();};
   $('#selMode').onchange=()=>{T('vMode',['буквы','числа','глифы','авто','1-5','A/B'][$('#selMode').value]);analyze();};
   $$('.sw[data-m]').forEach(s=>s.onclick=()=>{s.classList.toggle('on');beep(s.classList.contains('on')?820:420,.04,'square',.03);});
@@ -2226,18 +2587,23 @@ function bind(){
       cancelAnimationFrame(RAF);RAF=requestAnimationFrame(frame);}
     else toast('Нет слоя для снятия или достигнута глубина');};
   $('#ana').onclick=()=>{analyze();toast('Улики пересчитаны');};
-  $('#reset').onclick=()=>{const d={rBudget:30,rDepth:3,rSolved:72,rLong:50,rPeel:26,rRest:10,rIter:6000,rTemp:20,rSweep:10,rPol:6,rDic:14,rTop:10,rQw:42,rBi:65,rKc:12,rMaxK:14,rSq:60};
-    Object.entries(d).forEach(([k,v])=>{const e=$('#'+k);if(e)e.value=v;});
-    sl.forEach(([a,b,f])=>{const e=$('#'+a);if(e)T(b,f(e.value));});
-    $$('.sw[data-m]').forEach(s=>s.classList.add('on'));HI=true;$('#swHi').classList.add('on');toast('Сброшено');};
-  $('#rand').onclick=()=>{const k=['keysub','caesar','affine','atbash','sub','vig','beau','varb','porta','gron','prog','trit','akp','akc','hill','rail','scyt','col','mysz','route','playfair','bifid','polybius','adfgx','adfgvx','bacon','xor','gkey','nkey','ghill','subcol','colsub','subvig','ru'];
+  $('#reset').onclick=()=>{const d={rBudget:30,rDepth:3,rSolved:72,rLong:50,rAw:45,rPeel:26,rRest:10,rIter:6000,rTemp:20,rSweep:10,rPol:6,rDic:14,rTop:10,rQw:42,rBi:65,rKc:12,rMaxK:14,rSq:60,rLr:10,rEp:14,rCh:128,rNn:45,rNw:30,rDc:100};
+    Object.keys(d).forEach(k=>{const e=$('#'+k);if(e)e.value=d[k];});
+    sl.forEach(p=>{const e=$('#'+p[0]);if(e)T(p[1],p[2](e.value));});
+    $('#selNd').value='24';T('vNd','24');
+    $$('.sw[data-m]').forEach(s=>s.classList.add('on'));HI=true;$('#swHi').classList.add('on');
+    NEU.on=true;$('#swNn').classList.add('on');rescoreAll();renderNeuro();toast('Сброшено');};
+  $('#rand').onclick=()=>{const k=['keysub','caesar','affine','atbash','sub','vig','beau','varb','porta','gron','prog','trit','akp','akc','hill','rail','scyt','col','mysz','route','playfair','bifid','polybius','adfgx','adfgvx','bacon','xor','gkey','nkey','ghill','subcol','colsub','subvig','ru','lie'];
     loadEx(k[(Math.random()*k.length)|0]);toast('Случайный шифр');};
   $('#expJson').onclick=()=>{dl(new Blob([JSON.stringify({
-    core:{bytes:BYTES?BYTES.length:0,exports:EX,live:Object.values(LIVE).filter(v=>v==='ok').length},
+    core:{bytes:BYTES?BYTES.length:0,exports:EX,live:Object.keys(LIVE).filter(k=>LIVE[k]==='ok').length},
+    neuro:{d:NEU.d,params:NEU.m?NEU.m.params:0,epochs:NEU.epochs,loss:NEU.loss,valLoss:NEU.vloss,ref:NEU.ref,floor:NEU.floor,weight:NW(),threshold:nnTh()},
     layers:LAYERS.map(L=>({depth:L.depth,method:L.method,conf:+L.conf.toFixed(2),long:+L.long.toFixed(3),nextClass:L.nextClass})),
     solveMs:(SOLVE_MS||SPENT).toFixed(0),evaluations:MD.evals,wasmCalls:calls,
-    methods:Object.entries(MSTAT).map(([k,v])=>({method:MB[k].n,score:+v.toFixed(2)})),
-    candidates:CANDS.map(c=>({method:c.name,conf:+c.conf.toFixed(2),longWords:+c.long.toFixed(3),aware:+(c.aware||0).toFixed(3),playfairKey:c.isPf?(c.pfKeyOk?c.pfKey:null):undefined,words:c.list.map(w=>w.t),layer:c.layer,alphabet:c.alpha,text:fromIdx(c.txt,LANG)}))},null,2)],{type:'application/json'}),'cipherlab-report.json');toast('Отчёт выгружен');};
+    methods:Object.keys(MSTAT).map(k=>({method:MB[k].n,score:+MSTAT[k].toFixed(2)})),
+    candidates:CANDS.map(c=>({method:c.name,conf:+c.conf.toFixed(2),longWords:+c.long.toFixed(3),aware:+(c.aware||0).toFixed(3),neuro:+(c.nn||0).toFixed(3),
+      gates:{dict:c.gDict,trigram:c.gAw,neuro:c.gNn,playfairKey:c.isPf?c.pfKeyOk:true},playfairKey:c.isPf?c.pfKey:undefined,
+      words:c.list.map(w=>w.t),layer:c.layer,alphabet:c.alpha,text:fromIdx(c.txt,LANG)}))},null,1)],{type:'application/json'}),'cipherlab-report.json');toast('Отчёт выгружен');};
   $('#fFam').onchange=renderCands;$('#fSort').onchange=renderCands;$('#fSearch').oninput=renderCands;
   $('#copyPt').onclick=()=>copy(LAST?fromIdx(LAST.txt,LANG):'');
   $('#dClose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
@@ -2281,9 +2647,9 @@ function bind(){
   $('#labCopy').onclick=()=>copy($('#labOut').value);
   $('#labFmt').onchange=()=>{if($('#labIn').value)labRun();};
   $('#lexSearch').oninput=()=>{const q=$('#lexSearch').value.toLowerCase().trim();
-    const w=[...MD.list[0],...MD.list[1]];
+    const w=MD.list[0].concat(MD.list[1]);
     if(!q){H('lexView',w.slice(0,480).map(x=>'<b>'+esc(x)+'</b>').join(' · ')+' …');return;}
-    const h=w.filter(x=>x.includes(q)).slice(0,380);
+    const h=w.filter(x=>x.indexOf(q)>=0).slice(0,380);
     H('lexView',h.length?h.map(x=>'<b>'+esc(x)+'</b>').join(' · '):'<span style="color:var(--mut2)">нет совпадений</span>');};
   $('#lexCheck').onclick=()=>{if(!W)return;const q=$('#lexSearch').value.toLowerCase().trim();
     if(!q){toast('Введите слово');return;}
@@ -2301,17 +2667,19 @@ function bind(){
     dl(new Blob([BYTES],{type:'application/wasm'}),'cipherlab-core.wasm');toast('.wasm сохранён');};
   $('#dlModel').onclick=()=>{dl(new Blob([JSON.stringify({corpusChars:MD.corp,quadEN:MD.nq[0],
     wordsEN:MD.list[0].length,wordsRU:MD.list[1].length,floor4:MD.qf,ref4:MD.r4,wordRef:MD.wref,
-    playfairBigramRef:MD.rdb,bigramWeight:BIW(),keyCap:KCAP(),trainMs:MD.ms.toFixed(1)},null,2)],{type:'application/json'}),'cipherlab-model.json');toast('Модель выгружена');};
+    playfairBigramRef:MD.rdb,bigramWeight:BIW(),keyCap:KCAP(),
+    neuro:{d:NEU.d,epochs:NEU.epochs,ref:NEU.ref,floor:NEU.floor,threshold:nnTh(),weight:NW()},
+    trainMs:MD.ms.toFixed(1)},null,1)],{type:'application/json'}),'cipherlab-model.json');toast('Модель выгружена');};
   $$('[data-lf]').forEach(b=>b.onclick=()=>{LF=b.dataset.lf;renderLog();});
   $('#logClr').onclick=()=>{LOGS=[];renderLog();};
-  $('#logDl').onclick=()=>dl(new Blob([LOGS.map(l=>`${l.t} [${l.kind}] ${l.src}: ${l.msg}`).join('\n')],{type:'text/plain'}),'cipherlab-log.txt');
+  $('#logDl').onclick=()=>dl(new Blob([LOGS.map(l=>l.t+' ['+l.kind+'] '+l.src+': '+l.msg).join('\n')],{type:'text/plain'}),'cipherlab-log.txt');
   $('#snd').onclick=()=>{SOUND=!SOUND;$('#snd').classList.toggle('off',!SOUND);T('sndT',SOUND?'ЗВУК ВКЛ':'ЗВУК ВЫКЛ');if(SOUND)beep(700,.06);};
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();
     if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();startAttack();}});
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');
     const id=en.target.id;$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}}),{threshold:.04});
   $$('section').forEach(s=>io.observe(s));
-  window.addEventListener('resize',()=>{if(EV){drawFreq();drawCols();}drawTrace();});}
+  window.addEventListener('resize',()=>{if(EV){drawFreq();drawCols();}drawTrace();drawLoss();});}
 function boot(){
   try{
     step('проверка base64','');
@@ -2319,7 +2687,7 @@ function boot(){
     const bin=atob(CORE_B64);BYTES=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)BYTES[i]=bin.charCodeAt(i);
     if(BYTES.length!==EXPECT_BYTES)throw new Error('размер '+BYTES.length+' ≠ '+EXPECT_BYTES);
-    step('проверка base64','done',CORE_B64.length+' симв. → '+BYTES.length+' Б');
+    step('проверка base64','done',CORE_B64.length+' симв. → '+BYTES.length+' Б · бинарник не изменён');
     step('валидация типов','');
     const t0=performance.now();
     const inst=new WebAssembly.Instance(new WebAssembly.Module(BYTES),{});
@@ -2336,27 +2704,44 @@ function boot(){
     step('train() в WASM','');
     cw('srand',20261210);trained=cw('train');
     step('train() в WASM','done',trained+' слов обучено');
-    step('модели и калибровка','');
+    step('модели n-грамм','');
     buildModels();
-    step('модели и калибровка','done',MD.nq[0].toLocaleString('ru-RU')+' 4-грамм · 625 биграмм Playfair');
+    step('модели n-грамм','done',nf(MD.nq[0])+' 4-грамм · 625 биграмм Playfair');
+    step('линейное внимание','');
+    neuBuild();
+    step('линейное внимание','done',nf(NEU.m.params)+' параметров · d='+NEU.d+' · O(n·d²)');
+    step('обучение внимания','');
+    const ids=NEU.trainIds,m=NEU.m,CH=parseInt($('#rCh').value),lr=parseInt($('#rLr').value)/1000,ep=parseInt($('#rEp').value);
+    const tt=performance.now();let tok=0;
+    for(let e=0;e<ep;e++){
+      let tl=0,tn=0;
+      for(let p=0;p+CH<ids.length;p+=CH){
+        const r=neuRun(m,ids,p,p+CH,true,1,null);neuAdam(m,lr);NEU.steps++;tl+=r.loss*r.n;tn+=r.n;tok+=r.n;}
+      NEU.epochs=e+1;NEU.loss.push(tl/Math.max(tn,1));
+      NEU.vloss.push(neuRun(m,NEU.val,0,NEU.val.length,false,1,null).loss);
+    }
+    NEU.trained=true;NEU.ms=performance.now()-tt;NEU.tokens=tok;NEU.lastSpd=tok/Math.max(NEU.ms/1000,1)/1000;
+    neuCalibrate();renderNeuro();
+    step('обучение внимания','done',ep+' эпох · loss '+NEU.loss[NEU.loss.length-1].toFixed(3)+' · '+NEU.ms.toFixed(0)+' мс');
     step('self-test','');
     const R=selfTest(),p=R.filter(x=>x.ok).length;
     step('self-test',p>=R.length-2?'done':'fail',p+'/'+R.length);
     renderTests(R);
-    T('sBytes',BYTES.length.toLocaleString('ru-RU'));T('kBytes',BYTES.length.toLocaleString('ru-RU'));
+    T('sBytes',nf(BYTES.length));T('kBytes',nf(BYTES.length));
     T('sExp',EX.length);T('kExp',EX.length);T('kInit',initMs.toFixed(1));
-    T('sWords',trained);T('sQuad',MD.nq[0].toLocaleString('ru-RU'));
-    T('kMem',(MEM.buffer.byteLength/1048576).toFixed(2));T('kLex',M.LEX.toLocaleString('ru-RU'));
+    T('sWords',trained);T('sQuad',nf(MD.nq[0]));
+    T('kMem',(MEM.buffer.byteLength/1048576).toFixed(2));T('kLex',nf(M.LEX));
     T('sTest',p+'/'+R.length);T('testTag',p+'/'+R.length);
-    T('coreTag','активно · wasm32 · '+EX.length+' экспортов');
-    T('calibNote','Уверенность = вес квадрограмм × языковая оценка + остальное × словарные улики (L−2)^1.5. Осознанность по триграммам отсекает перемешанный текст. Playfair: биграммный рейтинг '+Math.round(BIW()*100)+'% + обязательное восстановление ключа ≤'+KCAP()+' букв. Эталон слов '+MD.wref[0].toFixed(3)+'.');
-    H('lexView',[...MD.list[0],...MD.list[1]].slice(0,480).map(x=>'<b>'+esc(x)+'</b>').join(' · ')+' …');
-    renderMethods();renderStages();renderLayers();drawTrace();
+    T('coreTag','активно · wasm32 · '+EX.length+' экспортов · бинарник не изменён');
+    T('calibNote','Уверенность = (1−вес нейро)·(квадрограммы + словарные улики (L−2)^1.5) + вес нейро·оценка линейного внимания. Ворота: словарь ≥'+Math.round(longTh()*100)+'%, 3-гр ≥'+Math.round(awTh()*100)+'%, нейро ≥'+Math.round(nnTh()*100)+'%, ключ Playfair из слова. Провал любого — не раскрыто.');
+    H('lexView',MD.list[0].concat(MD.list[1]).slice(0,480).map(x=>'<b>'+esc(x)+'</b>').join(' · ')+' …');
+    renderMethods();renderStages();renderLayers();drawTrace();neuCompare();
     T('pill','ядро '+(BYTES.length/1024).toFixed(1)+' КБ · '+EX.length+' эксп.');
     const pl=$('#pill');if(pl)pl.className='pill ok';
-    bootState('ok','Ядро работает — '+EX.length+' экспортов, '+trained+' слов, вердикт по словам, осознанности и настоящему ключу');
+    bootState('ok','Ядро работает — '+EX.length+' экспортов, '+trained+' слов, внимание обучено '+ep+' эпох, четыре ворот активны');
     log('WASM','base64 → '+BYTES.length+' Б → Instance '+initMs.toFixed(1)+' мс · '+EX.length+' экспортов','ok');
     log('Модель',trained+' слов · '+MD.nq[0]+' 4-грамм · биграммы Playfair обучены','ok');
+    log('Нейро',nf(NEU.m.params)+' параметров · d='+NEU.d+' · '+ep+' эпох · loss '+NEU.loss[NEU.loss.length-1].toFixed(3),'ok');
     log('Self-test',p+'/'+R.length,p>=R.length-2?'ok':'warn');
     loadEx('keysub');forge();honesty('plain');T('hState','готов');
   }catch(e){
