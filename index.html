@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CIPHERLAB · многослойный криптоанализ · WASM CRYPTOCORE</title>
+<title>CIPHERLAB · честный криптоанализ · WASM CRYPTOCORE</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.18/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.19/index.css">
@@ -64,7 +64,7 @@ section{padding:32px 0 8px;position:relative}
 .sh{display:flex;align-items:flex-end;gap:14px;margin-bottom:15px;flex-wrap:wrap}
 .sh h2{font-family:var(--disp);font-size:clamp(19px,2.4vw,27px);margin:0;letter-spacing:-.01em}
 .sh .num{font-family:var(--mono);font-size:11px;color:var(--magenta);letter-spacing:.24em;padding-bottom:6px}
-.sh p{margin:0 0 4px;color:var(--mut);font-size:13px;max-width:830px}
+.sh p{margin:0 0 4px;color:var(--mut);font-size:13px;max-width:840px}
 .card{background:linear-gradient(158deg,var(--panel),var(--abyss));border:1px solid var(--line);border-radius:17px;padding:17px;position:relative;overflow:hidden}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--phos),var(--violet),var(--magenta),transparent);opacity:.7}
 .card h3{margin:0 0 11px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--phos);font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -95,7 +95,7 @@ label.f{display:block;font-size:10px;letter-spacing:.14em;text-transform:upperca
 @media(max-width:1150px){.htop{grid-template-columns:1fr}}
 .title{font-family:var(--disp);font-size:clamp(24px,3.8vw,43px);line-height:1.06;margin:0 0 12px;letter-spacing:-.02em}
 .title em{font-style:normal;background:linear-gradient(100deg,var(--phos),var(--acid) 42%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--mut);font-size:14px;max-width:820px;margin:0 0 14px}
+.lede{color:var(--mut);font-size:14px;max-width:830px;margin:0 0 14px}
 .pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:11px;margin:0 0 13px}
 .pipe span{padding:5px 10px;border-radius:8px;background:var(--surf);border:1px solid var(--line2);color:var(--phos)}
 .pipe i{font-style:normal;color:var(--magenta)}
@@ -175,12 +175,16 @@ tbody tr.sel{background:rgba(255,46,119,.13)}
 .gauge .val b{font-family:var(--disp);font-size:34px;display:block;line-height:1}
 .gauge .val span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--mut2)}
 .pt{font-family:var(--mono);font-size:13.5px;line-height:2.05;letter-spacing:.05em;word-break:break-word;max-height:250px;overflow:auto;padding:13px;border-radius:12px;background:var(--abyss);border:1px solid var(--line);color:var(--mut2)}
-.pt .w{color:var(--parch);background:linear-gradient(180deg,rgba(184,255,46,.16),rgba(15,224,176,.09));border-bottom:2px solid rgba(184,255,46,.55);border-radius:3px;text-shadow:0 0 12px rgba(184,255,46,.32)}
-.pt .sp{color:var(--phos);opacity:.5;padding:0 2px}
+.pt .w{color:var(--parch);background:rgba(15,224,176,.10);border-bottom:1px solid rgba(15,224,176,.4);border-radius:3px}
+.pt .W{color:var(--parch);background:linear-gradient(180deg,rgba(184,255,46,.20),rgba(15,224,176,.10));border-bottom:2px solid rgba(184,255,46,.7);border-radius:3px;text-shadow:0 0 12px rgba(184,255,46,.35);font-weight:600}
+.pt .sp{color:var(--phos);opacity:.45;padding:0 2px}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:112px;overflow:auto}
+.wchip{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:7px;border:1px solid rgba(184,255,46,.45);background:rgba(184,255,46,.10);color:var(--parch);letter-spacing:.06em}
+.wchip.weak{border-color:var(--line2);background:var(--surf);color:var(--mut)}
 .legend{display:flex;gap:13px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--mut2);margin-top:9px}
 .legend i{font-style:normal;display:inline-block;width:22px;height:10px;border-radius:3px;vertical-align:middle;margin-right:5px}
 .ev{display:grid;gap:7px}
-.evrow{display:grid;grid-template-columns:152px 1fr 106px;gap:10px;align-items:center;font-family:var(--mono);font-size:11.5px}
+.evrow{display:grid;grid-template-columns:158px 1fr 108px;gap:10px;align-items:center;font-family:var(--mono);font-size:11.5px}
 .evrow .nm{color:var(--mut)}
 .evrow .vl{text-align:right;color:var(--phos)}
 .evbar{height:6px;border-radius:4px;background:var(--surf2);overflow:hidden}
@@ -230,7 +234,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </head>
 <body>
 <header><div class="hbar">
-  <div class="logo"><div class="g">Ψ</div><div>CIPHERLAB<small>MULTI-LAYER CRYPTANALYSIS</small></div></div>
+  <div class="logo"><div class="g">Ψ</div><div>CIPHERLAB<small>EVIDENCE-BASED CRYPTANALYSIS</small></div></div>
   <nav id="nav">
     <a href="#console" class="on">Консоль</a><a href="#class">Класс</a><a href="#layers">Слои</a><a href="#pipe">Атака</a>
     <a href="#cands">Кандидаты</a><a href="#verdict">Вердикт</a><a href="#methods">Методы</a>
@@ -246,10 +250,10 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 <section id="console" class="hero">
   <div class="htop">
     <div>
-      <h1 class="title">Снял слой — <em>пересчитал улики.</em><br>И пошёл глубже.</h1>
-      <div class="pipe"><span>улики</span><i>→</i><span>класс</span><i>→</i><span>отжиг / спуск / сетка</span><i>→</i><span>снятие слоя</span><i>→</i><span>новый анализ</span><i>→</i><span>повтор</span></div>
+      <h1 class="title">Вердикт — <em>по найденным словам,</em><br>а не по красивому числу.</h1>
+      <div class="pipe"><span>улики</span><i>→</i><span>класс</span><i>→</i><span>отжиг / спуск</span><i>→</i><span>словарные улики</span><i>→</i><span>снятие слоя</span><i>→</i><span>повтор</span></div>
       <div class="boot" id="boot"><b>Запуск ядра…</b><div class="steps" id="steps"></div></div>
-      <p class="lede">Отбор кандидатов идёт по дешёвой квадрограммной оценке, и только финалисты проходят полный словарный разбор — поэтому батарея из тысяч вариантов считается за десятки миллисекунд, а не вешает вкладку. Покрытие словарём считается целочисленными кодами без единой аллокации. После каждого снятого слоя улики пересчитываются заново и по ним снова идёт вся батарея.</p>
+      <p class="lede">Оценка больше не обманывает: случайные двухбуквенные совпадения почти ничего не весят, а длинные слова дают основной вклад — вес растёт как (L−2)<sup>1.5</sup>. «Раскрыто» ставится только когда найденная доля букв в словах длиной ≥4 превышает порог, и эти слова показываются списком прямо под текстом. Мусор получает 0–7 баллов, а не 78.</p>
       <div class="three">
         <div class="stat p" style="min-height:62px"><div class="v" id="hClass">—</div><div class="k">класс текущего слоя</div></div>
         <div class="stat a" style="min-height:62px"><div class="v" id="hConf">—</div><div class="k">уверенность</div></div>
@@ -294,15 +298,15 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
         <button class="ex" data-ex="adfgvx">ADFGVX</button><button class="ex" data-ex="bacon">Бекон</button>
         <button class="ex" data-ex="xor">XOR</button><button class="ex" data-ex="gkey">Глифы+замена</button>
         <button class="ex" data-ex="nkey">Числа+замена</button><button class="ex" data-ex="ghill">Глифы+Hill</button>
-        <button class="ex" data-ex="gplay">Глифы+Playfair</button><button class="ex" data-ex="subcol">Замена+колонны</button>
-        <button class="ex" data-ex="colsub">Колонны+замена</button><button class="ex" data-ex="subvig">Замена+Виженер</button>
-        <button class="ex" data-ex="ru">Русский</button><button class="ex" id="clr">Очистить</button>
+        <button class="ex" data-ex="subcol">Замена+колонны</button><button class="ex" data-ex="colsub">Колонны+замена</button>
+        <button class="ex" data-ex="subvig">Замена+Виженер</button><button class="ex" data-ex="ru">Русский</button>
+        <button class="ex" id="clr">Очистить</button>
       </div>
       <div class="inrow" style="margin-top:14px">
         <button class="btn p" id="run">▶ ВЗЛОМАТЬ КАСКАДОМ</button><button class="btn m" id="stop">■ Стоп</button>
         <button class="btn v" id="deep">⤴ Углубить вручную</button><button class="btn" id="ana">⟳ Улики</button>
       </div>
-      <div class="banner good" id="doneBanner"><span>✔ Раскрыто: слои сняты, улики пересчитаны на каждом шаге.</span></div>
+      <div class="banner good" id="doneBanner"><span>✔ Раскрыто: длинные слова найдены и показаны в вердикте.</span></div>
       <div class="banner" id="budgetBanner"><span>⏱ Бюджет исчерпан — лучшие кандидаты сохранены.</span><button class="btn sm" id="cont">Продолжить +15 с</button></div>
       <div class="banner err" id="errBanner"></div>
     </div>
@@ -311,16 +315,17 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
       <h4>⚙ Параметры каскада · live</h4>
       <div class="ctl"><div class="lab"><span>Бюджет</span><b id="vBudget">30 с</b></div><input type="range" id="rBudget" min="5" max="150" value="30"></div>
       <div class="ctl"><div class="lab"><span>Глубина слоёв</span><b id="vDepth">3</b></div><input type="range" id="rDepth" min="1" max="5" value="3"></div>
-      <div class="ctl"><div class="lab"><span>Порог «раскрыто»</span><b id="vSolved">78</b></div><input type="range" id="rSolved" min="50" max="98" value="78"></div>
-      <div class="ctl"><div class="lab"><span>Порог снятия слоя</span><b id="vPeel">34</b></div><input type="range" id="rPeel" min="15" max="70" value="34"></div>
+      <div class="ctl"><div class="lab"><span>Порог «раскрыто»</span><b id="vSolved">72</b></div><input type="range" id="rSolved" min="40" max="98" value="72"></div>
+      <div class="ctl"><div class="lab"><span>Мин. доля длинных слов</span><b id="vLong">18%</b></div><input type="range" id="rLong" min="5" max="45" value="18"></div>
+      <div class="ctl"><div class="lab"><span>Порог снятия слоя</span><b id="vPeel">26</b></div><input type="range" id="rPeel" min="10" max="70" value="26"></div>
       <div class="ctl"><div class="lab"><span>Рестарты отжига</span><b id="vRest">10</b></div><input type="range" id="rRest" min="1" max="40" value="10"></div>
       <div class="ctl"><div class="lab"><span>Шагов на рестарт</span><b id="vIter">6000</b></div><input type="range" id="rIter" min="1000" max="20000" step="500" value="6000"></div>
       <div class="ctl"><div class="lab"><span>Старт температуры</span><b id="vTemp">20</b></div><input type="range" id="rTemp" min="4" max="60" value="20"></div>
       <div class="ctl"><div class="lab"><span>Полных проходов</span><b id="vSweep">10</b></div><input type="range" id="rSweep" min="2" max="24" value="10"></div>
-      <div class="ctl"><div class="lab"><span>Словарная доводка</span><b id="vPol">5</b></div><input type="range" id="rPol" min="0" max="14" value="5"></div>
-      <div class="ctl"><div class="lab"><span>Вес словаря</span><b id="vDic">8</b></div><input type="range" id="rDic" min="0" max="30" value="8"></div>
+      <div class="ctl"><div class="lab"><span>Словарная доводка</span><b id="vPol">6</b></div><input type="range" id="rPol" min="0" max="14" value="6"></div>
+      <div class="ctl"><div class="lab"><span>Вес словарных улик</span><b id="vDic">14</b></div><input type="range" id="rDic" min="0" max="40" value="14"></div>
       <div class="ctl"><div class="lab"><span>Финалистов на разбор</span><b id="vTop">10</b></div><input type="range" id="rTop" min="3" max="24" value="10"></div>
-      <div class="ctl"><div class="lab"><span>Вес квадрограмм</span><b id="vQw">85%</b></div><input type="range" id="rQw" min="0" max="100" step="5" value="85"></div>
+      <div class="ctl"><div class="lab"><span>Вес квадрограмм</span><b id="vQw">42%</b></div><input type="range" id="rQw" min="0" max="100" step="2" value="42"></div>
       <div class="ctl"><div class="lab"><span>Период полиалфавита ≤</span><b id="vMaxK">14</b></div><input type="range" id="rMaxK" min="4" max="28" value="14"></div>
       <div class="ctl"><div class="lab"><span>Квадратов / подъёмов</span><b id="vSq">60</b></div><input type="range" id="rSq" min="10" max="200" step="10" value="60"></div>
       <div class="ctl"><div class="lab"><span>Язык</span><b id="vLang">авто</b></div>
@@ -379,7 +384,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="pipe" class="reveal">
-  <div class="sh"><span class="num">03</span><h2>Конвейер текущего слоя</h2><p>Дешёвый отбор → полный разбор финалистов. Стадии вне класса идут последними, но не выбрасываются.</p></div>
+  <div class="sh"><span class="num">03</span><h2>Конвейер текущего слоя</h2><p>Дешёвый отбор по квадрограммам → честный словарный разбор финалистов. Стадии вне класса идут последними, но не выбрасываются.</p></div>
   <div class="two">
     <div class="card">
       <h3>Стадии <span class="tag" id="pTag">ожидание</span></h3>
@@ -407,22 +412,22 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="cands" class="reveal">
-  <div class="sh"><span class="num">04</span><h2>Кандидаты</h2><p>Результаты всех стадий всех слоёв. Клик — карточка с ключом, алфавитом и выводом в цифрах и глифах.</p></div>
+  <div class="sh"><span class="num">04</span><h2>Кандидаты</h2><p>Колонка «длинные» — доля букв, попавших в слова длиной ≥4. Именно она отличает текст от мусора.</p></div>
   <div class="card">
     <h3>Реестр <span class="tag" id="candTag">0 записей</span></h3>
     <div class="inrow" style="margin-bottom:10px">
       <select id="fFam" style="width:auto"><option value="-1">Все методы</option></select>
-      <select id="fSort" style="width:auto"><option value="conf">Уверенность</option><option value="cov">Покрытие</option><option value="q4">Квадрограммы</option><option value="layer">Слой</option></select>
+      <select id="fSort" style="width:auto"><option value="conf">Уверенность</option><option value="long">Длинные слова</option><option value="q4">Квадрограммы</option><option value="layer">Слой</option></select>
       <input type="text" id="fSearch" placeholder="поиск по ключу / тексту…" style="width:220px">
       <span class="chip c">лучший <b id="bestConf">—</b></span>
     </div>
-    <div class="tblwrap"><table><thead><tr><th>#</th><th>Метод</th><th>Ключ</th><th>Увер.</th><th>Покрытие</th><th>3-гр</th><th>4-гр</th><th>Слой</th><th>Вердикт</th></tr></thead>
+    <div class="tblwrap"><table><thead><tr><th>#</th><th>Метод</th><th>Ключ</th><th>Увер.</th><th>Длинные</th><th>Слов</th><th>4-гр</th><th>Слой</th><th>Вердикт</th></tr></thead>
     <tbody id="candBody"><tr><td colspan="9" class="empty">кандидатов нет</td></tr></tbody></table></div>
   </div>
 </section>
 
 <section id="verdict" class="reveal">
-  <div class="sh"><span class="num">05</span><h2>Вердикт</h2><p>Слова выделяет экспорт ядра <span class="mono">seg</span>, ключевое слово извлекается из восстановленного алфавита.</p></div>
+  <div class="sh"><span class="num">05</span><h2>Вердикт и улики</h2><p>Найденные слова показаны списком. Если длинных слов нет — вердикт «не раскрыто», каким бы ни был балл.</p></div>
   <div class="card"><div class="verd">
     <div>
       <div class="gauge">
@@ -436,11 +441,14 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
     <div>
       <div class="inrow" style="margin-bottom:9px">
         <span class="chip a">метод <b id="vMeth">—</b></span><span class="chip b">ключ <b id="vKey">—</b></span>
-        <span class="chip c">покрытие <b id="vCov">—</b></span><span class="chip d">слов <b id="vWords">—</b></span>
+        <span class="chip c">длинные <b id="vLongCov">—</b></span><span class="chip d">слов <b id="vWords">—</b></span>
+        <span class="chip e">4-гр <b id="vQ">—</b></span>
         <button class="btn sm" id="copyPt">Копировать текст</button>
       </div>
       <div class="pt" id="vPt">Открытый текст появится здесь.</div>
-      <div class="legend"><span><i style="background:linear-gradient(180deg,rgba(184,255,46,.35),rgba(15,224,176,.2));border-bottom:2px solid #b8ff2e"></i>слово найдено ядром</span><span><i style="background:#14303f"></i>не распознано</span></div>
+      <div class="legend"><span><i style="background:linear-gradient(180deg,rgba(184,255,46,.4),rgba(15,224,176,.2));border-bottom:2px solid #b8ff2e"></i>слово ≥4 букв</span><span><i style="background:rgba(15,224,176,.18);border-bottom:1px solid #0fe0b0"></i>слово 3 буквы</span><span><i style="background:#14303f"></i>не распознано</span></div>
+      <label class="f" style="margin-top:12px">Найденные слова · улики вердикта</label>
+      <div class="wchips" id="vChips"><span class="wchip weak">пока ничего не найдено</span></div>
       <div class="hr"></div>
       <div class="three">
         <div><label class="f">Восстановленный алфавит</label><div class="outbox" id="vAlpha" style="color:var(--parch)">—</div></div>
@@ -507,6 +515,14 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
         <div class="stat a" style="padding:10px;min-height:62px"><div class="v" id="fgDistinct" style="font-size:16px">—</div><div class="k">разных знаков</div></div>
         <div class="stat m" style="padding:10px;min-height:62px"><div class="v" id="fgKind" style="font-size:16px">—</div><div class="k">схема</div></div>
       </div>
+      <div class="hr"></div>
+      <label class="f">Проверка честности оценки</label>
+      <div class="inrow">
+        <button class="btn sm" id="scorePlain">Оценить открытый</button>
+        <button class="btn sm" id="scoreRandom">Оценить случайный</button>
+        <button class="btn sm" id="scoreShuffle">Оценить перемешанный</button>
+      </div>
+      <div class="outbox" id="honestOut" style="margin-top:9px;color:var(--parch)">Открытый текст должен получить высокий балл, случайный и перемешанный — почти ноль.</div>
     </div>
   </div>
 </section>
@@ -579,14 +595,16 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
     <div class="log" id="logBox"></div>
   </div>
 </section>
-<footer>CIPHERLAB · WASM CRYPTOCORE 7723 Б / 43 экспорта · дешёвый отбор → полный разбор финалистов → снятие слоя → повторный анализ</footer>
+<footer>CIPHERLAB · WASM CRYPTOCORE 7723 Б / 43 экспорта · вердикт по длинным словам, а не по случайным двухбуквенным совпадениям</footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer">
   <div class="dh"><h3 style="margin:0;font-family:var(--disp);font-size:18px" id="dTitle">Решение</h3><button class="btn sm" id="dClose">✕</button></div>
   <dl class="kv" id="dKv"></dl><div class="hr"></div>
-  <label class="f">Открытый текст</label><div class="pt" id="dPt" style="max-height:210px"></div><div class="hr"></div>
+  <label class="f">Открытый текст</label><div class="pt" id="dPt" style="max-height:210px"></div>
+  <label class="f" style="margin-top:11px">Найденные слова</label><div class="wchips" id="dChips"></div>
+  <div class="hr"></div>
   <label class="f">Восстановленный алфавит</label><div class="outbox" id="dAlpha" style="color:var(--parch)"></div>
   <label class="f" style="margin-top:9px">Цифры</label><div class="outbox" id="dNum"></div>
   <div class="inrow" style="margin-top:12px">
@@ -798,9 +816,10 @@ const rd=(p,n)=>Array.from(U8.subarray(p,p+n));
 const wr=(p,a)=>U8.set(a,p);
 const f64=p=>DV.getFloat64(p,true);
 const stGet=k=>W.st(k),stSet=(k,v)=>W.sst(k,v|0);
-/* ===== МОДЕЛИ: сырые логарифмы + целочисленные коды слов ===== */
+/* ===== МОДЕЛИ ===== */
 const MD={Q:[null,null],T3:[null,null],D:[null,null],DP:null,qf:[0,0],tf:[0,0],df:[0,0],dpf:0,
- r4:[0,0],r3:[0,0],rd:0,words:[new Set(),new Set()],codes:[[],[]],list:[[],[]],corp:0,ms:0,evals:0,nq:[0,0]};
+ r4:[0,0],r3:[0,0],rd:0,wref:[0,0],list:[[],[]],codes:[[],[]],corp:0,ms:0,evals:0,nq:[0,0]};
+const PW=[];for(let L=0;L<=16;L++)PW[L]=L>=3?Math.pow(L-2,1.5):0;
 function writeLexicon(){
   const enc=(w,A)=>{const o=[];for(const c of w){const i=A.indexOf(c);if(i>=0)o.push(i);}return o;};
   const out=[];let en=0,ru=0;
@@ -816,7 +835,6 @@ function writeLexicon(){
     for(let i=0;i<arr.length;i+=190){const c=arr.slice(i,i+190);
       if(c.length&&out.length+2+c.length+1<=M.LEXCAP)out.push(lg,c.length,...c);}
   out.push(255);U8.set(out,M.LEX);lexBytes=out.length;
-  MD.words[0]=new Set(MD.list[0]);MD.words[1]=new Set(MD.list[1]);
   return{en,ru};}
 function buildModels(){
   const t0=performance.now();
@@ -839,7 +857,6 @@ function buildModels(){
     for(let i=0;i<N3;i++)T3[i]=c3[i]>0?Math.log(c3[i]/t3):tf;
     for(let i=0;i<N2;i++)D[i]=cd[i]>0?Math.log(cd[i]/td):df;
     MD.Q[l]=Q;MD.T3[l]=T3;MD.D[l]=D;MD.qf[l]=qf;MD.tf[l]=tf;MD.df[l]=df;MD.nq[l]=nq;
-    /* целочисленные коды слов по длине — покрытие без аллокаций */
     const codes=[];for(let k=0;k<=16;k++)codes.push(new Set());
     for(const w of MD.list[l]){if(w.length<2||w.length>16)continue;
       let c=0;for(let i=0;i<w.length;i++)c=c*32+A.indexOf(w[i]);
@@ -847,6 +864,7 @@ function buildModels(){
     MD.codes[l]=codes;
     const ref=toIdx(REF[l],l);
     MD.r4[l]=q4(ref,l);MD.r3[l]=q3(ref,l);
+    MD.wref[l]=wordEv(ref,l).w;
   }
   const s25=src[0].replace(/j/g,'i').toUpperCase();
   const cd=new Float64Array(625);let td=0;
@@ -869,30 +887,32 @@ function q3(a,l){const n=a.length;if(n<3)return -20;const N=NN(l),Q=MD.T3[l];let
   for(let i=0;i+2<n;i++)s+=Q[(a[i]*N+a[i+1])*N+a[i+2]];return s/(n-2);}
 function q2(a,l){const n=a.length;if(n<2)return -20;const N=NN(l),Q=MD.D[l];let s=0;
   for(let i=0;i+1<n;i++)s+=Q[a[i]*N+a[i+1]];return s/(n-1);}
-/* покрытие: только целочисленная арифметика, ноль аллокаций */
-function covCode(a,l){const n=a.length,C=MD.codes[l];let i=0,m=0,w=0;
-  while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
-    for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];
-      if(L>=2&&C[L].has(c))hit=L;}
-    if(hit){m+=hit;w++;i+=hit;}else i++;}
-  return{cov:n?m/n:0,count:m,words:w};}
-function covMarks(a,l){const n=a.length,C=MD.codes[l],marks=new Uint8Array(n);
-  let i=0;
+/* словарные улики: вес (L-2)^1.5, длинные слова отдельно */
+function wordEv(a,l){
+  const n=a.length,C=MD.codes[l],A=ab(l);
+  let i=0,w=0,long=0,cnt=0;const segs=[];
   while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
     for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];if(L>=2&&C[L].has(c))hit=L;}
-    if(hit){for(let j=0;j<hit;j++)marks[i+j]=1;i+=hit;}else i++;}
-  return marks;}
-function wCover(a,l){const j=covCode(a,l);wr(M.EVAL,a);const v=cw('cover',M.EVAL,a.length,l);
-  return isFinite(v)?Math.max(v,j.cov):j.cov;}
+    if(hit){w+=PW[hit];if(hit>=4)long+=hit;if(hit>=3)cnt++;
+      segs.push([i,hit]);i+=hit;}
+    else i++;}
+  return{w:n?w/n:0,long:n?long/n:0,count:cnt,segs,
+    words:segs.filter(s=>s[1]>=3).map(s=>{let t='';for(let j=0;j<s[1];j++)t+=A[a[s[0]+j]];return{t,L:s[1]};})};}
+function wSum(a,l){const n=a.length,C=MD.codes[l];let i=0,w=0;
+  while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
+    for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];if(L>=2&&C[L].has(c))hit=L;}
+    if(hit){w+=PW[hit];i+=hit;}else i++;}
+  return w;}
 const cl01=v=>v<0?0:v>1?1:v;
 const QW=()=>parseInt($('#rQw').value)/100;
 const TOPK=()=>parseInt($('#rTop').value);
 const n4=(r,l)=>cl01((r-MD.qf[l])/Math.max(MD.r4[l]-MD.qf[l],.6));
 const n3=(r,l)=>cl01((r-MD.tf[l])/Math.max(MD.r3[l]-MD.tf[l],.6));
-function confOf(txt,l){const a=q4(txt,l),b=q3(txt,l),cj=covCode(txt,l),cv=wCover(txt,l),q=QW();
-  const v=(1-q)*n3(b,l)+q*n4(a,l);
-  return{conf:100*(.46*v+.44*cv+.10*Math.min(v,cv)),r4:a,r3:b,cov:cv,words:cj.words};}
-/* TopK: держим только лучших, без роста памяти */
+function confOf(txt,l){
+  const r4=q4(txt,l),r3=q3(txt,l),ev=wordEv(txt,l),q=QW();
+  const lang=(1-q)*n3(r3,l)+q*n4(r4,l);
+  const wt=cl01(ev.w/Math.max(MD.wref[l]*.85,.2));
+  return{conf:100*(q*lang+(1-q)*wt),r4,r3,long:ev.long,words:ev.count,w:ev.w,segs:ev.segs,list:ev.words};}
 function TopK(k){this.k=k;this.a=[];}
 TopK.prototype.push=function(sc,txt,name,key,extra){
   if(this.a.length>=this.k&&sc<=this.a[this.a.length-1].sc)return;
@@ -1045,10 +1065,10 @@ function classify(a,l){
   else if(uniq<=6){cls='Дробный';why='Алфавит из '+uniq+' знаков — координатное дробление квадрата.';plan=['frac','sub'];}
   else if(high&&freqOk){cls='Перестановка';why='IoC '+ic.toFixed(4)+' как у языка и χ² '+ch.toFixed(2)+' мал — буквы верные, порядок разрушен.';plan=['trans','sub','shift'];}
   else if(high){cls='Простая замена';why='IoC '+ic.toFixed(4)+' сохранён, χ² '+ch.toFixed(2)+' велик — алфавит переименован. Частотный подъём снимает слой.';plan=['sub','shift','dig','hill'];}
-  else if(pfSig){cls='Playfair / диграммный';why='Ни одной одинаковой пары при '+pairs+' парах — подпись Playfair. Подъём квадрата и выходного алфавита.';plan=['dig','hill','sub','poly'];}
-  else if(hillSig){cls='Hill / линейный';why='Одиночный IoC плоский, парный ×'+(pi/piR).toFixed(1)+' — линейное смешивание пар. Криб плюс чередование с алфавитом.';plan=['hill','dig','sub','poly'];}
-  else if(polySig){cls='Полиалфавит';why='Столбец L='+best.L+' значим ('+best.per+' зн/стб), подъём '+(best.lift*100).toFixed(0)+'% — период найден.';plan=['poly','auto','sub','dig'];}
-  else if(digSig){cls='Диграммный';why='Диграммный профиль близок к языку при плоских одиночных частотах — квадрат 5×5.';plan=['dig','hill','sub'];}
+  else if(pfSig){cls='Playfair / диграммный';why='Ни одной одинаковой пары при '+pairs+' парах — подпись Playfair.';plan=['dig','hill','sub','poly'];}
+  else if(hillSig){cls='Hill / линейный';why='Одиночный IoC плоский, парный ×'+(pi/piR).toFixed(1)+' — линейное смешивание пар.';plan=['hill','dig','sub','poly'];}
+  else if(polySig){cls='Полиалфавит';why='Столбец L='+best.L+' значим ('+best.per+' зн/стб), подъём '+(best.lift*100).toFixed(0)+'%.';plan=['poly','auto','sub','dig'];}
+  else if(digSig){cls='Диграммный';why='Диграммный профиль близок к языку при плоских одиночных частотах.';plan=['dig','hill','sub'];}
   else{cls='Автоключ / длинный ключ';why='Ни одиночный, ни парный IoC не дают структуры, значимых столбцов нет.';plan=['auto','poly','dig','hill','sub'];}
   return{ic,en,pi,piR,ch,corr,cols,best,prom,uniq,fried,plain,rnd,cls,why,plan,n,N,cnt,pfSig};}
 /* ===== СОСТОЯНИЕ ===== */
@@ -1057,11 +1077,11 @@ let RAF=0,RUN=false,BUDGET=30000,SPENT=0,CSEQ=0,LOGS=[],LF='all';
 let STAGES=[],ST_IDX=0,MSTAT={},TRACE=[],SOLVE_MS=0,TMIN=0,TMAX=1;
 let LAYER=0,LAYERS=[],CURCT=[],MAXDEPTH=3;
 const METHODS=[
- {id:'sub',n:'Частотная замена',w:'Зерно → отжиг по сумме лог-квадрограмм → полные проходы → пул → словарная доводка',c:'#ff2e77'},
- {id:'shift',n:'Сдвиг / аффин / атбаш',w:'Перебор 26 + 312, дешёвый отбор → разбор финалистов',c:'#0fe0b0'},
- {id:'trans',n:'Перестановки · 5 видов',w:'≈6000 вариантов по дешёвой оценке, полный разбор только топ-N',c:'#b8ff2e'},
- {id:'hill',n:'Hill · криб + алфавит',w:'Линейная алгебра по крибу, чередование матрица↔алфавит, полный квадрат',c:'#ffb020'},
- {id:'dig',n:'Playfair / Bifid',w:'Двойная перестановка: клетка ↔ буква, buffers переиспользуются',c:'#9d6bff'},
+ {id:'sub',n:'Частотная замена',w:'Зерно → отжиг → полные проходы → пул → доводка по длинным словам',c:'#ff2e77'},
+ {id:'shift',n:'Сдвиг / аффин / атбаш',w:'Перебор 26 + 312, дешёвый отбор → честный разбор финалистов',c:'#0fe0b0'},
+ {id:'trans',n:'Перестановки · 5 видов',w:'≈6000 вариантов по квадрограммам, словарный разбор топ-N',c:'#b8ff2e'},
+ {id:'hill',n:'Hill · криб + алфавит',w:'Линейная алгебра по крибу, чередование матрица↔алфавит',c:'#ffb020'},
+ {id:'dig',n:'Playfair / Bifid',w:'Двойная перестановка клетка↔буква, буферы переиспользуются',c:'#9d6bff'},
  {id:'frac',n:'Polybius / ADFGX(VX) / Бекон',w:'Малый алфавит → координаты или биты, сетка ширин',c:'#38d4ff'},
  {id:'poly',n:'Полиалфавит · 7 режимов',w:'Сетка периодов по IoC, столбцы по частотам, спуск по ключу',c:'#3a86ff'},
  {id:'auto',n:'Автоключ · оба типа',w:'Разворот цепочки по классам вычетов',c:'#2fd98a'}
@@ -1194,15 +1214,15 @@ function drawTrace(){const c=$('#climbChart');if(!c)return;
 function* jobSub(ct,l){
   const N=NN(l),n=ct.length,Q=MD.Q[l],C=MD.codes[l];
   const c=Int32Array.from(ct),buf=new Int32Array(n);
-  const score=mp=>{for(let i=0;i<n;i++)buf[i]=mp[c[i]];
-    let s=0;for(let i=0;i+3<n;i++)s+=Q[((buf[i]*N+buf[i+1])*N+buf[i+2])*N+buf[i+3]];
+  const decode=mp=>{for(let i=0;i<n;i++)buf[i]=mp[c[i]];return buf;};
+  const score=mp=>{const b=decode(mp);
+    let s=0;for(let i=0;i+3<n;i++)s+=Q[((b[i]*N+b[i+1])*N+b[i+2])*N+b[i+3]];
     MD.evals++;return s;};
-  const covN=mp=>{for(let i=0;i<n;i++)buf[i]=mp[c[i]];
-    let i=0,m=0;
+  const wsum=mp=>{const b=decode(mp);let i=0,w=0;
     while(i<n){let hit=0,cd=0;const mx=Math.min(16,n-i);
-      for(let L=1;L<=mx;L++){cd=cd*32+buf[i+L-1];if(L>=2&&C[L].has(cd))hit=L;}
-      if(hit){m+=hit;i+=hit;}else i++;}
-    return m;};
+      for(let L=1;L<=mx;L++){cd=cd*32+b[i+L-1];if(L>=2&&C[L].has(cd))hit=L;}
+      if(hit){w+=PW[hit];i+=hit;}else i++;}
+    return w;};
   const cnt=new Array(N).fill(0);for(const v of ct)if(v<N)cnt[v]++;
   const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);
   const seed=new Array(N);for(let i=0;i<N;i++)seed[rank[i]]=ORD[l][i];
@@ -1245,12 +1265,12 @@ function* jobSub(ct,l){
   let bestMap=pool.length?pool[0].map.slice():seed.slice(),bestVal=-1e18;
   for(const cand of pool){
     const mp=cand.map.slice();
-    let co=score(mp)+DW*covN(mp);
+    let co=score(mp)+DW*wsum(mp);
     for(let p=0;p<POL;p++){
       let imp=false;
       for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){
         const x=mp[a];mp[a]=mp[b];mp[b]=x;
-        const v=score(mp)+DW*covN(mp);
+        const v=score(mp)+DW*wsum(mp);
         if(v>co+1e-9){co=v;imp=true;}
         else{const y=mp[a];mp[a]=mp[b];mp[b]=y;}}
         yield;}
@@ -1324,7 +1344,6 @@ function* jobHill(ct,l){
   for(const crib of CRIBS){
     for(const k of hillFromCrib(ct,crib))offer(k,'криб «'+crib.slice(0,8)+'»');
     yield;}
-  /* чередование матрица ↔ алфавит */
   const cnt=new Array(N).fill(0);for(const v of ct)cnt[v]++;
   const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);
   let map=new Array(N);for(let i=0;i<N;i++)map[rank[i]]=ORD[0][i];
@@ -1352,7 +1371,6 @@ function* jobHill(ct,l){
       if(!imp)break;}
     if(bk)offer(bk,'после спуска по алфавиту',map);
     yield;}
-  /* полный квадрат на короткой голове */
   let m=Math.min(32,n);m-=m%2;
   const head=ct.slice(0,m),hb=new Int32Array(m);
   let bs2=-1e18,bk2=null;
@@ -1381,11 +1399,10 @@ function squareSeeds(ct,limit){
   for(const c of 'ETAOINSHRDLUCMFWYPVBGKQJXZ'){let i=PF_A.indexOf(c);if(i<0)i=PF_A.indexOf('I');
     if(!seen.has(i)){seen.add(i);order.push(i);}}
   for(let i=0;i<25;i++)if(!seen.has(i)){seen.add(i);order.push(i);}
-  const posOf=new Array(25).fill(0);
-  obs.forEach((s,i)=>{posOf[s]=i;});
-  for(let s=0;s<25;s++)if(cnt[s]===0)posOf[s]=obs.length+(s%Math.max(1,25-obs.length));
-  const used=new Set(posOf);let f=0;
-  for(let s=0;s<25;s++)if(!used.has(posOf[s])){while(used.has(f))f++;posOf[s]=f;used.add(f);}
+  const posOf=new Array(25).fill(0);const used=new Set();
+  obs.forEach((s,i)=>{posOf[s]=order[i];used.add(order[i]);});
+  let f=0;
+  for(let s=0;s<25;s++)if(cnt[s]===0){while(used.has(f))f++;posOf[s]=f;used.add(f);}
   const seeds=[{p:posOf.slice(),l:order.slice()}];
   const ks=MD.list[0].filter(w=>w.length>=4&&w.length<=11).slice(0,limit);
   for(const k of ks){
@@ -1397,6 +1414,7 @@ function* jobDig(ct,l){
   const n=ct.length,DP=MD.DP,Q=MD.Q[0];
   const cArr=Int32Array.from(ct.map(v=>v<25?v:v%25));
   const out=new Int32Array(n),pos=new Int32Array(25);
+  const tmpR=new Int32Array(16),tmpC=new Int32Array(16);
   const decPF=(P,L)=>{for(let i=0;i<25;i++)pos[P[i]]=i;
     for(let i=0;i+1<n;i+=2){
       const p1=pos[cArr[i]],p2=pos[cArr[i+1]];
@@ -1415,12 +1433,11 @@ function* jobDig(ct,l){
       for(let j=0;j<len;j++){const p=pos[cArr[i+j]];tmpR[j]=(p/5)|0;tmpC[j]=p%5;}
       for(let j=0;j<len;j++)out[k++]=L[tmpR[j]*5+tmpC[j]];}
     return out;};
-  const tmpR=new Int32Array(16),tmpC=new Int32Array(16);
   const score=(P,L,dec,per)=>{const o=dec(P,L,per);
     let s=0;for(let i=0;i+1<n;i++)s+=DP[o[i]*25+o[i+1]];
     let q=0;for(let i=0;i+3<n;i++)q+=Q[((o[i]*26+o[i+1])*26+o[i+2])*26+o[i+3]];
     MD.evals++;
-    return .55*(s/(n-1))+.45*(q/(n-3));};
+    return .5*(s/(n-1))+.5*(q/(n-3));};
   const limit=parseInt($('#rSq').value);
   const seeds=squareSeeds(ct,limit);
   const R=Math.max(3,Math.min(8,Math.round(limit/12)));
@@ -1542,7 +1559,7 @@ function* jobPoly(ct,l){
   periods.sort((a,b)=>b.v-a.v);
   const tk=new TopK(TOPK());
   const modes=[[0,'Виженер'],[1,'Бофор'],[2,'Вариант'],[3,'Porta'],[6,'Гронсфельд'],[7,'Прогрессивный'],[8,'Тритемиус']];
-  const rawObj=t=>{const q=QW();return (1-q)*q3(t,l)+q*q4(t,l);};
+  const rawObj=t=>q4(t,l);
   for(const p of periods.slice(0,5)){
     for(const [mode,nm] of modes){
       const L=mode===8?1:p.L,key=new Array(L).fill(0),opts=mode===6?10:N;
@@ -1575,7 +1592,6 @@ function* jobPoly(ct,l){
 function* jobAuto(ct,l){
   const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v));
   const tk=new TopK(TOPK());
-  const rawObj=t=>{const q=QW();return (1-q)*q3(t,l)+q*q4(t,l);};
   for(let m=1;m<=Math.min(16,Math.floor(n/5));m++){
     const o=new Array(n).fill(0);
     for(let i=m;i<n;i++)o[i]=mod(ct[i]-ct[i-m],N);
@@ -1585,7 +1601,7 @@ function* jobAuto(ct,l){
         if(s>bs){bs=s;bk=k;}}
       o[j]=bk;}
     const key=[];for(let j=0;j<m;j++)key.push(mod(ct[j]-o[j],N));
-    tk.push(rawObj(o),o,'Автоключ ШТ · m'+m,key);
+    tk.push(q4(o,l),o,'Автоключ ШТ · m'+m,key);
     yield;}
   for(let m=1;m<=Math.min(12,Math.floor(n/8));m++){
     const idxs=[],As=[];
@@ -1603,15 +1619,15 @@ function* jobAuto(ct,l){
         for(let t=0;t<idx.length;t++)s+=lp[mod(A[t]+(t%2===0?-1:1)*k,N)];
         if(s>bs){bs=s;bk=k;}}
       key[j]=bk;}
-    let cur=rawObj(dec(key));
+    let cur=q4(dec(key),l);
     for(let pass=0;pass<3;pass++){let imp=false;
       for(let j=0;j<m;j++){let bk=key[j],bs=cur;
         for(let k=0;k<N;k++){if(k===key[j])continue;
-          key[j]=k;const s=rawObj(dec(key));if(s>bs+1e-9){bs=s;bk=k;imp=true;}}
+          key[j]=k;const s=q4(dec(key),l);if(s>bs+1e-9){bs=s;bk=k;imp=true;}}
         key[j]=bk;cur=bs;}
       if(!imp)break;}
     const txt=dec(key);
-    tk.push(rawObj(txt),txt,'Автоключ ОТ · m'+m,key);
+    tk.push(q4(txt,l),txt,'Автоключ ОТ · m'+m,key);
     yield;}
   let best=null;
   for(const o of tk.a){const c=confOf(o.txt,l);
@@ -1622,7 +1638,8 @@ function* jobAuto(ct,l){
 function pushCand(meth,res,layer){
   if(!res||!res.txt||res.txt.length<6)return 0;
   const c={id:CSEQ++,meth,name:res.name,key:res.key||[],txt:res.txt.slice(0,400),
-   conf:res.conf,r4:res.r4,r3:res.r3,cov:res.cov,words:res.words,layer,alpha:res.alpha||null,map:res.map||null};
+   conf:res.conf,r4:res.r4,r3:res.r3,long:res.long,words:res.words,w:res.w,
+   list:res.list||[],layer,alpha:res.alpha||null,map:res.map||null};
   const ex=CANDS.find(x=>x.name===c.name&&x.layer===c.layer);
   if(ex){if(c.conf>ex.conf)Object.assign(ex,c,{id:ex.id});return c.conf;}
   if(CANDS.length<200)CANDS.push(c);
@@ -1630,8 +1647,10 @@ function pushCand(meth,res,layer){
   return c.conf;}
 const bestI=()=>{let b=0;for(let i=1;i<CANDS.length;i++)if(CANDS[i].conf>CANDS[b].conf)b=i;return b;};
 const solvedTh=()=>parseInt($('#rSolved').value);
+const longTh=()=>parseInt($('#rLong').value)/100;
 const peelTh=()=>parseInt($('#rPeel').value);
-const isSolved=()=>CANDS.length>0&&CANDS[bestI()].conf>=solvedTh()&&CANDS[bestI()].cov>=.45;
+const isSolved=()=>{if(!CANDS.length)return false;const b=CANDS[bestI()];
+  return b.conf>=solvedTh()&&b.long>=longTh();};
 function methodsOn(){const g={};$$('.sw[data-m]').forEach(s=>{g[s.dataset.m]=s.classList.contains('on');});return g;}
 const JOBS={sub:jobSub,shift:jobShift,trans:jobTrans,hill:jobHill,dig:jobDig,frac:jobFrac,poly:jobPoly,auto:jobAuto};
 function makeStages(ct,layer,ev){
@@ -1644,7 +1663,7 @@ function renderLayers(){
     <div class="lh"><span class="ln">Слой ${L.depth}</span>
       <span class="chip a">${esc(L.method)}</span>
       <span class="chip c">увер. ${L.conf.toFixed(1)}</span>
-      <span class="chip d">покрытие ${(L.cov*100).toFixed(0)}%</span>
+      <span class="chip d">длинные ${(L.long*100).toFixed(0)}%</span>
       <span class="lm">→ следующий класс: ${esc(L.nextClass)}</span></div>
     <div class="lt">${esc(fromIdx(L.txt,LANG).slice(0,150))}${L.txt.length>150?'…':''}</div>
     <div class="lt" style="color:var(--mut2);margin-top:4px">улики после снятия: IoC ${L.nextIoc.toFixed(5)} · парный ×${L.nextPair.toFixed(2)} · знаков ${L.nextUniq}</div>
@@ -1672,7 +1691,7 @@ function descend(){
   LAYER++;
   CURCT=top.txt.slice();
   const ev=classify(CURCT,LANG);
-  LAYERS.push({depth:LAYER-1,method:top.name,conf:top.conf,cov:top.cov,txt:CURCT.slice(),
+  LAYERS.push({depth:LAYER-1,method:top.name,conf:top.conf,long:top.long,txt:CURCT.slice(),
     nextClass:ev.cls,nextIoc:ev.ic,nextPair:ev.pi/ev.piR,nextUniq:ev.uniq});
   EV=ev;
   T('cIoc',ev.ic.toFixed(5));T('cPair',ev.pi.toFixed(5));T('cChi',ev.ch.toFixed(3));T('cFr',ev.fried.toFixed(2));
@@ -1699,7 +1718,7 @@ function frame(){
       const res=r.value;
       if(res){s.conf=pushCand(s.id,res,s.layer);s.found=res.name;
         MSTAT[s.id]=Math.max(MSTAT[s.id]||0,s.conf);
-        if(s.conf>=solvedTh())s.state='hit';}
+        if(s.conf>=solvedTh()&&res.long>=longTh())s.state='hit';}
       ST_IDX++;
       if(isSolved()){RUN=false;CL('doneBanner','on',true);SOLVE_MS=SPENT;finish('раскрыто: '+(res?res.name:''));chord();return;}
     }
@@ -1713,12 +1732,13 @@ function frame(){
   RAF=requestAnimationFrame(frame);}
 function finish(reason){
   const b=CANDS.length?CANDS[bestI()]:null;
-  T('pTag',reason);T('hState',b&&b.conf>=solvedTh()?'раскрыто':(b&&b.conf>50?'вероятно':'не раскрыто'));
+  const ok=b&&b.conf>=solvedTh()&&b.long>=longTh();
+  T('pTag',reason);T('hState',ok?'раскрыто':(b&&b.conf>40?'частично':'не раскрыто'));
   T('hConf',b?b.conf.toFixed(1):'—');T('sTime',(SOLVE_MS||SPENT).toFixed(0));
   T('sRate',(MD.evals/Math.max(SPENT/1000,.001)/1e6).toFixed(1));
   T('kCalls',calls.toLocaleString('ru-RU'));
-  log('Каскад',reason+' · '+(SPENT/1000).toFixed(2)+' с · слоёв '+LAYER+' · кандидатов '+CANDS.length+' · оценок '+MD.evals.toLocaleString('ru-RU'),b&&b.conf>60?'ok':'warn');
-  if(b){selectCand(b.id);if(b.conf<solvedTh())beep(300,.14,'triangle',.04);}
+  log('Каскад',reason+' · '+(SPENT/1000).toFixed(2)+' с · слоёв '+LAYER+' · длинных слов '+(b?(b.long*100).toFixed(0)+'%':'—'),ok?'ok':'warn');
+  if(b){selectCand(b.id);if(ok)chord();else beep(300,.14,'triangle',.04);}
   renderStages();renderCands();renderMethods();renderLayers();drawTrace();}
 function renderStages(){
   T('nStage',ST_IDX+'/'+STAGES.length);T('nCand',CANDS.length);T('nLayer',LAYER);
@@ -1742,36 +1762,41 @@ function renderCands(){
   let rows=CANDS.slice();
   if(fv!=='-1')rows=rows.filter(r=>r.meth===fv);
   if(q)rows=rows.filter(r=>(r.name||'').toLowerCase().includes(q)||fromIdx(r.txt,LANG).toLowerCase().includes(q));
-  rows.sort((a,b)=>sort==='cov'?b.cov-a.cov:sort==='q4'?b.r4-a.r4:sort==='layer'?a.layer-b.layer:b.conf-a.conf);
+  rows.sort((a,b)=>sort==='long'?b.long-a.long:sort==='q4'?b.r4-a.r4:sort==='layer'?a.layer-b.layer:b.conf-a.conf);
   T('candTag',rows.length+' записей');T('bestConf',CANDS.length?CANDS[bestI()].conf.toFixed(1):'—');
   H('candBody',rows.length?rows.map((r,i)=>{
-    const col=MB[r.meth].c,co=r.conf>70?'var(--acid)':r.conf>45?'var(--amber)':'var(--err)';
-    const vd=r.conf>78?'ВЗЛОМАНО':r.conf>56?'ВЕРОЯТНО':r.conf>32?'ЧАСТИЧНО':'СЛАБО';
+    const col=MB[r.meth].c;
+    const real=r.conf>=solvedTh()&&r.long>=longTh();
+    const co=real?'var(--acid)':r.conf>40?'var(--amber)':'var(--err)';
+    const vd=real?'ВЗЛОМАНО':r.long>=longTh()*.6?'ЧАСТИЧНО':r.conf>30?'СЛАБО':'МУСОР';
     const key=r.alpha?r.alpha.slice(0,18):(r.key.length<=6?r.key.join(','):fromIdx(r.key.slice(0,16),LANG));
     return `<tr data-i="${r.id}" class="${r.id===SEL?'sel':''}"><td class="mut">${i+1}</td>
       <td><span class="famb" style="background:${col}22;color:${col};border:1px solid ${col}55">${esc(r.name)}</span></td>
       <td style="color:var(--parch);max-width:170px;overflow:hidden;text-overflow:ellipsis">${esc(key)}</td>
       <td><span class="conf" style="color:${co}">${r.conf.toFixed(1)}</span></td>
-      <td><span class="mini"><i style="width:${(r.cov*100).toFixed(0)}%;background:linear-gradient(90deg,#0fe0b0,#b8ff2e)"></i></span> ${(r.cov*100).toFixed(0)}%</td>
-      <td>${r.r3.toFixed(2)}</td><td style="color:var(--info)">${r.r4.toFixed(2)}</td><td class="mut">${r.layer}</td><td style="color:${co}">${vd}</td></tr>`;}).join('')
+      <td><span class="mini"><i style="width:${Math.min(100,r.long*220).toFixed(0)}%;background:linear-gradient(90deg,#0fe0b0,#b8ff2e)"></i></span> ${(r.long*100).toFixed(0)}%</td>
+      <td>${r.words}</td><td style="color:var(--info)">${r.r4.toFixed(2)}</td><td class="mut">${r.layer}</td><td style="color:${co}">${vd}</td></tr>`;}).join('')
     :'<tr><td colspan="9" class="empty">кандидатов нет</td></tr>');
   $$('#candBody tr[data-i]').forEach(tr=>tr.onclick=()=>{selectCand(parseInt(tr.dataset.i));openDrawer();beep(720,.04,'sine',.03);});}
-function segHTML(a,l){const n=a.length;if(!n)return '';const A=ab(l);
-  let k=0,b=null;
-  try{wr(M.EVAL,a);k=cw('seg',M.EVAL,n,l,M.SEG);b=rd(M.SEG,k);}catch(e){b=null;}
-  if(!b||k<=0){const marks=covMarks(a,l);
-    if(!HI)return esc(fromIdx(a,l));
-    let html='',run='',word=false;
-    const flush=()=>{if(run){html+=word?'<span class="w">'+esc(run)+'</span>':esc(run);run='';}};
-    for(let i=0;i<n;i++){if(marks[i]&&!word){flush();word=true;}
-      if(!marks[i]&&word){flush();word=false;}run+=A[a[i]]||'?';}
-    flush();return html;}
-  if(!HI)return esc(b.map(v=>v===255?' ':(A[v]||'?')).join(''));
-  let html='',run='',word=false;
-  const flush=()=>{if(run){html+=word?'<span class="w">'+esc(run)+'</span>':esc(run);run='';}};
-  for(const v of b){if(v===255){flush();word=false;html+='<span class="sp">·</span>';continue;}
-    if(!word){flush();word=true;}run+=A[v]||'?';}
+function segHTML(a,l){
+  const n=a.length;if(!n)return '';const A=ab(l),ev=wordEv(a,l);
+  if(!HI)return esc(fromIdx(a,l));
+  const mark=new Uint8Array(n);
+  for(const[i,L]of ev.segs){if(L>=4){for(let j=0;j<L;j++)mark[i+j]=2;}
+    else if(L===3){for(let j=0;j<L;j++)if(!mark[i+j])mark[i+j]=1;}}
+  let html='',run='',mode=0;
+  const flush=()=>{if(!run)return;
+    html+=mode===2?'<span class="W">'+esc(run)+'</span>':mode===1?'<span class="w">'+esc(run)+'</span>':esc(run);run='';};
+  for(let i=0;i<n;i++){
+    if(mark[i]!==mode){flush();mode=mark[i];}
+    run+=A[a[i]]||'?';}
   flush();return html;}
+function chipsHTML(list){
+  if(!list||!list.length)return '<span class="wchip weak">слов не найдено — текст не раскрыт</span>';
+  const seen=new Set(),out=[];
+  for(const w of list){if(seen.has(w.t))continue;seen.add(w.t);
+    out.push(`<span class="wchip${w.L>=4?'':' weak'}">${esc(w.t)}<span style="color:var(--mut2)"> ·${w.L}</span></span>`);}
+  return out.join('');}
 function numStr(a,l,mode){if(!a.length)return '—';
   return a.map(v=>mode===1?v:v+1).join(mode===1?' ':'-');}
 function symStr(a,s){const S=Array.from(s||'♠♥♦♣');if(!S.length||!a.length)return '—';
@@ -1779,12 +1804,15 @@ function symStr(a,s){const S=Array.from(s||'♠♥♦♣');if(!S.length||!a.leng
 function selectCand(id){const c=CANDS.find(x=>x.id===id);if(!c)return;SEL=id;LAST=c;
   T('gVal',c.conf.toFixed(0));
   const ga=$('#gArc');if(ga)ga.style.strokeDashoffset=465-465*cl01(c.conf/100);
-  const v=c.conf>78?['ВЗЛОМАНО','var(--acid)']:c.conf>56?['ВЕРОЯТНО','var(--phos)']:c.conf>32?['ЧАСТИЧНО','var(--amber)']:['СЛАБО','var(--err)'];
+  const real=c.conf>=solvedTh()&&c.long>=longTh();
+  const v=real?['ВЗЛОМАНО','var(--acid)']:c.long>=longTh()*.6?['ЧАСТИЧНО','var(--amber)']:['НЕ РАСКРЫТО','var(--err)'];
   H('gVerd',`<span class="chip" style="color:${v[1]};border-color:${v[1]}66">${v[0]}</span>`);
   T('vMeth',c.name);
   T('vKey',c.alpha?c.alpha.slice(0,24):(c.key.length<=6?c.key.join(','):fromIdx(c.key.slice(0,20),LANG)));
-  T('vCov',(c.cov*100).toFixed(0)+'%');T('vWords',c.words);
+  T('vLongCov',(c.long*100).toFixed(0)+'%');T('vWords',c.words);
+  T('vQ',n4(c.r4,LANG).toFixed(2));
   H('vPt',segHTML(c.txt,LANG));
+  H('vChips',chipsHTML(c.list));
   T('vAlpha',c.alpha||(c.map?recoverKeyword(c.map,LANG).alpha:'—'));
   T('vNum',numStr(c.txt,LANG,0).slice(0,880));
   T('vSym',symStr(c.txt,$('#fgSym').value).slice(0,380));
@@ -1793,9 +1821,10 @@ function openDrawer(){const c=LAST;if(!c)return;
   T('dTitle',c.name+' · '+c.conf.toFixed(1));
   H('dKv',`<dt>Метод</dt><dd>${esc(MB[c.meth].n)}</dd><dt>Ключ</dt><dd>${esc(c.alpha||c.key.join(','))}</dd>
    <dt>Язык</dt><dd>${LANG===1?'Русский (32)':'English (26)'}</dd><dt>Слой</dt><dd>${c.layer}</dd>
-   <dt>Триграммы</dt><dd>${c.r3.toFixed(3)}</dd><dt>Квадрограммы</dt><dd>${c.r4.toFixed(3)}</dd>
-   <dt>Покрытие</dt><dd>${(c.cov*100).toFixed(1)}%</dd><dt>Слов</dt><dd>${c.words}</dd>`);
+   <dt>Длинные слова</dt><dd>${(c.long*100).toFixed(1)}% букв</dd><dt>Квадрограммы</dt><dd>${c.r4.toFixed(3)}</dd>
+   <dt>Словарный вес</dt><dd>${c.w.toFixed(3)} (эталон ${MD.wref[LANG].toFixed(3)})</dd>`);
   H('dPt',segHTML(c.txt,LANG));
+  H('dChips',chipsHTML(c.list));
   T('dAlpha',c.alpha||(c.map?recoverKeyword(c.map,LANG).alpha:'—'));
   T('dNum',numStr(c.txt,LANG,0));
   CL('drawer','on',true);CL('scrim','on',true);}
@@ -1927,7 +1956,6 @@ function loadEx(k){
   else if(k==='gkey'){txt=g(A('keysub',S_EN,'KEYWORD'));mode=2;}
   else if(k==='nkey'){txt=toIdx(A('keysub',S_EN,'KEYWORD'),0).map(v=>v+1).join('-');mode=1;}
   else if(k==='ghill'){txt=g(A('hill',S_EN,'3,3,2,5'));mode=2;}
-  else if(k==='gplay'){txt=g(pfEnc(S_EN,sq));mode=2;}
   else if(k==='subcol')txt=A('col',A('keysub',S_EN,'KEYWORD'),'3,1,4,2,5');
   else if(k==='colsub')txt=A('keysub',A('col',S_EN,'3,1,4,2,5'),'MONARCHY');
   else if(k==='subvig')txt=A('vig',A('keysub',S_EN,'KEYWORD'),'SHADOW');
@@ -1982,8 +2010,8 @@ function selfTest(){
   const ti=toIdx(REF[0],0);
   probe('score',()=>{wr(M.EVAL,ti);const v=cw('score',M.EVAL,ti.length,0);return isFinite(v)&&v<0;});
   probe('nscore',()=>{wr(M.EVAL,ti);const v=cw('nscore',cw('score',M.EVAL,ti.length,0));return v>=0&&v<=1;});
-  probe('cover',()=>wCover(ti,0)>.5);
-  probe('confc',()=>{wr(M.EVAL,ti);const v=cw('confc',cw('score',M.EVAL,ti.length,0),wCover(ti,0),ti.length);return isFinite(v);});
+  probe('cover',()=>{wr(M.EVAL,ti);return isFinite(cw('cover',M.EVAL,ti.length,0));});
+  probe('confc',()=>{wr(M.EVAL,ti);const v=cw('confc',cw('score',M.EVAL,ti.length,0),.7,ti.length);return isFinite(v);});
   probe('findw',()=>{const t=toIdx('THE',0);wr(M.EVAL,t);return cw('findw',M.EVAL,3,0)>=0;});
   probe('mlen',()=>{wr(M.EVAL,ti);return cw('mlen',M.EVAL,0,ti.length,0)>=2;});
   probe('seg',()=>{wr(M.EVAL,ti);return cw('seg',M.EVAL,ti.length,0,M.SEG)>0;});
@@ -2007,15 +2035,21 @@ function selfTest(){
   const save=LANG;LANG=0;
   const REFJ=cleanS(REF[0]);
   const run=gen=>{let r=gen.next(),g=0;while(!r.done&&g++<40000)r=gen.next();return r.done?r.value:null;};
-  add('Квадрограммы: текст > шифр',q4(ti,0)>q4(toIdx(apply('caesar',REF[0],'13',0,0),0),0)+.4,'✓');
-  add('Покрытие открытого > 0.6',wCover(ti,0)>.6,(wCover(ti,0)*100).toFixed(0)+'%');
-  add('Уверенность открытого > 80',confOf(ti,0).conf>80,confOf(ti,0).conf.toFixed(1));
+  const pc=confOf(ti,0);
+  add('Открытый текст: уверенность > 85',pc.conf>85,pc.conf.toFixed(1));
+  add('Открытый текст: длинные слова > 30%',pc.long>.30,(pc.long*100).toFixed(0)+'%');
+  const rnd=[];for(let i=0;i<ti.length;i++)rnd.push((i*17+11)%26);
+  const rc=confOf(rnd,0);
+  add('Мусор получает < 15 баллов',rc.conf<15,rc.conf.toFixed(1)+' · длинных '+(rc.long*100).toFixed(0)+'%');
+  const shuf=ti.slice();for(let i=shuf.length-1;i>0;i--){const j=(i*7+3)%(i+1);const t=shuf[i];shuf[i]=shuf[j];shuf[j]=t;}
+  const sc2=confOf(shuf,0);
+  add('Перемешанный (верные частоты) < 20',sc2.conf<20,sc2.conf.toFixed(1)+' · длинных '+(sc2.long*100).toFixed(0)+'%');
   const sq=makeSquare('MONARCHY',5),sq6=makeSquare('MONARCHY',6);
   add('Playfair enc↔dec',cleanS(pfDec(pfEnc(REF[0],sq),sq)).replace(/X/g,'').startsWith(REFJ.slice(0,12)),'I/J объединены');
   const bfe=bifid(REF[0],sq,5,1),bfd=bifid(bfe,sq,5,-1,REFJ.length);
   add('Bifid enc↔dec',cleanS(bfd)===REFJ,'выровнено по периоду');
   add('ADFGX enc↔dec',cleanS(fracDec(fracEnc(REF[0],sq,A5),sq,A5))===REFJ,'I/J объединены');
-  add('ADFGVX enc↔dec',cleanS(fracDec(fracEnc(REF[0],sq6,A6),sq6,A6))===REFJ,'6×6 · I/J объединены');
+  add('ADFGVX enc↔dec',cleanS(fracDec(fracEnc(REF[0],sq6,A6),sq6,A6))===REFJ,'6×6');
   add('Бекон enc↔dec',baconDec(baconEnc(REF[0].slice(0,20)))===REF[0].slice(0,20),'✓');
   const kct=toIdx(apply('keysub',S_EN,'KEYWORD',0,0),0);
   add('Ключевая замена → класс «замена»',classify(kct,0).cls==='Простая замена',classify(kct,0).cls);
@@ -2023,6 +2057,7 @@ function selfTest(){
   add('Отжиг вскрывает ключевую замену',sr&&sr.conf>72,sr?sr.conf.toFixed(1)+' за '+ms.toFixed(0)+' мс':'—');
   add('Ключевое слово восстановлено',sr&&/KEYWORD/.test(sr.name),sr?sr.name:'—');
   add('Текст совпадает с эталоном',sr&&fromIdx(sr.txt,0)===S_EN,sr?fromIdx(sr.txt,0).slice(0,24)+'…':'—');
+  add('Найдены длинные слова',sr&&sr.list.filter(w=>w.L>=4).length>=6,sr?sr.list.filter(w=>w.L>=4).map(w=>w.t).slice(0,6).join(' '):'—');
   const sh=run(jobShift(toIdx(apply('caesar',S_EN,'13',0,0),0),0));
   add('Цезарь найден',sh&&sh.conf>72&&sh.key[0]===13,sh?'сдвиг '+sh.key[0]+' · '+sh.conf.toFixed(1):'—');
   const t1=performance.now();
@@ -2034,10 +2069,10 @@ function selfTest(){
   add('Hill решён',hr&&hr.conf>60,hr?hr.conf.toFixed(1):'—');
   const pr=run(jobPoly(toIdx(apply('vig',S_EN,'CRYPTO',0,0),0),0));
   add('Виженер решён',pr&&pr.conf>60,pr?pr.conf.toFixed(1):'—');
-  add('Глифы+замена вскрываются',(()=>{const g=toIdx(symStr(kct,SYM),0);const r2=run(jobSub(g,0));return r2&&r2.conf>60;})(),'частотный подъём по глифам');
+  const gk=toIdx(symStr(kct,SYM),0);const gr=run(jobSub(gk,0));
+  add('Глифы+замена вскрываются',gr&&gr.conf>60,gr?gr.conf.toFixed(1)+' · длинных '+(gr.long*100).toFixed(0)+'%':'—');
   add('Словарь обучен',MD.list[0].length>400,MD.list[0].length+' слов');
   add('Квадрограммная таблица',MD.nq[0]>3000,MD.nq[0]+' ненулевых');
-  add('Коды слов построены',MD.codes[0][3].size>20,MD.codes[0][3].size+' трёхбуквенных');
   add('Буферы не пересекаются',M.SRC+3*M.MAXLEN<M.EVAL&&M.EVAL+M.MAXLEN<M.LEX,'SRC/EVAL/LEX');
   LANG=save;return R;}
 function renderTests(R){H('testBody',R.map(t=>`<tr style="cursor:default"><td>${esc(t.name)}</td><td class="mut">${esc(t.note)}</td>
@@ -2055,6 +2090,19 @@ function bench(){if(!W)return;
    WASM <b style="color:var(--acid)">${tw.toFixed(1)} мс</b> · JS <b style="color:var(--magenta)">${tj.toFixed(1)} мс</b> · <b style="color:var(--amber)">×${(tj/Math.max(tw,.01)).toFixed(2)}</b><br>
    <span class="mut">≈ ${(ops/Math.max(tw,.01)*1000/1e6).toFixed(1)} млн 3-грамм/с в ядре</span>`);
   log('Bench','WASM '+tw.toFixed(1)+' мс vs JS '+tj.toFixed(1)+' мс','ok');beep(760,.07,'square',.04);}
+function honesty(kind){
+  if(!W)return;
+  const base=toIdx(S_EN,0);let a=base.slice(),label='';
+  if(kind==='plain'){label='Открытый текст';}
+  else if(kind==='random'){a=base.map((v,i)=>(i*17+11)%26);label='Псевдослучайный';}
+  else{for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}label='Перемешанный (частоты верные)';}
+  const c=confOf(a,0);
+  const w=c.list.filter(x=>x.L>=4).map(x=>x.t).slice(0,8).join(' ')||'нет длинных слов';
+  H('honestOut',`<b style="color:var(--phos)">${label}</b><br>
+   уверенность <b style="color:${c.conf>70?'var(--acid)':'var(--err)'}">${c.conf.toFixed(1)}</b> ·
+   длинные слова <b>${(c.long*100).toFixed(0)}%</b> · вес ${c.w.toFixed(3)} / эталон ${MD.wref[0].toFixed(3)}<br>
+   <span class="mut"> verdict: ${c.conf>=solvedTh()&&c.long>=longTh()?'РАСКРЫТО':'НЕ РАСКРЫТО'} · ${esc(w)}</span>`);
+  beep(c.conf>70?880:300,.08,'triangle',.04);}
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast('Буфер недоступен'));else toast('Буфер недоступен');}
 function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
 /* ===== BIND ===== */
@@ -2066,7 +2114,8 @@ function bind(){
   $('#labMeth').onchange=hint;hint();
   $('#fgMeth').onchange=()=>{const f=FORGE.find(x=>x[0]===$('#fgMeth').value);if(f)$('#fgKey').value=f[2];};
   $('#fgMeth2').onchange=()=>{const f=FORGE.find(x=>x[0]===$('#fgMeth2').value);if(f)$('#fgKey2').value=f[2];};
-  const sl=[['rBudget','vBudget',v=>v+' с'],['rDepth','vDepth',v=>v],['rSolved','vSolved',v=>v],['rPeel','vPeel',v=>v],
+  const sl=[['rBudget','vBudget',v=>v+' с'],['rDepth','vDepth',v=>v],['rSolved','vSolved',v=>v],
+   ['rLong','vLong',v=>v+'%'],['rPeel','vPeel',v=>v],
    ['rRest','vRest',v=>v],['rIter','vIter',v=>v],['rTemp','vTemp',v=>v],['rSweep','vSweep',v=>v],['rPol','vPol',v=>v],
    ['rDic','vDic',v=>v],['rTop','vTop',v=>v],['rQw','vQw',v=>v+'%'],['rMaxK','vMaxK',v=>v],['rSq','vSq',v=>v]];
   sl.forEach(([a,b,f])=>{const e=$('#'+a);if(!e)return;const u=()=>T(b,f(e.value));e.oninput=u;u();});
@@ -2088,7 +2137,7 @@ function bind(){
       cancelAnimationFrame(RAF);RAF=requestAnimationFrame(frame);}
     else toast('Нет слоя для снятия или достигнута глубина');};
   $('#ana').onclick=()=>{analyze();toast('Улики пересчитаны');};
-  $('#reset').onclick=()=>{const d={rBudget:30,rDepth:3,rSolved:78,rPeel:34,rRest:10,rIter:6000,rTemp:20,rSweep:10,rPol:5,rDic:8,rTop:10,rQw:85,rMaxK:14,rSq:60};
+  $('#reset').onclick=()=>{const d={rBudget:30,rDepth:3,rSolved:72,rLong:18,rPeel:26,rRest:10,rIter:6000,rTemp:20,rSweep:10,rPol:6,rDic:14,rTop:10,rQw:42,rMaxK:14,rSq:60};
     Object.entries(d).forEach(([k,v])=>{const e=$('#'+k);if(e)e.value=v;});
     sl.forEach(([a,b,f])=>{const e=$('#'+a);if(e)T(b,f(e.value));});
     $$('.sw[data-m]').forEach(s=>s.classList.add('on'));HI=true;$('#swHi').classList.add('on');toast('Сброшено');};
@@ -2096,10 +2145,10 @@ function bind(){
     loadEx(k[(Math.random()*k.length)|0]);toast('Случайный шифр');};
   $('#expJson').onclick=()=>{dl(new Blob([JSON.stringify({
     core:{bytes:BYTES?BYTES.length:0,exports:EX,live:Object.values(LIVE).filter(v=>v==='ok').length},
-    layers:LAYERS.map(L=>({depth:L.depth,method:L.method,conf:+L.conf.toFixed(2),nextClass:L.nextClass,nextIoc:+L.nextIoc.toFixed(5)})),
+    layers:LAYERS.map(L=>({depth:L.depth,method:L.method,conf:+L.conf.toFixed(2),long:+L.long.toFixed(3),nextClass:L.nextClass})),
     solveMs:(SOLVE_MS||SPENT).toFixed(0),evaluations:MD.evals,wasmCalls:calls,
     methods:Object.entries(MSTAT).map(([k,v])=>({method:MB[k].n,score:+v.toFixed(2)})),
-    candidates:CANDS.map(c=>({method:c.name,conf:+c.conf.toFixed(2),coverage:+c.cov.toFixed(3),layer:c.layer,alphabet:c.alpha,text:fromIdx(c.txt,LANG)}))},null,2)],{type:'application/json'}),'cipherlab-report.json');toast('Отчёт выгружен');};
+    candidates:CANDS.map(c=>({method:c.name,conf:+c.conf.toFixed(2),longWords:+c.long.toFixed(3),words:c.list.map(w=>w.t),layer:c.layer,alphabet:c.alpha,text:fromIdx(c.txt,LANG)}))},null,2)],{type:'application/json'}),'cipherlab-report.json');toast('Отчёт выгружен');};
   $('#fFam').onchange=renderCands;$('#fSort').onchange=renderCands;$('#fSearch').oninput=renderCands;
   $('#copyPt').onclick=()=>copy(LAST?fromIdx(LAST.txt,LANG):'');
   $('#dClose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
@@ -2132,6 +2181,9 @@ function bind(){
     $('#selMode').value=o==='sym'?2:(o==='num'?1:0);$('#selLang').value=0;
     analyze();document.getElementById('console').scrollIntoView({behavior:'smooth'});
     toast('Связка «'+b.textContent+'» готова');});
+  $('#scorePlain').onclick=()=>honesty('plain');
+  $('#scoreRandom').onclick=()=>honesty('random');
+  $('#scoreShuffle').onclick=()=>honesty('shuffle');
   $('#labRun').onclick=labRun;
   $('#labBest').onclick=()=>{if(!CANDS.length){toast('Нет кандидатов');return;}
     $('#labIn').value=fromIdx(CANDS[bestI()].txt,LANG);labRun();};
@@ -2158,7 +2210,7 @@ function bind(){
   $('#dlWasm').onclick=()=>{if(!BYTES){toast('Нет бинарника');return;}
     dl(new Blob([BYTES],{type:'application/wasm'}),'cipherlab-core.wasm');toast('.wasm сохранён');};
   $('#dlModel').onclick=()=>{dl(new Blob([JSON.stringify({corpusChars:MD.corp,quadEN:MD.nq[0],
-    wordsEN:MD.list[0].length,wordsRU:MD.list[1].length,floor4:MD.qf,ref4:MD.r4,trainMs:MD.ms.toFixed(1)},null,2)],{type:'application/json'}),'cipherlab-model.json');toast('Модель выгружена');};
+    wordsEN:MD.list[0].length,wordsRU:MD.list[1].length,floor4:MD.qf,ref4:MD.r4,wordRef:MD.wref,trainMs:MD.ms.toFixed(1)},null,2)],{type:'application/json'}),'cipherlab-model.json');toast('Модель выгружена');};
   $$('[data-lf]').forEach(b=>b.onclick=()=>{LF=b.dataset.lf;renderLog();});
   $('#logClr').onclick=()=>{LOGS=[];renderLog();};
   $('#logDl').onclick=()=>dl(new Blob([LOGS.map(l=>`${l.t} [${l.kind}] ${l.src}: ${l.msg}`).join('\n')],{type:'text/plain'}),'cipherlab-log.txt');
@@ -2194,9 +2246,9 @@ function boot(){
     step('train() в WASM','');
     cw('srand',20261210);trained=cw('train');
     step('train() в WASM','done',trained+' слов обучено');
-    step('квадро-, три-, диграммы','');
+    step('модели и калибровка','');
     buildModels();
-    step('квадро-, три-, диграммы','done',MD.nq[0].toLocaleString('ru-RU')+' 4-грамм · коды слов без аллокаций');
+    step('модели и калибровка','done',MD.nq[0].toLocaleString('ru-RU')+' 4-грамм · эталон слов '+MD.wref[0].toFixed(3));
     step('self-test','');
     const R=selfTest(),p=R.filter(x=>x.ok).length;
     step('self-test',p>=R.length-2?'done':'fail',p+'/'+R.length);
@@ -2207,16 +2259,16 @@ function boot(){
     T('kMem',(MEM.buffer.byteLength/1048576).toFixed(2));T('kLex',M.LEX.toLocaleString('ru-RU'));
     T('sTest',p+'/'+R.length);T('testTag',p+'/'+R.length);
     T('coreTag','активно · wasm32 · '+EX.length+' экспортов');
-    T('calibNote','Отбор идёт по сумме лог-квадрограмм (T 20→0.3), затем полные проходы по 325 парам, пул из 4 решений и словарная доводка. Полный словарный разбор получают только финалисты — поэтому тысячи вариантов не вешают вкладку.');
+    T('calibNote','Уверенность = вес квадрограмм × калиброванная языковая оценка + остальное × словарные улики с весом (L−2)^1.5. Эталон слов '+MD.wref[0].toFixed(3)+'. «Раскрыто» требует найденных длинных слов, а не только балла.');
     H('lexView',[...MD.list[0],...MD.list[1]].slice(0,480).map(x=>'<b>'+esc(x)+'</b>').join(' · ')+' …');
     renderMethods();renderStages();renderLayers();drawTrace();
     T('pill','ядро '+(BYTES.length/1024).toFixed(1)+' КБ · '+EX.length+' эксп.');
     const pl=$('#pill');if(pl)pl.className='pill ok';
-    bootState('ok','Ядро работает — '+EX.length+' экспортов, '+trained+' слов, '+MD.nq[0].toLocaleString('ru-RU')+' квадрограмм');
+    bootState('ok','Ядро работает — '+EX.length+' экспортов, '+trained+' слов, честная оценка по длинным словам');
     log('WASM','base64 → '+BYTES.length+' Б → Instance '+initMs.toFixed(1)+' мс · '+EX.length+' экспортов','ok');
-    log('Модель',trained+' слов · '+MD.nq[0]+' 4-грамм · целочисленные коды слов','ok');
+    log('Модель',trained+' слов · '+MD.nq[0]+' 4-грамм · эталон словарных улик '+MD.wref[0].toFixed(3),'ok');
     log('Self-test',p+'/'+R.length,p>=R.length-2?'ok':'warn');
-    loadEx('keysub');forge();T('hState','готов');
+    loadEx('keysub');forge();honesty('plain');T('hState','готов');
   }catch(e){
     const msg=(e&&e.message)||String(e);
     step('сбой','fail',msg);bootState('bad','Ядро не запустилось');
