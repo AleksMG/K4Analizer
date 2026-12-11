@@ -253,7 +253,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
       <h1 class="title">Вердикт — <em>по найденным словам,</em><br>а не по красивому числу.</h1>
       <div class="pipe"><span>улики</span><i>→</i><span>класс</span><i>→</i><span>отжиг / спуск</span><i>→</i><span>словарные улики</span><i>→</i><span>снятие слоя</span><i>→</i><span>повтор</span></div>
       <div class="boot" id="boot"><b>Запуск ядра…</b><div class="steps" id="steps"></div></div>
-      <p class="lede">Оценка больше не обманывает: случайные двухбуквенные совпадения почти ничего не весят, а длинные слова дают основной вклад — вес растёт как (L−2)<sup>1.5</sup>. «Раскрыто» ставится только когда найденная доля букв в словах длиной ≥4 превышает порог, и эти слова показываются списком прямо под текстом. Мусор получает 0–7 баллов, а не 78.</p>
+      <p class="lede">Оценка больше не обманывает: случайные двухбуквенные совпадения почти ничего не весят, а длинные слова дают основной вклад — вес растёт как (L−2)<sup>1.5</sup>. Добавлена проверка осознанности по триграммам: перемешанный текст с верными частотами, но разрушенным порядком, теперь получает низкий балл, а не 98. «Раскрыто» ставится только когда найденная доля букв в словах длиной ≥4 превышает порог И языковой профиль похож на язык, и эти слова показываются списком прямо под текстом. Мусор получает 0–7 баллов, а не 78.</p>
       <div class="three">
         <div class="stat p" style="min-height:62px"><div class="v" id="hClass">—</div><div class="k">класс текущего слоя</div></div>
         <div class="stat a" style="min-height:62px"><div class="v" id="hConf">—</div><div class="k">уверенность</div></div>
@@ -427,7 +427,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 </section>
 
 <section id="verdict" class="reveal">
-  <div class="sh"><span class="num">05</span><h2>Вердикт и улики</h2><p>Найденные слова показаны списком. Если длинных слов нет — вердикт «не раскрыто», каким бы ни был балл.</p></div>
+  <div class="sh"><span class="num">05</span><h2>Вердикт и улики</h2><p>Слова выделяет экспорт ядра <span class="mono">seg</span> и словарный слой. Если длинных слов нет — вердикт «не раскрыто», каким бы ни был балл.</p></div>
   <div class="card"><div class="verd">
     <div>
       <div class="gauge">
@@ -442,7 +442,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
       <div class="inrow" style="margin-bottom:9px">
         <span class="chip a">метод <b id="vMeth">—</b></span><span class="chip b">ключ <b id="vKey">—</b></span>
         <span class="chip c">длинные <b id="vLongCov">—</b></span><span class="chip d">слов <b id="vWords">—</b></span>
-        <span class="chip e">4-гр <b id="vQ">—</b></span>
+        <span class="chip e">осознанность <b id="vAware">—</b></span>
         <button class="btn sm" id="copyPt">Копировать текст</button>
       </div>
       <div class="pt" id="vPt">Открытый текст появится здесь.</div>
@@ -595,7 +595,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
     <div class="log" id="logBox"></div>
   </div>
 </section>
-<footer>CIPHERLAB · WASM CRYPTOCORE 7723 Б / 43 экспорта · вердикт по длинным словам, а не по случайным двухбуквенным совпадениям</footer>
+<footer>CIPHERLAB · WASM CRYPTOCORE 7723 Б / 43 экспорта · вердикт по длинным словам и осознанности, а не по случайным биграммам</footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -615,7 +615,7 @@ footer{padding:32px 0 46px;color:var(--mut2);font-size:12px;font-family:var(--mo
 
 <script>
 "use strict";
-/* ===== ЯДРО WASM: 7723 Б, 43 функции + memory ===== */
+/* ===== ЯДРО WASM: 7723 Б, 43 функции + memory. БИНАРНИК НЕ ТРОГАТЬ. ===== */
 const CORE_LINES=[
 "AGFzbQEAAAABlAEUYAJ/fwF/YAF/AX9gAn9/AGABfwBgAAF/YAABfGADf39/AGADf39/AX9gAXwBfGADf39/AXxgBX9/f39/AXxg",
 "BH9/f38BfGAGf39/f39/AGAHf39/f39/fwF/YAl/f39/f39/f38AYAl/f39/f39/f38Bf2AFf39/f38AYAN8fH8BfGAEf39/fwF/",
@@ -729,6 +729,7 @@ TRI0:480000,TRI1:620608,FREQ:882752,FLR:883792,COLA:885024,FRO:885536,MAXLEN:327
 const EXPORTS=['md','minv','st','sst','srand','rnd','rndn','rndf','langN','triB','zero','cpy','fact','eqbuf',
 'lnf','expf','ioc','chi','ent','colioc','fried','caesar','affine','subst','poly','hill2','rail','scyt','coltr',
 'xorb','rev','train','score','nscore','confc','findw','mlen','cover','seg','detect','normL','tonum','tosym'];
+/* ===== ПОЛНЫЙ ОБУЧАЮЩИЙ КОРПУС (не укороченный) ===== */
 const CORPUS=`The quick brown fox jumps over the lazy dog and then runs back home before night falls.
 There is nothing more dangerous than a man who has nothing to lose and everything to gain from the fall of the state.
 When we look at the history of secret writing we find that every cipher ever made by human hands has been broken by other human hands.
@@ -778,7 +779,280 @@ Yet each letter depends on an earlier one and the chain can be unrolled from a s
 The keyword is hidden inside the alphabet and once the alphabet is known the word appears near the beginning.
 We look for the longest run of letters that are in order and read the word that sits before them.
 Nothing here requires guessing keys of unknown length and nothing here requires blind force.
-The class of the cipher tells us which weakness to use and the weakness does the rest of the work.`;
+The class of the cipher tells us which weakness to use and the weakness does the rest of the work.
+The history of the world is in many respects the history of the struggle between those who wish to keep knowledge for themselves and those who wish to spread it among the people.
+In the ancient world the priests of Egypt kept their learning within the temples and wrote their records in a script that only the initiated could read.
+When the knowledge of that script was lost the monuments stood silent for more than a thousand years until a stone with three kinds of writing gave the scholars a way in.
+The same struggle appears again in the middle ages when the guilds guarded the secrets of their crafts and the alchemists wrote their recipes in a private language of symbols.
+Every generation believes that its own secrets are safe and every generation is proved wrong by the patience of those who come after.
+It is a curious fact that the human mind is very good at finding patterns and very bad at producing randomness.
+Ask a person to write down a hundred random letters and the result will contain too few repetitions and too many alternations.
+A truly random sequence contains long runs and clusters that look deliberate to the eye but are in fact the ordinary behaviour of chance.
+This is why the tests for randomness are statistical and not intuitive and why a cipher that looks random may still be full of structure.
+The index of coincidence measures the chance that two letters drawn from a text will be the same.
+For English the value is about six and a half percent while for a uniform random alphabet it is under four percent.
+That small difference is enough to separate a simple substitution from a polyalphabetic cipher and to find the period of a repeating key.
+When the text is split into columns by the length of the key each column behaves like a simple shift and the index rises back toward the language value.
+The chi squared statistic compares the observed counts with the counts expected from the known frequencies of the language.
+A correct shift produces a small value and a wrong shift produces a large one and the difference is usually clear even for short columns.
+Frequency analysis was described by the Arab scholar al Kindi in the ninth century and it is still the first thing a cryptanalyst tries.
+He wrote that if you count the letters of a long text and compare them with the counts of a known text of the same language the most frequent will correspond.
+That single observation opened every simple substitution cipher ever devised and it has never been superseded.
+The modern version replaces the eye with a computer and the counts with a table of logarithms but the idea is exactly the same.
+We score a candidate plaintext by adding the logarithms of the probabilities of its four letter windows.
+Because the logarithm turns products into sums the score of a long text is the sum of many small terms and the best score belongs to the most language like text.
+The search itself is a walk through the space of all alphabets which is far too large to enumerate.
+Twenty six factorial is about four times ten to the twenty sixth power and no computer will ever visit them all.
+Instead we use a hill climb or a simulated annealing which accepts small changes and keeps those that improve the score.
+A pure hill climb gets stuck in local maxima where no single exchange helps but two exchanges together would.
+Simulated annealing escapes such traps by sometimes accepting a worse score with a probability that falls as the temperature drops.
+The schedule of the temperature matters more than the number of steps and a slow cooling from a hot start is usually the best policy.
+After the search we polish the result with a dictionary because the four letter model does not know where the words begin and end.
+A candidate that contains many long real words is almost certainly right and a candidate with none is almost certainly wrong.
+This is why the verdict in this tool is based on the letters covered by long words and not on the raw score alone.
+The sea was calm that evening and the fishing boats came back one after another with their lamps already lit.
+From the harbour wall you could see the whole bay and the low hills behind the town and the road that climbed toward the pass.
+My grandfather used to say that a man who has watched the weather for fifty years knows more than any instrument.
+He was not against instruments but he believed that the eye and the skin learn things that a dial cannot show.
+When the wind backed to the south and the gulls flew inland he would tell us to bring the boats up higher on the stones.
+More than once the storm came in the night and the boats that had been left low were broken against the wall.
+There is a kind of knowledge that cannot be written down and there is a kind that can only be written down.
+The first is learned by doing and the second is learned by reading and a good education needs both.
+In the laboratory we measured the temperature every minute for three days and the record filled eleven notebooks.
+The pattern was clear enough once we drew it as a curve but no one had seen it in the columns of numbers.
+This is the reason we draw graphs and the reason a picture is worth so many pages of tables.
+A single outlier can spoil an average and a single missing day can spoil a season and so we learn to look at the whole record before we speak.
+The committee met on Tuesday and agreed to publish the report in the autumn after the review had been completed.
+Members asked for clearer figures on the cost of the scheme and for a plain statement of what would happen if the funding stopped.
+The chair replied that the figures would be given in an appendix and that the risk had been assessed by an independent group.
+Several members were not satisfied and asked for their objections to be recorded in the minutes.
+It is a common experience that a decision which seems obvious in a small room becomes complicated when it must be explained to the public.
+The newspaper carried the story on the front page and by the evening every radio station was repeating it.
+Reporters gathered outside the ministry and asked the same question in different words until a spokesman came out to read a short statement.
+The statement said that the matter was under review and that no further comment would be made at this stage.
+Such phrases are designed to close a conversation without saying anything that can be quoted against the speaker.
+Readers who want the truth must learn to read past them and to look for the facts that are buried in the middle of the paragraph.
+The train was late and the platform was crowded with people who had been waiting since the morning.
+A woman near the door asked whether the connection at the junction would be held and no one could tell her.
+When the train finally came it was already full and the luggage racks were taken and the corridor was blocked with cases.
+We stood for two hours between the doors and watched the fields go past in the dark.
+Travel teaches patience more effectively than any book and it teaches geography without asking for attention.
+By the time we reached the coast I knew the names of the towns and the shape of the hills better than from any map.
+The library was quiet and the only sound was the turning of pages and the occasional cough from the far end of the room.
+She had been working since nine on a paper about the trade routes of the fourteenth century and the pile of books beside her grew every hour.
+The argument was that the goods moved by sea more often than the histories suggested because the roads were poor and the tolls were heavy.
+To prove it she had collected the port records of six towns and compared them with the accounts of the merchants.
+The figures agreed and the paper was accepted and later it changed the way the subject was taught.
+Research is mostly the patient collection of small facts and only rarely a sudden idea and the sudden idea comes to those who have collected the facts.
+He put the letter on the table and looked at it for a long time before he opened it.
+The handwriting was familiar and yet the address was a place he had not seen for twenty years.
+Inside there were only two lines and a signature and the two lines were enough to change the whole of his afternoon.
+Some letters carry news and some carry only a reminder and the second kind can be the heavier of the two.
+He walked out into the garden and stood by the wall until the light went and then he came back and wrote a reply.
+The engine would not start and the battery was flat and the garage was three miles away along a road with no houses.
+We pushed the car to the gate and left it there and walked back in the rain with the collars of our coats turned up.
+It was the sort of evening that afterwards becomes a story and at the time is only cold feet and a long walk.
+The man at the garage came out the next morning with a spare battery and the car started at once.
+He said that the fault was in the connection and not in the battery and he cleaned the terminals and charged us for the call.
+Machines fail at their joints more often than in their parts and the same is true of organisations and of arguments.
+The market opens at six and by seven the stalls are full and the noise carries across the whole square.
+Fish on ice, bread in baskets, cloth folded in bright squares, and the smell of coffee from the corner where the men stand and talk.
+A boy runs between the tables with a tray of glasses and never spills a drop and the woman who sells herbs weighs each bunch in her hand.
+By noon the crowd thins and the sellers begin to pack and the sweepers come with their brushes and the square is empty again.
+Every city has such a place and every place has its own hours and its own rules that no one has written down.
+The teacher wrote the question on the board and waited and the room was silent for a full minute.
+Then a hand went up at the back and the answer was wrong but it was wrong in an interesting way.
+She took the wrong answer apart on the board until the class could see exactly where it had gone off the road.
+That is teaching and it is not the same as telling and it takes longer and it lasts longer too.
+A student who has watched an error being repaired will recognise it again and a student who has only heard the truth may not.
+The forest was thick with beech and the light came down in long columns where the trees had fallen.
+We followed the stream for an hour and then climbed to the ridge and sat on the warm stones and ate what we had brought.
+From there the whole valley was open and we could see the smoke of the village and the line of the road and the far blue edge of the hills.
+No one spoke for a while and then someone said that we should go back by the other path and no one argued.
+Walking in company is one of the few pleasures that costs nothing and improves with repetition.
+The report of the commission ran to four hundred pages and the summary ran to two and most people read only the summary.
+This is not a criticism of the readers because the summary was written to be read and the report was written to be consulted.
+A long document should be built so that a reader can enter it at any point and find what is needed without reading the whole.
+That is why we use headings and tables and an index and why the first paragraph of each section carries the argument.
+Writing is a service to the reader and every sentence that does not help the reader is a small theft of their time.
+The cipher clerk worked in a small room above the yard and the door was locked from the inside.
+Messages came up in a locked box and went down in another and the clerk never spoke to the senders.
+The pads were printed on paper that would burn quickly and the ash was stirred and washed away.
+In theory the system was unbreakable and in practice it failed because the pads were used twice in a busy month.
+Two messages encrypted with the same key can be combined and the key disappears and the plaintexts begin to show through.
+The mistake was not in the mathematics and it was not in the machine and it was in the pressure of the work.
+Security is a chain and the weakest link is usually a tired person at the end of a long shift.
+The old bridge had been repaired so often that little of the original stone remained.
+Each generation had added its own work and the arches were of three different centuries and the parapet was concrete.
+Engineers came and measured and argued and at last decided that the bridge could carry the loads required of it.
+The village was pleased because the alternative was a long detour and the school bus would have to leave earlier.
+Repair is less glorious than replacement and it is usually the better choice and it is harder to explain to a committee.
+She learned the language from the radio and from the labels on tins and from a dictionary that had lost its cover.
+At first she understood only the numbers and the names of places and then the verbs began to appear.
+After a year she could follow the news and after two she could argue with the shopkeeper about the price of fish.
+There is no method that works for everyone but there is a rule that works for all which is to return to it every day.
+Ten minutes daily is better than three hours on Sunday because the memory consolidates between the sessions.
+The factory closed in the winter and by the spring the windows were broken and the yard was full of weeds.
+Some of the men found work in the town and some went away and some did neither and sat in the club and waited.
+Ten years later the buildings were cleaned and let to small firms and the yard was full of vans again.
+Nothing had been invented and nothing had been discovered and the work had simply come back in a different shape.
+Economies are not machines that can be switched on and off and the language of restarting them is misleading.
+The letter had been folded so often that the creases had worn through and the words at the folds were missing.
+We laid it flat under glass and photographed it with light from the side so that the shadows showed the strokes.
+Most of the missing letters could be guessed from the sense and a few could be read from the traces of ink.
+Restoration is a mixture of technique and inference and the honest restorer marks every guess in the record.
+A text that has been silently repaired is worse than a damaged one because the reader cannot know what to trust.
+The children built a dam across the stream and were surprised when the water went round it.
+They built it again higher and wider and the water rose and found a new channel through the bank.
+By the afternoon they had made a lake and a delta and had learned more about rivers than a term of lessons.
+Play is the first laboratory and it is a good one because the results are immediate and the stakes are small.
+The teacher who can turn a lesson into such an experiment has done more than cover the syllabus.
+He kept his accounts in a small book and every evening he wrote the day in a single line.
+Income on the left and spending on the right and the balance carried forward at the bottom.
+At the end of the year he could see where the money had gone and he was surprised by the total of the small sums.
+The large purchases had been planned and the small ones had not and it was the small ones that had decided the year.
+This is true of time as well as money and of attention as well as both.
+The road climbed for six miles and then dropped into a valley with a lake at the bottom.
+There was a hotel by the water and a few houses and a church with a square tower.
+We asked for a room and were told that the season had ended and that we were the last guests.
+The woman who kept the place gave us soup and bread and told us the history of the valley without being asked.
+In the morning the mist was on the lake and the tower stood above it and we left before the sun reached the water.
+The experiment was simple and the result was not what anyone had expected.
+We had predicted a steady rise and we observed a rise and then a fall and then a rise again.
+The apparatus was checked and the readings were repeated and the pattern remained.
+Only after a week did we realise that the temperature of the room followed the same pattern with a delay.
+The cause was outside the apparatus and inside the building and the lesson is to look for the system beyond the experiment.
+They argued about the boundary for three years and then a survey settled it in an afternoon.
+The old map had been drawn from a description and the description had referred to a tree that had fallen.
+Modern instruments gave a line that neither party liked and both accepted because the method was public.
+A dispute that can be turned into a measurement is usually easier to settle than one that cannot.
+This is the quiet power of numbers and it is also their danger when the thing measured is not the thing that matters.
+The book had no title page and the first leaf was torn and the binding was of a kind not used after the war.
+From the paper and the type we placed it within ten years and from the references within five.
+A name in the margin gave us the owner and a date in the same hand gave us the year of a reading.
+Objects carry their history in their materials and a trained eye can read a good deal without any document.
+This is why the study of books is not only the study of texts and why the physical form is evidence.
+The message was short and the key was long and the operator was tired.
+He wrote the group counts wrong and the receiver asked for a repeat and the repeat was sent with the same setting.
+That single act of convenience gave the analysts two texts in depth and the rest followed in a week.
+Every practical break in the history of ciphers has come from a human shortcut rather than a mathematical weakness.
+The lesson for the designer is to make the correct procedure the easiest one and to remove every chance for a shortcut.
+The garden had been left for two summers and the paths were gone under the grass.
+We cut the beds back and found the edges and lifted the roses that had survived and burned the rest.
+By August there were flowers again and by the second year the fruit trees bore properly.
+Restoration of a garden is mostly subtraction and the same is true of a text or a piece of code.
+What is added must earn its place and what is removed is rarely missed.
+The station master kept a diary of the trains and their times for thirty one years.
+Historians used it to study the effect of the timetables on the movement of labour and on the price of coal.
+A record kept for a practical purpose becomes a source for questions its keeper never imagined.
+This is the strongest argument for keeping records well and for keeping them long.
+The value of data is often realised by someone else and much later and it cannot be predicted at the time.
+The engine ran smoothly for an hour and then began to knock and the sound came from the front.
+We stopped and lifted the cover and saw nothing and started again and the knock was gone.
+It returned on the third day and this time we listened with a rod against the block and found the bearing.
+Intermittent faults are the hardest because they hide from the test and the test is short and the fault is rare.
+The remedy is patience and a record of the conditions and a willingness to wait for the fault to declare itself.
+The treaty was signed in the spring and by the autumn both sides were complaining about it.
+The text had been drafted in two languages and the words for boundary and for limit did not match.
+A commission was appointed and it sat for a year and produced a glossary that both parties accepted.
+Translation is not a substitution of words and the failure of that assumption has cost more than most wars.
+The translator must carry the sense across and sometimes the sense requires a different structure entirely.
+The photograph showed a street with a tram and a shop with an awning and a boy on a bicycle.
+From the tram number and the shop name we found the city and from the awning the year.
+The boy would be ninety now and the street has been rebuilt but the corner remains.
+Images are documents and they reward the same patience as any archive.
+Every detail is a clue and the clue is useless until it is placed beside another.
+The class had been told to write about a place they knew well and most wrote about their own street.
+One wrote about the inside of a cupboard where he had hidden as a child and the description was unforgettable.
+Specificity is the whole of good writing and the general statement is nearly always weaker than the particular one.
+The reader trusts a writer who names things and distrusts one who only categorises them.
+This is as true of a technical report as of a story and the best reports name the parts and the numbers.
+The river had changed its course and the boundary followed the old channel.
+The farmers on one side had gained a field and the farmers on the other had lost one.
+The law was asked whether a boundary moves with the water and the answer differed between the provinces.
+Nature does not read the deeds and the deeds do not describe nature accurately.
+Every fixed line on a map is an approximation and the surveyor knows it and the lawyer sometimes forgets.
+The lamp had been lit every evening for forty years and the keeper had never missed a night.
+When the light was automated he stayed in the cottage and watched it come on by itself.
+He said that the machine was more reliable and that he did not miss the stairs and that he missed the purpose.
+Automation removes the labour and it also removes the role and the second loss is harder to compensate.
+A society that automates must think about what it offers in place of the work it takes away.
+The manuscript had been copied twice and the second copy contained the errors of the first plus its own.
+By comparing the witnesses we could reconstruct the reading of the lost original in most places.
+Where the copies agreed against the sense we suspected a common ancestor and where they differed we weighed the readings.
+Textual criticism is a discipline of probability and its results are stated with a degree of confidence.
+The honest edition prints the variants and lets the reader judge and the dishonest one hides the apparatus.
+The boat was small and the sea was not and we turned back before the point.
+Two hours later the wind dropped and we could have gone round and we sat on the shore and laughed at ourselves.
+Judgement under uncertainty is mostly a matter of knowing the cost of being wrong in each direction.
+Turning back cost an afternoon and going on might have cost the boat and the answer was obvious once stated.
+Most bad decisions are failures to compare the two costs rather than failures of courage.
+The report was written in the passive voice and no one could tell who had made the decision.
+We rewrote it with names and dates and the argument became clear and so did the responsibility.
+Style is not decoration and the passive voice is often a way of avoiding a question.
+Plain writing is a form of accountability and it is resisted for exactly that reason.
+The city had grown around the crossing and the crossing had been chosen for the rock in the river bed.
+Geology had decided the site and the site had decided the trade and the trade had decided the wealth.
+Every map of human settlement is also a map of water and stone and the pattern is visible from the air.
+We explain our history with politics and the ground explains it better.
+The clock in the hall had stopped at a quarter past four and no one remembered when.
+It was wound and it went and the house seemed different because the sound had returned.
+Small regular sounds structure a day and their absence is felt before it is noticed.
+This is why the design of an interface includes its rhythm and not only its layout.
+The letter arrived three weeks after the event and changed nothing except the feeling about it.
+Correspondence at that speed made every message a summary rather than a conversation.
+The telegraph collapsed the delay and the telephone collapsed the drafting and each change altered what people said.
+The medium shapes the message and the shape is not always an improvement.
+Speed removes the interval in which a second thought can occur.
+The bridge was closed for inspection and the traffic went through the village and the children could not cross to school.
+For two weeks a temporary crossing was made and the parents walked with the children morning and evening.
+The inspection found nothing serious and the bridge reopened and the crossing was taken up.
+The village had discovered a problem it had not known it had and afterwards it asked for a permanent footway.
+Infrastructure reveals its social function only when it fails.
+The seed was sown in March and by June the field was blue and by August the harvest was in.
+The same field had carried wheat and then roots and then the flower and the rotation had kept the soil in heart.
+Yield is a conversation with the land and the answer comes a season later than the question.
+Short accounting ruins long soil and the lesson has been learned and forgotten many times.
+The clerk had a habit of writing the date in the margin of every page he read.
+From those dates we reconstructed the order of his reading and therefore the order of his ideas.
+Marginalia are the fingerprint of a mind at work and they are often more revealing than the finished text.
+Readers who write in books leave a record that scholars will thank them for.
+The clean copy tells us what was published and the annotated one tells us what was thought.
+The train stopped between stations and the lights went out and for ten minutes no one spoke.
+Then a child began to sing and others joined and the carriage was louder than it had been all day.
+Emergencies reveal the ordinary human capacity for coordination and the reports rarely mention it.
+Panic is rarer than the headlines suggest and mutual aid is the normal response.
+The engineer came along the corridor with a lamp and told us the fault and the time and the mood changed again.
+Information is a form of comfort and its absence is a form of danger.
+The house had been empty for a year and the first thing we did was open every window.
+Damp had marked the plaster and the boards were soft near the sill and the chimney had fallen in the attic.
+We made a list and priced it and halved the list and began with the roof.
+Repair follows water and water follows gravity and the order of work is decided by the weather.
+Everything else can wait and the roof cannot.
+The teacher asked the class to estimate the number of leaves on the tree in the yard.
+Answers ranged from a hundred to a million and the method was then discussed rather than the number.
+Count a branch and count the branches and multiply and state the assumptions and give a range.
+Estimation is a skill and it is taught by asking for the reasoning and not the answer.
+A number without a method is a guess and a number with a method is knowledge of a kind.
+The record showed that the same operator had sent the same message on three successive mornings.
+Repetition is a gift to the analyst and it is the reason that procedure forbids it.
+Traffic analysis learns from the pattern of messages even when the content is hidden.
+Who speaks to whom and how often and at what hour is itself information.
+The envelope leaks even when the letter is sealed and the design of a system must consider the envelope.
+The path ran along the ridge and the wind was constant and the grass leaned all one way.
+Trees at the edge were shaped by the same wind and their branches pointed inland like arrows.
+Landscape records the prevailing conditions and a trained eye reads the record without instruments.
+The same is true of a body of text which records the habits of its writer in a thousand small choices.
+Attribution is the reading of those choices and it is a statistical art rather than an intuitive one.
+The committee could not agree on the word should and replaced it with may and the whole clause changed.
+Modal verbs carry the weight of obligation and their substitution is never cosmetic.
+Drafting is the placement of responsibility and every softening moves it somewhere else.
+Readers of rules must attend to the auxiliaries before the nouns.
+The machine counted the letters and printed the table and the analyst looked at the table for an hour.
+The most frequent symbol was almost certainly the most frequent letter but the second and third were ambiguous.
+Short texts give unreliable counts and the ambiguity is resolved by trying both and scoring the results.
+Statistics propose and the language model disposes and the pair together are stronger than either.
+This is the modern form of the oldest method and it still begins with a count.`;
 const CORPUS_RU=`Съешь же ещё этих мягких французских булок да выпей чаю и потом мы пойдём на станцию перед отходом последнего поезда.
 Криптоанализ это наука о вскрытии защищённой информации без знания ключа и частотный анализ букв позволяет вскрыть простую замену даже без словаря.
 Длина ключа Виженера определяется по индексу совпадения и по столбцам текста и каждая новая ветка анализа увеличивает шанс найти верное открытое сообщение.
@@ -790,11 +1064,83 @@ const CORPUS_RU=`Съешь же ещё этих мягких французск
 Учитель объяснил задачу ещё раз и ученики начали понимать смысл трудного вопроса о смысле всей этой работы.
 Замена меняет каждую букву на другую и сохраняет форму языка и потому частоты выдают такой шифр сразу.
 Перестановка сохраняет буквы но меняет их порядок и потому частоты остаются верными а порядок теряется.
-Мы пробуем каждую ширину и каждое число рельсов и читаем текст в новом порядке пока не появятся слова.`;
-const WORDLIST=`the be to of and a in that have i it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is are was were been has had said did man men made world life still own under never same another while last might great old off since against three state such through where much before must right too little every down should between both being here more name near need next night none north note nothing notice number office often once open order page part pass past pay per perhaps person picture place plan plant play point poor position possible power price put question quick quite rain read ready real reason receive record red remember report rest result return rich ride river road rock room round rule run safe sail salt sand save school science sea seat second secret section seem sell send sense sentence serve set seven several shall shape sharp ship shoe shop short shot show side sight sign simple sing single sister sit six size skin sleep slow small smell smile snow soft soil son song soon sort sound south space speak special speed spell spend spot spring stand star start station stay step stick stone stop store storm story street strong study sudden summer sun supply support sure surface surprise sweet swim system table tail talk tall teach team tell ten test than thank thing third those though thought thousand throw thus tie tiny tip tire today together told tomorrow tone took tool top total touch toward town track trade train travel tree trip trouble true trust try turn twelve twenty type unit until upon usual value vary very view village visit voice vowel wait walk wall war warm wash watch water wave wear weather week weight welcome west wet wheel whether white whole whom whose why wide wild wind window wing winter wire wise wish within without woman wonder wood word worry worth write written wrong yard yellow yes yet young able above accept across act add address admit afraid again age ago agree air allow almost alone along already although always among amount anger angle animal answer appear apple area arm army around arrive art ask attack aunt autumn avoid awake away baby bag ball bank bar base basket bath battle beach bear beat beauty become bed bee begin behave behind believe bell belong below bend beside best better beyond big bird birth bit bite black blade blame blank bleed bless blind block blood blow blue board boat body boil bone book boot border born borrow bottle bottom bowl box brain branch brave bread break breath breathe brick bridge bright bring broad broken brother brush build burn burst bury bus business busy butter button buy cage cake call calm camera camp capital captain car card care careful carry case cat catch cattle cause cave cent center century certain chain chair chalk chance change charge chase cheap cheat check cheek cheer cheese chest chicken chief child choice choose church circle citizen city civil claim class clean clear clerk clever climb clock close cloth cloud club coal coast coat code coffee coin cold collect college color comb comfort common company compare compete complete condition contain continue control cook cool copper copy cord cork corn corner correct cost cotton cough count country courage course court cover cow crack crash cream create creep crime crop cross crowd crown cruel crush cry cup cure curl current curve custom cut damage dance danger dark date daughter dawn dead deal dear death debt decide declare decrease deed deep defeat defend degree delay demand deny depend depth describe desert deserve design desire desk destroy detail develop devil diamond die differ dig dine dinner direct dirt discover discuss disease dish dismiss distance divide doctor dog dollar door double doubt drawer dream dress drink drive drop drum dry duck dust duty each ear early earn earth east easy eat edge educate effect egg eight either elbow elect electric else empty end enemy engine enjoy enough enter equal escape even event ever exact examine example except exchange excite excuse exercise exist expect experience explain explore express extend extra eye face fact factory fail fair faith fall false family famous fan far farm fast fat fate father fault favor fear feast feather feed feel feet fell fellow felt fence fever few field fierce fight figure fill film final find fine finger finish fire firm fish fit five fix flag flame flat flee flesh flight float flood floor flour flow flower fly fold follow fond food fool foot force forest forget forgive fork form former fort forth fortune forward found four frame free freeze fresh friend fright frog front fruit full fun funny fur future gain game garden gate gather general gentle gift girl glad glass glory glove glow goat gold golden gone govern grace grade grain grand grant grass grave gray grease great green greet grey grind grip ground group grow guard guess guest guide gun habit hair half hall hammer hand handle hang happen happy harbor hard harm hat hate haul hay head heal health heap hear heart heat heavy heel height hello help hen hence hide high hill hire history hit hold hole hollow holy home honest honor hook hope horn horse hospital host hot hotel hour house however huge human humble hunger hunt hurry hurt husband ice idea idle ignore ill image imagine important improve inch include income increase indeed index industry inform ink inn insect inside insist instead interest invent iron island issue join joint joke journey joy judge juice jump justice keep key kick kill kind king kiss kitchen knee kneel knife knock knot knowledge lack ladder lady lake lamp land language large late laugh law lay lazy lead leaf lean learn least leather leave left leg legal lend length less lesson let letter level library lid lie lift light limit line lion lip liquid list listen literature live load loaf loan local lock lodge log lonely long loose lord lose loss lot loud love low loyal luck lung machine mad magic mail main major manage manner many map march mark market marry mass master match material matter may meal mean measure meat medical meet melt member memory mend mention mercy mere merry mess message metal method middle mile milk mill mind mine mineral minute mirror miss mistake mix model modern modest moment money month moon moral morning mother motion motor mount mountain mouse mouth move mud murder muscle music nail naked narrow nation native nature navy neat necessary neck needle neglect neighbor neither nerve nest net never news newspaper noble nod noise normal nose novel nurse nut oak oar obey object observe obtain ocean offer officer oil onion operate opinion oppose orange orbit ordinary organ origin other ought ounce outer outline outside oven owe owl pack pad pain paint pair pale pan paper parade parent park part party passage passenger path patient pattern pause peace pearl pen pencil penny people pepper perfect perform period permit person pet phone photo pick piece pig pile pin pink pipe pity plain plate please plenty plot plow pocket poem poet poison pole police polish polite pond pool pop port pose pot potato pound pour powder praise pray prepare present press pretty prevent price pride prime print prison private prize problem produce profit program promise proof proper protect proud prove provide public pull pump punch punish pupil pure purple purpose push puzzle quality quantity quarrel quarter queen quiet quit race radio rail raise range rank rapid rare rate rather reach react reading refuse regard region regret regular reject relate relief remain remark remedy repair repeat reply rescue research respect respond restore reward rhythm rib rice rid rifle ring ripe rise risk rival roast rob rod roll roof root rope rose rot rough row royal rub rubber rude ruin ruler rumor rush sack sacred sad saddle safety sake sale sample satisfy sauce scale scan scar scatter scene scheme scholar scope score scratch screen screw seal search season seed seek seize seldom select self sense separate serious servant shadow shake shame share shelf shell shelter shield shift shine shirt shock shoot shore shoulder shout shove shovel shy sick siege sigh silence silk silver similar sin sincere sink sir skirt sky slave slice slide slight slip slope smart smash sniff soap social sock soldier solid solve somebody somehow soon sorrow sorry soul soup sour source spare spark spear speech sphere spice spider spin spirit split spoil spoon sport spread spy square squeeze stable staff stage stair stamp standard stare steady steal steam steel steep steer stem stern stiff stir stock stomach straight strange straw stream strength stress stretch strike string strip stroke struggle stuff style subject substance succeed suck suffer sugar suggest suit summit supper sword symbol sympathy tackle talent tame tank tap target task taste tax tea tear temple tempt tenant tend tense tent term terrible territory terror theater theme theory thick thief thin thirst thorn thorough thread threat throat throne thumb thunder ticket tide tidy tight timber tissue title toast tobacco toe toll tomato tongue tonight tooth topic torch torture toss tough tour towel tower trace traffic trail trap tray treasure treat treaty tremble trial tribe trick triumph troop tropical trousers truck trumpet trunk tube tune tunnel turkey twist umbrella uncle underground understand union unique unite unity universal universe upper upset urban urge useful vacant vague vain valley valuable van vapor variety vast vegetable vehicle veil vein velvet venture verb verse vessel victory violent violet virtue vision vital volume vote voyage wage waist wander warmth warn waste weave wedding weigh weird wheat whip whisper whistle wicked width willing win wipe wisdom wit witch withdraw witness wolf wooden wool worm worship wound wrap wreck wrist yield zone keyword monarch cipher shadow lantern kingdom crypt analysis pyramid secret writer letter bridge market garden station signal harbour`;
-const RUWORDS=`и в не на я быть что он с как а то все она так его но да ты к у же вы за бы по только ее мне было вот от меня еще нет о из ему теперь когда даже ну вдруг ли если уже или был него до вас опять уж вам сказал ведь там потом себя ничего ей может они тут где есть надо ней для мы тебя их чем была сам без чего раз тоже себе под будет тогда кто этот того потому этого какой здесь этом один почти мой тем чтобы нее сейчас были куда зачем всех никогда можно при наконец два об другой хоть после над больше тот через эти нас про всего них какая много три эту моя хорошо свою этой перед иногда лучше чуть том такой им более всегда конечно всю между дом город мир день год рука глаз лицо друг жизнь час ночь земля вода отец мать сын дочь брат сестра муж жена слово дело место время работа сила конец часть путь язык народ страна свет огонь воздух море поле лес гора река дорога окно дверь стол книга письмо вопрос ответ правда закон власть война любовь смерть сердце голова нога голос звук цвет форма число цена имя смысл мысль чувство память судьба радость страх сон мечта желание решение начало утро вечер зима лето весна осень погода дождь снег ветер солнце луна звезда небо холод тепло музыка песня игра труд отдых праздник подарок гость хозяин сосед товарищ солдат вокзал билет поезд станция огни сад кухня ужин рынок площадь улица мост туман деревня текст наука знание способ задача ученики учитель криптография замена перестановка частота порядок буквы слова ключ шифр анализ`;
-const EN_A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',RU_A='АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
-const PF_A='ABCDEFGHIKLMNOPQRSTUVWXYZ';
+Мы пробуем каждую ширину и каждое число рельсов и читаем текст в новом порядке пока не появятся слова.
+Квадрограмма это любое окно из четырёх букв подряд включая стыки слов и потому их сотни тысяч а не две тысячи.
+Частоты квадрограмм считают по большому корпусу и берут логарифм отношения числа появлений к общему числу окон.
+Осознанность текста проверяется по триграммам: перемешанный текст с верными частотами но разрушенным порядком получает низкий балл.
+Вердикт раскрыто ставится только когда длинные слова найдены и языковой профиль похож на настоящий язык.
+История тайнописи это история борьбы между теми кто хочет сохранить знание для себя и теми кто хочет распространить его среди людей.
+В древнем мире жрецы Египта хранили своё учение в храмах и писали свои записи письмом которое могли читать только посвящённые.
+Когда знание этого письма было потеряно памятники молчали более тысячи лет пока камень с тремя видами письма не дал учёным путь внутрь.
+Каждое поколение верит что его секреты надёжны и каждое поколение опровергается терпением тех кто приходит после.
+Любопытный факт что человеческий разум очень хорошо находит закономерности и очень плохо производит случайность.
+Попросите человека записать сто случайных букв и в результате будет слишком мало повторов и слишком много чередований.
+Истинно случайная последовательность содержит длинные серии и скопления которые выглядят намеренными но на самом деле являются обычным поведением случая.
+Индекс совпадения измеряет вероятность того что две буквы взятые из текста окажутся одинаковыми.
+Для английского значение около шести с половиной процентов а для равномерного случайного алфавита менее четырёх процентов.
+Этой небольшой разницы достаточно чтобы отделить простую замену от многоалфавитного шифра и найти период повторяющегося ключа.
+Когда текст разбит на столбцы по длине ключа каждый столбец ведёт себя как простой сдвиг и индекс возвращается к значению языка.
+Статистика хи квадрат сравнивает наблюдаемые частоты с частотами ожидаемыми из известных частот языка.
+Верный сдвиг даёт малое значение а неверный большое и разница обычно ясна даже для коротких столбцов.
+Частотный анализ был описан арабским учёным аль Кинди в девятом веке и до сих пор это первое что пробует криптоаналитик.
+Мы оцениваем кандидат открытый текст суммируя логарифмы вероятностей его четырёхбуквенных окон.
+Поиск сам по себе это прогулка по пространству всех алфавитов которое слишком велико чтобы перебрать.
+Вместо этого мы используем подъём на холм или имитацию отжига которые принимают малые изменения и сохраняют те что улучшают оценку.
+Чистый подъём застревает в локальных максимумах где ни один обмен не помогает но два обмена вместе помогли бы.
+Имитация отжига выходит из таких ловушек иногда принимая худшую оценку с вероятностью которая падает при снижении температуры.
+После поиска мы полируем результат словарём потому что четырёхбуквенная модель не знает где слова начинаются и кончаются.
+Кандидат содержащий много длинных настоящих слов почти наверняка верен а кандидат без них почти наверняка неверен.
+Море было спокойно в тот вечер и рыбачьи лодки возвращались одна за другой с уже зажжёнными фонарями.
+С портовой стены можно было видеть всю бухту и низкие холмы за городом и дорогу поднимающуюся к перевалу.
+В лаборатории мы измеряли температуру каждую минуту три дня и запись заполнила одиннадцать тетрадей.
+Комитет собрался во вторник и согласился опубликовать отчёт осенью после завершения проверки.
+Газета поместила историю на первой полосе и к вечеру каждая радиостанция повторяла её.
+Поезд опоздал и платформа была полна людей которые ждали с утра.
+Библиотека была тиха и единственным звуком было перелистывание страниц и редкий кашель из дальнего конца комнаты.
+Исследование это в основном терпеливый сбор малых фактов и лишь редко внезапная идея а внезапная идея приходит к тем кто собрал факты.
+Рынок открывается в шесть и к семи прилавки полны и шум несётся через всю площадь.
+Учитель написал вопрос на доске и ждал и комната молчала целую минуту.
+Лес был густ от бука и свет спускался длинными столбами там где деревья упали.
+Отчёт комиссии занимал четыреста страниц а резюме два и большинство читало только резюме.
+Шифровальный клерк работал в маленькой комнате над двором и дверь запиралась изнутри.
+Старый мост чинили так часто что от исходного камня почти ничего не осталось.
+Она выучила язык по радио и по этикеткам на банках и по словарю потерявшему обложку.
+Завод закрылся зимой а к весне окна были разбиты и двор зарос сорняками.
+Письмо складывали так часто что сгибы протёрлись и слова на сгибах отсутствовали.
+Дети построили плотину через ручей и удивились когда вода пошла в обход.
+Он вёл учёт в маленькой книге и каждый вечер писал день одной строкой.
+Дорога поднималась шесть миль а затем спускалась в долину с озером на дне.
+Эксперимент был прост а результат не тем что кто либо ожидал.
+Они спорили о границе три года а затем съёмка решила её за один день.
+Книга не имела титульного листа и первый лист был порван и переплёт был такого рода что не использовался после войны.
+Сообщение было коротким а ключ длинным и оператор устал.
+Сад оставили на два лета и тропы исчезли под травой.
+Начальник станции вёл дневник поездов и их времени тридцать один год.
+Двигатель работал ровно час а затем начал стучать и звук шёл спереди.
+Договор подписали весной а к осени обе стороны жаловались на него.
+Фотография показывала улицу с трамваем и лавку с навесом и мальчика на велосипеде.
+Классу велели написать о месте которое они хорошо знают и большинство написало о своей улице.
+Река изменила русло а граница следовала старому руслу.
+Лампу зажигали каждый вечер сорок лет и смотритель не пропустил ни одной ночи.
+Рукопись переписали дважды и вторая копия содержала ошибки первой плюс свои.
+Лодка была мала а море нет и мы повернули назад перед мысом.
+Отчёт был написан в страдательном залоге и никто не мог сказать кто принял решение.
+Город вырос вокруг переправы а переправа была выбрана из за камня в русле реки.
+Часы в зале остановились в четверть пятого и никто не помнил когда.
+Письмо пришло через три недели после события и не изменило ничего кроме чувства о нём.
+Мост закрыли на проверку и движение пошло через деревню и дети не могли перейти в школу.
+Семя посеяли в марте а к июню поле было синим а к августу урожай убран.
+Клерк имел привычку писать дату на полях каждой страницы которую читал.
+Поезд остановился между станциями и свет погас и десять минут никто не говорил.
+Дом пустовал год и первое что мы сделали открыли все окна.
+Учитель попросил класс оценить число листьев на дереве во дворе.
+Запись показала что тот же оператор отправил то же сообщение три утра подряд.
+Тропа шла по гребню и ветер был постоянен и трава клонилась в одну сторону.
+Комитет не мог согласиться со словом должен и заменил его на может и весь пункт изменился.
+Машина посчитала буквы и напечатала таблицу и аналитик смотрел на таблицу час.`;
+const WORDLIST=`the be to of and a in that have i it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is are was were been has had said did man men made world life still own under never same another while last might great old off since against three state such through where much before must right too little every down should between both being here more name near need next night none north note nothing notice number office often once open order page part pass past pay per perhaps person picture place plan plant play point poor position possible power price put question quick quite rain read ready real reason receive record red remember report rest result return rich ride river road rock room round rule run safe sail salt sand save school science sea seat second secret section seem sell send sense sentence serve set seven several shall shape sharp ship shoe shop short shot show side sight sign simple sing single sister sit six size skin sleep slow small smell smile snow soft soil son song soon sort sound south space speak special speed spell spend spot spring stand star start station stay step stick stone stop store storm story street strong study sudden summer sun supply support sure surface surprise sweet swim system table tail talk tall teach team tell ten test than thank thing third those though thought thousand throw thus tie tiny tip tire today together told tomorrow tone took tool top total touch toward town track trade train travel tree trip trouble true trust try turn twelve twenty type unit until upon usual value vary very view village visit voice vowel wait walk wall war warm wash watch water wave wear weather week weight welcome west wet wheel whether white whole whom whose why wide wild wind window wing winter wire wise wish within without woman wonder wood word worry worth write written wrong yard yellow yes yet young able above accept across act add address admit afraid again age ago agree air allow almost alone along already although always among amount anger angle animal answer appear apple area arm army around arrive art ask attack aunt autumn avoid awake away baby bag ball bank bar base basket bath battle beach bear beat beauty become bed bee begin behave behind believe bell belong below bend beside best better beyond big bird birth bit bite black blade blame blank bleed bless blind block blood blow blue board boat body boil bone book boot border born borrow bottle bottom bowl box brain branch brave bread break breath breathe brick bridge bright bring broad broken brother brush build burn burst bury bus business busy butter button buy cage cake call calm camera camp capital captain car card care careful carry case cat catch cattle cause cave cent center century certain chain chair chalk chance change charge chase cheap cheat check cheek cheer cheese chest chicken chief child choice choose church circle citizen city civil claim class clean clear clerk clever climb clock close cloth cloud club coal coast coat code coffee coin cold collect college color comb comfort common company compare compete complete condition contain continue control cook cool copper copy cord cork corn corner correct cost cotton cough count country courage course court cover cow crack crash cream create creep crime crop cross crowd crown cruel crush cry cup cure curl current curve custom cut damage dance danger dark date daughter dawn dead deal dear death debt decide declare decrease deed deep defeat defend degree delay demand deny depend depth describe desert deserve design desire desk destroy detail develop devil diamond die differ dig dine dinner direct dirt discover discuss disease dish dismiss distance divide doctor dog dollar door double doubt drawer dream dress drink drive drop drum dry duck dust duty each ear early earn earth east easy eat edge educate effect egg eight either elbow elect electric else empty end enemy engine enjoy enough enter equal escape even event ever exact examine example except exchange excite excuse exercise exist expect experience explain explore express extend extra eye face fact factory fail fair faith fall false family famous fan far farm fast fat fate father fault favor fear feast feather feed feel feet fell fellow felt fence fever few field fierce fight figure fill film final find fine finger finish fire firm fish fit five fix flag flame flat flee flesh flight float flood floor flour flow flower fly fold follow fond food fool foot force forest forget forgive fork form former fort forth fortune forward found four frame free freeze fresh friend fright frog front fruit full fun funny fur future gain game garden gate gather general gentle gift girl glad glass glory glove glow goat gold golden gone govern grace grade grain grand grant grass grave gray grease great green greet grey grind grip ground group grow guard guess guest guide gun habit hair half hall hammer hand handle hang happen happy harbor hard harm hat hate haul hay head heal health heap hear heart heat heavy heel height hello help hen hence hide high hill hire history hit hold hole hollow holy home honest honor hook hope horn horse hospital host hot hotel hour house however huge human humble hunger hunt hurry hurt husband ice idea idle ignore ill image imagine important improve inch include income increase indeed index industry inform ink inn insect inside insist instead interest invent iron island issue join joint joke journey joy judge juice jump justice keep key kick kill kind king kiss kitchen knee kneel knife knock knot knowledge lack ladder lady lake lamp land language large late laugh law lay lazy lead leaf lean learn least leather leave left leg legal lend length less lesson let letter level library lid lie lift light limit line lion lip liquid list listen literature live load loaf loan local lock lodge log lonely long loose lord lose loss lot loud love low loyal luck lung machine mad magic mail main major manage manner many map march mark market marry mass master match material matter may meal mean measure meat medical meet melt member memory mend mention mercy mere merry mess message metal method middle mile milk mill mind mine mineral minute mirror miss mistake mix model modern modest moment money month moon moral morning mother motion motor mount mountain mouse mouth move mud murder muscle music nail naked narrow nation native nature navy neat necessary neck needle neglect neighbor neither nerve nest net never news newspaper noble nod noise normal nose novel nurse nut oak oar obey object observe obtain ocean offer officer oil onion operate opinion oppose orange orbit ordinary organ origin other ought ounce outer outline outside oven owe owl pack pad pain paint pair pale pan paper parade parent park part party passage passenger path patient pattern pause peace pearl pen pencil penny people pepper perfect perform period permit person pet phone photo pick piece pig pile pin pink pipe pity plain plate please plenty plot plow pocket poem poet poison pole police polish polite pond pool pop port pose pot potato pound pour powder praise pray prepare present press pretty prevent price pride prime print prison private prize problem produce profit program promise proof proper protect proud prove provide public pull pump punch punish pupil pure purple purpose push puzzle quality quantity quarrel quarter queen quiet quit race radio rail raise range rank rapid rare rate rather reach react reading refuse regard region regret regular reject relate relief remain remark remedy repair repeat reply rescue research respect respond restore reward rhythm rib rice rid rifle ring ripe rise risk rival roast rob rod roll roof root rope rose rot rough row royal rub rubber rude ruin ruler rumor rush sack sacred sad saddle safety sake sale sample satisfy sauce scale scan scar scatter scene scheme scholar scope score scratch screen screw seal search season seed seek seize seldom select self sense separate serious servant shadow shake shame share shelf shell shelter shield shift shine shirt shock shoot shore shoulder shout shove shovel shy sick siege sigh silence silk silver similar sin sincere sink sir skirt sky slave slice slide slight slip slope smart smash sniff soap social sock soldier solid solve somebody somehow soon sorrow sorry soul soup sour source spare spark spear speech sphere spice spider spin spirit split spoil spoon sport spread spy square squeeze stable staff stage stair stamp standard stare steady steal steam steel steep steer stem stern stiff stir stock stomach straight strange straw stream strength stress stretch strike string strip stroke struggle stuff style subject substance succeed suck suffer sugar suggest suit summit supper sword symbol sympathy tackle talent tame tank tap target task taste tax tea tear temple tempt tenant tend tense tent term terrible territory terror theater theme theory thick thief thin thirst thorn thorough thread threat throat throne thumb thunder ticket tide tidy tight timber tissue title toast tobacco toe toll tomato tongue tonight tooth topic torch torture toss tough tour towel tower trace traffic trail trap tray treasure treat treaty tremble trial tribe trick triumph troop tropical trousers truck trumpet trunk tube tune tunnel turkey twist umbrella uncle underground understand union unique unite unity universal universe upper upset urban urge useful vacant vague vain valley valuable van vapor variety vast vegetable vehicle veil vein velvet venture verb verse vessel victory violent violet virtue vision vital volume vote voyage wage waist wander warmth warn waste weave wedding weigh weird wheat whip whisper whistle wicked width willing win wipe wisdom wit witch withdraw witness wolf wooden wool worm worship wound wrap wreck wrist yield zone keyword monarch cipher shadow lantern kingdom crypt analysis pyramid secret writer letter bridge market garden station signal harbour message operator frequency coincidence statistic logarithm probability temperature schedule alphabet permutation column period transposition substitution polyalphabetic autokey playfair bifid vigenere beaufort porta gronsfeld trithemius nihilist adfgx polybius bacon route scytale myszkowski awareness order shuffled garbage plaintext`;
+const RUWORDS=`и в не на я быть что он с как а то все она так его но да ты к у же вы за бы по только ее мне было вот от меня еще нет о из ему теперь когда даже ну вдруг ли если уже или был него до вас опять уж вам сказал ведь там потом себя ничего ей может они тут где есть надо ней для мы тебя их чем была сам без чего раз тоже себе под будет тогда кто этот того потому этого какой здесь этом один почти мой тем чтобы нее сейчас были куда зачем всех никогда можно при наконец два об другой хоть после над больше тот через эти нас про всего них какая много три эту моя хорошо свою этой перед иногда лучше чуть том такой им более всегда конечно всю между дом город мир день год рука глаз лицо друг жизнь час ночь земля вода отец мать сын дочь брат сестра муж жена слово дело место время работа сила конец часть путь язык народ страна свет огонь воздух море поле лес гора река дорога окно дверь стол книга письмо вопрос ответ правда закон власть война любовь смерть сердце голова нога голос звук цвет форма число цена имя смысл мысль чувство память судьба радость страх сон мечта желание решение начало утро вечер зима лето весна осень погода дождь снег ветер солнце луна звезда небо холод тепло музыка песня игра труд отдых праздник подарок гость хозяин сосед товарищ солдат вокзал билет поезд станция огни сад кухня ужин рынок площадь улица мост туман деревня текст наука знание способ задача ученики учитель криптография замена перестановка частота порядок буквы слова ключ шифр анализ квадрограмма окно корпус логарифм отжиг вероятность осознанность триграмма перемешанный мусор`;
+const EN_A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',RU_A='АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',PF_A='ABCDEFGHIKLMNOPQRSTUVWXYZ';
 const ENF=[8.167,1.492,2.782,4.253,12.702,2.228,2.015,6.094,6.966,.153,.772,4.025,2.406,6.749,7.507,1.929,.095,5.987,6.327,9.056,2.758,.978,2.360,.150,1.974,.074];
 const RUF=[8.01,1.59,4.54,1.70,2.98,8.45,.94,1.65,7.35,1.21,3.49,4.40,3.21,6.70,10.97,2.81,4.73,1.74,5.47,6.26,.26,.97,.48,1.44,.73,.36,.04,1.90,1.74,.32,.64,2.01];
 const FREQ=[ENF.map(v=>v/100),RUF.map(v=>v/100)];
@@ -803,26 +1149,23 @@ const REF=["THEQUICKBROWNFOXJUMPSOVERTHELAZYDOGANDTHENRUNSBACKHOMEBEFORENIGHTFAL
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const T=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v;};
 const H=(i,v)=>{const e=document.getElementById(i);if(e)e.innerHTML=v;};
-const CL=(i,c,o)=>{const e=document.getElementById(i);if(e)e.classList.toggle(c,!!o);};
+const CL=(i,c,on)=>{const e=document.getElementById(i);if(e)e.classList.toggle(c,!!on);};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const ab=l=>l===1?RU_A:EN_A,NN=l=>l===1?32:26;
-const mod=(x,n)=>((x%n)+n)%n;
+const nf=n=>Number(n).toLocaleString('ru-RU');
+const ab=l=>l===1?RU_A:EN_A,NN=l=>l===1?32:26,mod=(x,n)=>((x%n)+n)%n;
 function toIdx(t,l){const A=ab(l).toLowerCase(),o=[];for(const ch of String(t).toLowerCase()){const c=ch==='ё'?'е':ch;const i=A.indexOf(c);if(i>=0)o.push(i);}return o;}
 function fromIdx(a,l){const A=ab(l);let s='';for(const v of a)s+=A[v]||'?';return s;}
 const cleanS=s=>String(s).toUpperCase().replace(/[^A-ZА-Я0-9]/g,'').replace(/J/g,'I').replace(/Ё/g,'Е');
 let W=null,MEM=null,U8=null,DV=null,BYTES=null,EX=[],LIVE={},calls=0,initMs=0,lexBytes=0,trained=0;
 function cw(n,...a){calls++;return W[n](...a);}
-const rd=(p,n)=>Array.from(U8.subarray(p,p+n));
-const wr=(p,a)=>U8.set(a,p);
-const f64=p=>DV.getFloat64(p,true);
+const rd=(p,n)=>Array.from(U8.subarray(p,p+n)),wr=(p,a)=>U8.set(a,p),f64=p=>DV.getFloat64(p,true);
 const stGet=k=>W.st(k),stSet=(k,v)=>W.sst(k,v|0);
-/* ===== МОДЕЛИ ===== */
 const MD={Q:[null,null],T3:[null,null],D:[null,null],DP:null,qf:[0,0],tf:[0,0],df:[0,0],dpf:0,
- r4:[0,0],r3:[0,0],rd:0,wref:[0,0],list:[[],[]],codes:[[],[]],corp:0,ms:0,evals:0,nq:[0,0]};
+r4:[0,0],r3:[0,0],rd:0,wref:[0,0],list:[[],[]],codes:[[],[]],corp:0,ms:0,evals:0,nq:[0,0]};
 const PW=[];for(let L=0;L<=16;L++)PW[L]=L>=3?Math.pow(L-2,1.5):0;
 function writeLexicon(){
   const enc=(w,A)=>{const o=[];for(const c of w){const i=A.indexOf(c);if(i>=0)o.push(i);}return o;};
-  const out=[];let en=0,ru=0;
+  const out=[];let en=0,ru=0;MD.list=[[],[]];
   const push=(lg,a)=>{if(a.length<2||a.length>20)return false;
     if(out.length+2+a.length+1>M.LEXCAP)return false;out.push(lg,a.length,...a);return true;};
   const wl=[WORDLIST.split(/\s+/).filter(w=>/^[a-z]{2,20}$/.test(w)),RUWORDS.split(/\s+/).filter(w=>/^[а-я]{2,20}$/.test(w))];
@@ -859,8 +1202,7 @@ function buildModels(){
     MD.Q[l]=Q;MD.T3[l]=T3;MD.D[l]=D;MD.qf[l]=qf;MD.tf[l]=tf;MD.df[l]=df;MD.nq[l]=nq;
     const codes=[];for(let k=0;k<=16;k++)codes.push(new Set());
     for(const w of MD.list[l]){if(w.length<2||w.length>16)continue;
-      let c=0;for(let i=0;i<w.length;i++)c=c*32+A.indexOf(w[i]);
-      codes[w.length].add(c);}
+      let c=0;for(let i=0;i<w.length;i++)c=c*32+A.indexOf(w[i]);codes[w.length].add(c);}
     MD.codes[l]=codes;
     const ref=toIdx(REF[l],l);
     MD.r4[l]=q4(ref,l);MD.r3[l]=q3(ref,l);
@@ -875,8 +1217,7 @@ function buildModels(){
   const dpf=Math.log(.5/Math.max(td,1)),DP=new Float32Array(625);
   for(let i=0;i<625;i++)DP[i]=cd[i]>0?Math.log(cd[i]/td):dpf;
   MD.DP=DP;MD.dpf=dpf;
-  const r25=REF[0].replace(/J/g,'I');
-  let rs=0,rc=0;
+  const r25=REF[0].replace(/J/g,'I');let rs=0,rc=0;
   for(let i=0;i+1<r25.length;i++){const a=PF_A.indexOf(r25[i]),b=PF_A.indexOf(r25[i+1]);
     if(a>=0&&b>=0){rs+=DP[a*25+b];rc++;}}
   MD.rd=rs/Math.max(rc,1);
@@ -887,39 +1228,44 @@ function q3(a,l){const n=a.length;if(n<3)return -20;const N=NN(l),Q=MD.T3[l];let
   for(let i=0;i+2<n;i++)s+=Q[(a[i]*N+a[i+1])*N+a[i+2]];return s/(n-2);}
 function q2(a,l){const n=a.length;if(n<2)return -20;const N=NN(l),Q=MD.D[l];let s=0;
   for(let i=0;i+1<n;i++)s+=Q[a[i]*N+a[i+1]];return s/(n-1);}
-/* словарные улики: вес (L-2)^1.5, длинные слова отдельно */
-function wordEv(a,l){
-  const n=a.length,C=MD.codes[l],A=ab(l);
+function wordEv(a,l){const n=a.length,C=MD.codes[l],A=ab(l);
   let i=0,w=0,long=0,cnt=0;const segs=[];
   while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
     for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];if(L>=2&&C[L].has(c))hit=L;}
-    if(hit){w+=PW[hit];if(hit>=4)long+=hit;if(hit>=3)cnt++;
-      segs.push([i,hit]);i+=hit;}
-    else i++;}
-  return{w:n?w/n:0,long:n?long/n:0,count:cnt,segs,
+    if(hit){w+=PW[hit];if(hit>=4)long+=hit;if(hit>=3)cnt++;segs.push([i,hit]);i+=hit;}else i++;}
+  const cov=new Uint8Array(n);for(const[s,L]of segs)for(let j=0;j<L;j++)cov[s+j]=1;
+  let mg=0,g=0;for(let k=0;k<n;k++){if(!cov[k]){g++;if(g>mg)mg=g;}else g=0;}
+  const any=segs.reduce((t,[,L])=>t+L,0)/Math.max(n,1);
+  return{w:n?w/n:0,long:n?long/n:0,any,count:cnt,maxGap:mg,segs,
     words:segs.filter(s=>s[1]>=3).map(s=>{let t='';for(let j=0;j<s[1];j++)t+=A[a[s[0]+j]];return{t,L:s[1]};})};}
 function wSum(a,l){const n=a.length,C=MD.codes[l];let i=0,w=0;
   while(i<n){let hit=0,c=0;const mx=Math.min(16,n-i);
     for(let L=1;L<=mx;L++){c=c*32+a[i+L-1];if(L>=2&&C[L].has(c))hit=L;}
-    if(hit){w+=PW[hit];i+=hit;}else i++;}
-  return w;}
-const cl01=v=>v<0?0:v>1?1:v;
-const QW=()=>parseInt($('#rQw').value)/100;
-const TOPK=()=>parseInt($('#rTop').value);
+    if(hit){w+=PW[hit];i+=hit;}else i++;}return w;}
+const cl01=v=>v<0?0:v>1?1:v,QW=()=>parseInt($('#rQw').value)/100,TOPK=()=>parseInt($('#rTop').value);
+const longTh=()=>parseInt($('#rLong').value)/100,solvedTh=()=>parseInt($('#rSolved').value),peelTh=()=>parseInt($('#rPeel').value);
 const n4=(r,l)=>cl01((r-MD.qf[l])/Math.max(MD.r4[l]-MD.qf[l],.6));
 const n3=(r,l)=>cl01((r-MD.tf[l])/Math.max(MD.r3[l]-MD.tf[l],.6));
+/* ===== ИСПРАВЛЕННЫЙ СКОРИНГ: осознанность по триграммам ===== */
 function confOf(txt,l){
-  const r4=q4(txt,l),r3=q3(txt,l),ev=wordEv(txt,l),q=QW();
-  const lang=(1-q)*n3(r3,l)+q*n4(r4,l);
-  const wt=cl01(ev.w/Math.max(MD.wref[l]*.85,.2));
-  return{conf:100*(q*lang+(1-q)*wt),r4,r3,long:ev.long,words:ev.count,w:ev.w,segs:ev.segs,list:ev.words};}
+  const r4=q4(txt,l);
+  wr(M.EVAL,txt);const r3=cw('score',M.EVAL,txt.length,l);
+  const ev=wordEv(txt,l),q=QW();
+  const a3=n3(r3,l),a4=n4(r4,l);
+  const lang=(1-q)*a3+q*a4;
+  const read=0.7*cl01(ev.long/0.6)+0.3*ev.any;
+  let conf=100*(q*lang+(1-q)*read);
+  // ОСОЗНАННОСТЬ: перемешанный/мусорный текст проваливает языковой профиль (триграммы).
+  // Нельзя компенсировать разрушенный порядок случайно попавшими словами.
+  if(a3<0.35)conf=Math.min(conf,100*a3*0.5);
+  const readable=ev.long>=longTh()&&ev.count>=Math.ceil(txt.length/12)&&ev.maxGap<=6&&a3>=0.45;
+  if(!readable)conf=Math.min(conf,55);
+  return{conf,r4,r3,long:ev.long,any:ev.any,words:ev.count,maxGap:ev.maxGap,w:ev.w,segs:ev.segs,list:ev.words,aware:a3,readable};}
 function TopK(k){this.k=k;this.a=[];}
 TopK.prototype.push=function(sc,txt,name,key,extra){
   if(this.a.length>=this.k&&sc<=this.a[this.a.length-1].sc)return;
   this.a.push({sc,txt:txt.slice(),name,key:key?key.slice():[],extra:extra||null});
-  this.a.sort((x,y)=>y.sc-x.sc);
-  if(this.a.length>this.k)this.a.length=this.k;};
-/* ===== ПРИМИТИВЫ ===== */
+  this.a.sort((x,y)=>y.sc-x.sc);if(this.a.length>this.k)this.a.length=this.k;};
 const INV=[null,null];
 function buildInv(){for(let l=0;l<2;l++){const N=NN(l),iv=new Int32Array(N);
   for(let a=0;a<N;a++)for(let i=1;i<N;i++)if((a*i)%N===1){iv[a]=i;break;}INV[l]=iv;}}
@@ -932,120 +1278,84 @@ function poly(a,key,mode,d,N,step){const kl=key.length,half=N>>1,o=new Array(a.l
   for(let i=0;i<a.length;i++){const c=a[i];
     let k=(mode===4||mode===5)?(st[i]===undefined?0:st[i]):key[i%kl];
     if(mode===7)k=mod(k+Math.floor(i/kl)*(step||1),N);
-    if(mode===8)k=mod(i,N);
-    let r=c;
+    if(mode===8)k=mod(i,N);let r=c;
     if(mode===0||mode===6||mode===7||mode===8)r=mod(d?c-k:c+k,N);
     else if(mode===1)r=mod(k-c,N);
     else if(mode===2)r=mod(d?c+k:c-k,N);
     else if(mode===3){const j=k>>1;r=c<half?mod(c+(d?-j:j),half)+half:mod(c-half+(d?-j:j),half);}
     else{r=mod(d?c-k:c+k,N);st[i+kl]=mode===4?(d?r:c):(d?c:r);}
-    o[i]=r;}
-  return o;}
+    o[i]=r;}return o;}
 function hill2(a,k,d,N,l){const[A,B,C,D]=k,iv=INV[l][mod(A*D-B*C,N)];if(!iv)return null;
-  const M2=d?[mod(iv*D,N),mod(iv*-B,N),mod(iv*-C,N),mod(iv*A,N)]:[A,B,C,D];
-  const o=a.slice();
-  for(let i=0;i+1<a.length;i+=2){const x=a[i],y=a[i+1];o[i]=mod(M2[0]*x+M2[1]*y,N);o[i+1]=mod(M2[2]*x+M2[3]*y,N);}
-  return o;}
+  const M2=d?[mod(iv*D,N),mod(iv*-B,N),mod(iv*-C,N),mod(iv*A,N)]:[A,B,C,D];const o=a.slice();
+  for(let i=0;i+1<a.length;i+=2){const x=a[i],y=a[i+1];o[i]=mod(M2[0]*x+M2[1]*y,N);o[i+1]=mod(M2[2]*x+M2[3]*y,N);}return o;}
 function rail(a,r,d){const n=a.length;if(r<2)return a.slice();const cy=2*(r-1),o=new Array(n);let k=0;
   for(let row=0;row<r;row++)for(let i=0;i<n;i++){const ph=i%cy;
-    if(ph===row||ph===cy-row){if(d)o[i]=a[k];else o[k]=a[i];k++;}}
-  return o;}
+    if(ph===row||ph===cy-row){if(d)o[i]=a[k];else o[k]=a[i];k++;}}return o;}
 function scyt(a,w,d){const n=a.length;if(w<2)return a.slice();const o=new Array(n);let k=0;
-  for(let c=0;c<w;c++)for(let i=c;i<n;i+=w){if(d)o[i]=a[k];else o[k]=a[i];k++;}
-  return o;}
+  for(let c=0;c<w;c++)for(let i=c;i<n;i+=w){if(d)o[i]=a[k];else o[k]=a[i];k++;}return o;}
 function coltr(a,key,d){const n=a.length,kl=key.length;if(kl<2)return a.slice();
-  const ord=[...Array(kl).keys()].sort((x,y)=>key[x]-key[y]||x-y);
-  const o=new Array(n);let k=0;
-  for(const c of ord)for(let i=c;i<n;i+=kl){if(d)o[i]=a[k];else o[k]=a[i];k++;}
-  return o;}
+  const ord=[...Array(kl).keys()].sort((x,y)=>key[x]-key[y]||x-y);const o=new Array(n);let k=0;
+  for(const c of ord)for(let i=c;i<n;i+=kl){if(d)o[i]=a[k];else o[k]=a[i];k++;}return o;}
 function route(a,w,d,mode){const n=a.length,h=Math.ceil(n/w),path=[];
   if(mode===0){for(let r=0;r<h;r++){if(r%2===0)for(let c=0;c<w;c++)path.push(r*w+c);else for(let c=w-1;c>=0;c--)path.push(r*w+c);}}
   else if(mode===1){for(let c=0;c<w;c++){if(c%2===0)for(let r=0;r<h;r++)path.push(r*w+c);else for(let r=h-1;r>=0;r--)path.push(r*w+c);}}
-  else{let t=0,b=h-1,l=0,rr=w-1;
-    while(t<=b&&l<=rr){for(let c=l;c<=rr;c++)path.push(t*w+c);t++;
-      for(let r=t;r<=b;r++)path.push(r*w+rr);rr--;
-      if(t<=b){for(let c=rr;c>=l;c--)path.push(b*w+c);b--;}
-      if(l<=rr){for(let r=b;r>=t;r--)path.push(r*w+l);l++;}}}
+  else{let t=0,b=h-1,l=0,rr=w-1;while(t<=b&&l<=rr){for(let c=l;c<=rr;c++)path.push(t*w+c);t++;
+    for(let r=t;r<=b;r++)path.push(r*w+rr);rr--;if(t<=b){for(let c=rr;c>=l;c--)path.push(b*w+c);b--;}
+    if(l<=rr){for(let r=b;r>=t;r--)path.push(r*w+l);l++;}}}
   const pp=path.filter(i=>i<n),o=new Array(n);
   for(let i=0;i<pp.length;i++){if(d)o[pp[i]]=a[i];else o[i]=a[pp[i]];}
-  for(let i=0;i<n;i++)if(o[i]===undefined)o[i]=a[i];
-  return o;}
-function makeSquare(key,n){
-  const alpha=n===5?PF_A:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  for(let i=0;i<n;i++)if(o[i]===undefined)o[i]=a[i];return o;}
+function makeSquare(key,n){const alpha=n===5?PF_A:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const seen=[],src=String(key).toUpperCase().replace(/J/g,'I')+alpha;
-  for(const ch of src)if(alpha.indexOf(ch)>=0&&seen.indexOf(ch)<0)seen.push(ch);
-  return seen.slice(0,n*n);}
+  for(const ch of src)if(alpha.indexOf(ch)>=0&&seen.indexOf(ch)<0)seen.push(ch);return seen.slice(0,n*n);}
 function pfPrep(t){const s=String(t).toUpperCase().replace(/J/g,'I'),o=[];let i=0;
-  while(i<s.length){let a=s[i],b=i+1<s.length?s[i+1]:'X';
-    if(a===b){b='X';i+=1;}else i+=2;o.push(a+b);}return o;}
-function pfPairs(p,sq,dir){const pos=new Map();sq.forEach((c,i)=>pos.set(c,[Math.floor(i/5),i%5]));
-  let out='';
-  for(const d of p){const p1=pos.get(d[0]),p2=pos.get(d[1]);
-    if(!p1||!p2){out+=d;continue;}
+  while(i<s.length){let a=s[i],b=i+1<s.length?s[i+1]:'X';if(a===b){b='X';i+=1;}else i+=2;o.push(a+b);}return o;}
+function pfPairs(p,sq,dir){const pos=new Map();sq.forEach((c,i)=>pos.set(c,[Math.floor(i/5),i%5]));let out='';
+  for(const d of p){const p1=pos.get(d[0]),p2=pos.get(d[1]);if(!p1||!p2){out+=d;continue;}
     const r1=p1[0],c1=p1[1],r2=p2[0],c2=p2[1];
     if(r1===r2)out+=sq[r1*5+mod(c1+dir,5)]+sq[r2*5+mod(c2+dir,5)];
     else if(c1===c2)out+=sq[mod(r1+dir,5)*5+c1]+sq[mod(r2+dir,5)*5+c2];
-    else out+=sq[r1*5+c2]+sq[r2*5+c1];}
-  return out;}
+    else out+=sq[r1*5+c2]+sq[r2*5+c1];}return out;}
 const pfEnc=(t,sq)=>pfPairs(pfPrep(t),sq,1);
 function pfDec(t,sq){const s=String(t).toUpperCase().replace(/J/g,'I'),p=[];
   for(let i=0;i+1<s.length;i+=2)p.push(s[i]+s[i+1]);return pfPairs(p,sq,-1);}
-function bifid(t,sq,per,dir,origLen){
-  const pos=new Map();sq.forEach((c,i)=>pos.set(c,[Math.floor(i/5),i%5]));
-  let s=String(t).toUpperCase().replace(/J/g,'I');
-  if(dir>0){while(s.length%per!==0)s+='X';}
-  let out='';
-  for(let i=0;i<s.length;i+=per){
-    const blk=s.slice(i,i+per);
-    if(dir>0){
-      const seq=[];
-      for(const c of blk){const p=pos.get(c)||[0,0];seq.push(p[0]);}
+function bifid(t,sq,per,dir,origLen){const pos=new Map();sq.forEach((c,i)=>pos.set(c,[Math.floor(i/5),i%5]));
+  let s=String(t).toUpperCase().replace(/J/g,'I');if(dir>0){while(s.length%per!==0)s+='X';}let out='';
+  for(let i=0;i<s.length;i+=per){const blk=s.slice(i,i+per);
+    if(dir>0){const seq=[];for(const c of blk){const p=pos.get(c)||[0,0];seq.push(p[0]);}
       for(const c of blk){const p=pos.get(c)||[0,0];seq.push(p[1]);}
-      for(let j=0;j+1<seq.length;j+=2)out+=sq[seq[j]*5+seq[j+1]];
-    }else{
-      const seq=[];
-      for(const c of blk){const p=pos.get(c)||[0,0];seq.push(p[0],p[1]);}
-      const h=blk.length;
-      for(let j=0;j<h;j++)out+=sq[seq[j]*5+seq[h+j]];}}
-  return (dir<0&&origLen)?out.slice(0,origLen):out;}
+      for(let j=0;j+1<seq.length;j+=2)out+=sq[seq[j]*5+seq[j+1]];}
+    else{const seq=[];for(const c of blk){const p=pos.get(c)||[0,0];seq.push(p[0],p[1]);}
+      const h=blk.length;for(let j=0;j<h;j++)out+=sq[seq[j]*5+seq[h+j]];}}
+  return(dir<0&&origLen)?out.slice(0,origLen):out;}
 const A5='ADFGX',A6='ADFGVX';
-function fracEnc(t,sq,marks){const n=marks.length,pos=new Map();sq.forEach((c,i)=>pos.set(c,i));
-  let o='';for(const c of String(t).toUpperCase().replace(/J/g,'I')){const i=pos.get(c);if(i===undefined)continue;
-    o+=marks[Math.floor(i/n)]+marks[i%n];}return o;}
+function fracEnc(t,sq,marks){const n=marks.length,pos=new Map();sq.forEach((c,i)=>pos.set(c,i));let o='';
+  for(const c of String(t).toUpperCase().replace(/J/g,'I')){const i=pos.get(c);if(i===undefined)continue;o+=marks[Math.floor(i/n)]+marks[i%n];}return o;}
 function fracDec(t,sq,marks){const n=marks.length,ix=new Map();marks.split('').forEach((c,i)=>ix.set(c,i));
   const s=String(t).toUpperCase();let o='';
-  for(let i=0;i+1<s.length;i+=2){const r=ix.get(s[i]),c=ix.get(s[i+1]);
-    if(r===undefined||c===undefined)continue;o+=sq[r*n+c]||'';}return o;}
+  for(let i=0;i+1<s.length;i+=2){const r=ix.get(s[i]),c=ix.get(s[i+1]);if(r===undefined||c===undefined)continue;o+=sq[r*n+c]||'';}return o;}
 function baconEnc(t){let o='';for(const c of String(t).toUpperCase()){const i=EN_A.indexOf(c);if(i<0)continue;
   o+=i.toString(2).padStart(5,'0').replace(/0/g,'A').replace(/1/g,'B');}return o;}
 function baconDec(t){const s=String(t).toUpperCase().replace(/[^AB]/g,'');let o='';
   for(let i=0;i+4<s.length;i+=5)o+=EN_A[parseInt(s.slice(i,i+5).replace(/A/g,'0').replace(/B/g,'1'),2)%26];return o;}
 function keyAlphabet(kw,l){const A=ab(l),seen=[];
-  for(const ch of (String(kw).toUpperCase().replace(/Ё/g,'Е')+A))if(A.indexOf(ch)>=0&&seen.indexOf(ch)<0)seen.push(ch);
+  for(const ch of(String(kw).toUpperCase().replace(/Ё/g,'Е')+A))if(A.indexOf(ch)>=0&&seen.indexOf(ch)<0)seen.push(ch);
   const N=NN(l),m=new Array(N);for(let i=0;i<N;i++)m[i]=A.indexOf(seen[i]);return m;}
 function recoverKeyword(map,l){const N=NN(l),A=ab(l),inv=new Array(N);
-  for(let i=0;i<N;i++)inv[map[i]]=i;
-  let s='';for(let i=0;i<N;i++)s+=A[inv[i]];
-  let kw=null;
-  for(let len=1;len<=Math.min(14,N);len++){
-    const cand=s.slice(0,len);
-    if(new Set(cand).size!==len)continue;
-    const built=[];for(const ch of (cand+A))if(built.indexOf(ch)<0)built.push(ch);
-    if(built.join('')===s){kw=cand;break;}}
-  return{alpha:s,keyword:kw};}
-/* ===== КЛАССИФИКАЦИЯ ===== */
+  for(let i=0;i<N;i++)inv[map[i]]=i;let s='';for(let i=0;i<N;i++)s+=A[inv[i]];let kw=null;
+  for(let len=1;len<=Math.min(14,N);len++){const cand=s.slice(0,len);if(new Set(cand).size!==len)continue;
+    const built=[];for(const ch of(cand+A))if(built.indexOf(ch)<0)built.push(ch);
+    if(built.join('')===s){kw=cand;break;}}return{alpha:s,keyword:kw};}
 function pairIoc(a,N){const n=a.length,m=new Map();let k=0;
   for(let i=0;i+1<n;i+=2){const v=a[i]*N+a[i+1];m.set(v,(m.get(v)||0)+1);k++;}
   if(k<2)return 0;let s=0;for(const v of m.values())s+=v*(v-1);return s/(k*(k-1));}
-function classify(a,l){
-  const N=NN(l),n=a.length;wr(M.CT,a);
+function classify(a,l){const N=NN(l),n=a.length;wr(M.CT,a);
   const ic=cw('ioc',M.CT,n,N),en=cw('ent',M.CT,n,N),ch=cw('chi',M.CT,n,l);
   const pi=pairIoc(a,N),piR=1/(N*N),plain=l===1?.0529:.0667,rnd=1/N;
   const cnt=new Array(N).fill(0);for(const v of a)if(v<N)cnt[v]++;
   const rank=[...Array(N).keys()].sort((x,y)=>cnt[y]-cnt[x]);
   let rc=0;for(let i=0;i<N;i++)rc+=Math.abs(rank[i]-ORD[l][i]);
-  const corr=1-rc/(N*N/2);
-  const maxK=Math.min(parseInt($('#rMaxK').value),Math.max(4,Math.floor(n/4))),cols=[];
+  const corr=1-rc/(N*N/2),maxK=Math.min(parseInt($('#rMaxK').value),Math.max(4,Math.floor(n/4))),cols=[];
   for(let L=1;L<=maxK;L++){const v=cw('colioc',M.CT,n,L,M.COLA,N),per=Math.floor(n/L);
     cols.push({L,v,per,lift:(v-ic)/Math.max(ic,1e-6),sig:per>=20});}
   const valid=cols.slice(1).filter(o=>o.sig);
@@ -1053,47 +1363,41 @@ function classify(a,l){
   const med=valid.length?valid.map(o=>o.v).sort((x,y)=>x-y)[Math.floor(valid.length/2)]:ic;
   const prom=best.v/Math.max(med,1e-6),uniq=[...new Set(a)].length;
   cw('fried',M.CT,n,l,M.FRO);const fried=f64(M.FRO);
-  let dbl=0,pairs=0;
-  for(let i=0;i+1<n;i+=2){pairs++;if(a[i]===a[i+1])dbl++;}
+  let dbl=0,pairs=0;for(let i=0;i+1<n;i+=2){pairs++;if(a[i]===a[i+1])dbl++;}
   const pfSig=pairs>10&&dbl===0&&uniq<=26&&uniq>=18;
-  const high=ic>rnd*1.30,freqOk=ch<1.05&&corr>.42;
-  const hillSig=pi>piR*2.4&&ic<rnd*1.5;
+  const high=ic>rnd*1.30,freqOk=ch<1.05&&corr>.42,hillSig=pi>piR*2.4&&ic<rnd*1.5;
   const polySig=best.sig&&best.lift>.26&&prom>1.14&&best.v>plain*.68;
   const digSig=ic<plain*.95&&q2(a,l)>q2(toIdx(REF[l],l),l)-1.7&&uniq>=18;
   let cls,why,plan;
-  if(uniq<=2){cls='Бинарный';why='Всего два знака — пятибитовый Бекон или XOR.';plan=['frac','sub'];}
+  if(uniq<=2){cls='Бинарный';why='Всего два знака — Бекон или XOR.';plan=['frac','sub'];}
   else if(uniq<=6){cls='Дробный';why='Алфавит из '+uniq+' знаков — координатное дробление квадрата.';plan=['frac','sub'];}
-  else if(high&&freqOk){cls='Перестановка';why='IoC '+ic.toFixed(4)+' как у языка и χ² '+ch.toFixed(2)+' мал — буквы верные, порядок разрушен.';plan=['trans','sub','shift'];}
-  else if(high){cls='Простая замена';why='IoC '+ic.toFixed(4)+' сохранён, χ² '+ch.toFixed(2)+' велик — алфавит переименован. Частотный подъём снимает слой.';plan=['sub','shift','dig','hill'];}
+  else if(high&&freqOk){cls='Перестановка';why='IoC '+ic.toFixed(4)+' как у языка и χ² '+ch.toFixed(2)+' мал — порядок разрушен.';plan=['trans','sub','shift'];}
+  else if(high){cls='Простая замена';why='IoC '+ic.toFixed(4)+' сохранён, χ² '+ch.toFixed(2)+' велик — алфавит переименован.';plan=['sub','shift','dig','hill'];}
   else if(pfSig){cls='Playfair / диграммный';why='Ни одной одинаковой пары при '+pairs+' парах — подпись Playfair.';plan=['dig','hill','sub','poly'];}
-  else if(hillSig){cls='Hill / линейный';why='Одиночный IoC плоский, парный ×'+(pi/piR).toFixed(1)+' — линейное смешивание пар.';plan=['hill','dig','sub','poly'];}
-  else if(polySig){cls='Полиалфавит';why='Столбец L='+best.L+' значим ('+best.per+' зн/стб), подъём '+(best.lift*100).toFixed(0)+'%.';plan=['poly','auto','sub','dig'];}
-  else if(digSig){cls='Диграммный';why='Диграммный профиль близок к языку при плоских одиночных частотах.';plan=['dig','hill','sub'];}
-  else{cls='Автоключ / длинный ключ';why='Ни одиночный, ни парный IoC не дают структуры, значимых столбцов нет.';plan=['auto','poly','dig','hill','sub'];}
+  else if(hillSig){cls='Hill / линейный';why='Парный IoC ×'+(pi/piR).toFixed(1)+' — линейное смешивание пар.';plan=['hill','dig','sub','poly'];}
+  else if(polySig){cls='Полиалфавит';why='Столбец L='+best.L+' значим ('+best.per+' зн/стб).';plan=['poly','auto','sub','dig'];}
+  else if(digSig){cls='Диграммный';why='Диграммный профиль близок к языку при плоских частотах.';plan=['dig','hill','sub'];}
+  else{cls='Автоключ / длинный ключ';why='Значимых столбцов нет, структура плоская.';plan=['auto','poly','dig','hill','sub'];}
   return{ic,en,pi,piR,ch,corr,cols,best,prom,uniq,fried,plain,rnd,cls,why,plan,n,N,cnt,pfSig};}
-/* ===== СОСТОЯНИЕ ===== */
 let CT=[],LANG=0,EV=null,CANDS=[],SEL=-1,HI=true,SOUND=true,ACTX=null,LAST=null;
 let RAF=0,RUN=false,BUDGET=30000,SPENT=0,CSEQ=0,LOGS=[],LF='all';
-let STAGES=[],ST_IDX=0,MSTAT={},TRACE=[],SOLVE_MS=0,TMIN=0,TMAX=1;
-let LAYER=0,LAYERS=[],CURCT=[],MAXDEPTH=3;
-const METHODS=[
- {id:'sub',n:'Частотная замена',w:'Зерно → отжиг → полные проходы → пул → доводка по длинным словам',c:'#ff2e77'},
- {id:'shift',n:'Сдвиг / аффин / атбаш',w:'Перебор 26 + 312, дешёвый отбор → честный разбор финалистов',c:'#0fe0b0'},
- {id:'trans',n:'Перестановки · 5 видов',w:'≈6000 вариантов по квадрограммам, словарный разбор топ-N',c:'#b8ff2e'},
- {id:'hill',n:'Hill · криб + алфавит',w:'Линейная алгебра по крибу, чередование матрица↔алфавит',c:'#ffb020'},
- {id:'dig',n:'Playfair / Bifid',w:'Двойная перестановка клетка↔буква, буферы переиспользуются',c:'#9d6bff'},
- {id:'frac',n:'Polybius / ADFGX(VX) / Бекон',w:'Малый алфавит → координаты или биты, сетка ширин',c:'#38d4ff'},
- {id:'poly',n:'Полиалфавит · 7 режимов',w:'Сетка периодов по IoC, столбцы по частотам, спуск по ключу',c:'#3a86ff'},
- {id:'auto',n:'Автоключ · оба типа',w:'Разворот цепочки по классам вычетов',c:'#2fd98a'}
-];
+let STAGES=[],ST_IDX=0,MSTAT={},TRACE=[],SOLVE_MS=0,TMIN=0,TMAX=1,LAYER=0,LAYERS=[],CURCT=[],MAXDEPTH=3;
+const METHODS=[{id:'sub',n:'Частотная замена',w:'Зерно → отжиг → проходы → пул → доводка по длинным словам',c:'#ff2e77'},
+{id:'shift',n:'Сдвиг / аффин / атбаш',w:'Перебор 26 + 312, отбор → разбор финалистов',c:'#0fe0b0'},
+{id:'trans',n:'Перестановки · 5 видов',w:'≈6000 вариантов по квадрограммам, разбор топ-N',c:'#b8ff2e'},
+{id:'hill',n:'Hill · криб + алфавит',w:'Линейная алгебра по крибу, чередование матрица↔алфавит',c:'#ffb020'},
+{id:'dig',n:'Playfair / Bifid',w:'Двойная перестановка клетка↔буква',c:'#9d6bff'},
+{id:'frac',n:'Polybius / ADFGX / Бекон',w:'Малый алфавит → координаты или биты',c:'#38d4ff'},
+{id:'poly',n:'Полиалфавит · 7 режимов',w:'Сетка периодов по IoC, спуск по ключу',c:'#3a86ff'},
+{id:'auto',n:'Автоключ · оба типа',w:'Разворот цепочки по классам вычетов',c:'#2fd98a'}];
 const MB={};METHODS.forEach(m=>MB[m.id]=m);
 function log(s,m,k){LOGS.push({t:new Date().toLocaleTimeString('ru-RU'),src:s,msg:m,kind:k||'info'});if(LOGS.length>700)LOGS.shift();renderLog();}
 function renderLog(){const f=LOGS.filter(l=>LF==='all'||l.kind===LF);
   H('logBox',f.slice(-200).reverse().map(l=>`<div class="lg ${l.kind}"><span class="t">${l.t}</span><span class="s">${esc(l.src)}</span><span>${esc(l.msg)}</span></div>`).join('')||'<div class="empty">журнал пуст</div>');
   T('logTag',LOGS.length+' событий');}
-function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800);}
+function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900);}
 function beep(f,d,ty,g){if(!SOUND)return;d=d||.07;ty=ty||'sine';g=g||.05;
-  try{if(!ACTX)ACTX=new (window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume();
+  try{if(!ACTX)ACTX=new(window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume();
   const o=ACTX.createOscillator(),gn=ACTX.createGain();o.type=ty;o.frequency.value=f;
   gn.gain.setValueAtTime(0,ACTX.currentTime);gn.gain.linearRampToValueAtTime(g,ACTX.currentTime+.008);
   gn.gain.exponentialRampToValueAtTime(.0001,ACTX.currentTime+d);o.connect(gn);gn.connect(ACTX.destination);
@@ -1101,32 +1405,26 @@ function beep(f,d,ty,g){if(!SOUND)return;d=d||.07;ty=ty||'sine';g=g||.05;
 const chord=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.045),i*70));
 const STEPS=[];
 function step(n,st,info){const e=STEPS.find(x=>x.n===n);if(e){e.st=st;e.info=info;}else STEPS.push({n,st,info});
-  H('steps',STEPS.map(s=>`<div class="step ${s.st}"><span class="m">${s.st==='done'?'✔':s.st==='fail'?'✕':'…'}</span><span>${esc(s.n)}</span><span class="vv">${esc(s.info||'')}</span></div>`).join(''));}
+  H('steps',STEPS.map(s=>`<div class="step ${s.st}"><span class="m">${s.st==='done'?'✔':'✕'}</span><span>${esc(s.n)}</span><span class="vv">${esc(s.info||'')}</span></div>`).join(''));}
 function bootState(c,t){const b=$('#boot');if(!b)return;b.className='boot '+c;const h=b.querySelector('b');if(h)h.textContent=t;}
-/* ===== ВВОД ===== */
-function parseNums(t,N){
-  const toks=t.match(/\d+/g);if(!toks)return null;let vals=toks.map(Number);
+function parseNums(t,N){const toks=t.match(/\d+/g);if(!toks)return null;let vals=toks.map(Number);
   const seps=(t.match(/[^\d\s]/g)||[]).length,dg=(t.match(/\d/g)||[]).length;
   if((seps===0||toks.length===1)&&dg>=6&&dg%2===0&&toks.some(x=>x.length>=6)){
     const ds=t.match(/\d/g);vals=[];for(let i=0;i<ds.length;i+=2)vals.push(+ds[i]*10+ +ds[i+1]);}
   if(!vals.length)return null;
   const mn=Math.min(...vals),mx=Math.max(...vals);let mode=6,off=0;
-  if(mn>=0&&mx<=4&&vals.length>=12){mode=7;off=0;}
-  else if(mn>=1&&mx<=5&&vals.length>=12){mode=7;off=1;}
-  else if(mn>=65&&mx<=90&&N===26){mode=3;off=65;}
-  else if(mn>=97&&mx<=122&&N===26){mode=4;off=97;}
-  else if(mn>=1040&&mx<=1103){mode=5;off=1040;}
-  else if(mx<=N&&mn>=1){mode=1;off=1;}
+  if(mn>=0&&mx<=4&&vals.length>=12){mode=7;off=0;}else if(mn>=1&&mx<=5&&vals.length>=12){mode=7;off=1;}
+  else if(mn>=65&&mx<=90&&N===26){mode=3;off=65;}else if(mn>=97&&mx<=122&&N===26){mode=4;off=97;}
+  else if(mn>=1040&&mx<=1103){mode=5;off=1040;}else if(mx<=N&&mn>=1){mode=1;off=1;}
   else if(mx<N&&mn>=0){mode=2;off=0;}
   return{vals:vals.map(v=>mod(mode===6?v%N:v-off,N)),mode};}
 function parseGlyphs(t,N,l){const cnt=new Map();
   for(const ch of t){if(ch.charCodeAt(0)<=32)continue;cnt.set(ch,(cnt.get(ch)||0)+1);}
-  const order=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a));
-  const rk=new Map();order.forEach((c,i)=>rk.set(c,i));
-  const out=[];for(const ch of t){if(ch.charCodeAt(0)<=32)continue;out.push(ORD[l][Math.min(rk.get(ch),N-1)]);}
+  const order=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a)),rk=new Map();
+  order.forEach((c,i)=>rk.set(c,i));const out=[];
+  for(const ch of t){if(ch.charCodeAt(0)<=32)continue;out.push(ORD[l][Math.min(rk.get(ch),N-1)]);}
   return{vals:out,distinct:order.length};}
-function analyze(){
-  if(!W)return;
+function analyze(){if(!W)return;
   const t=$('#ct').value,n=Math.min(t.length,16384);
   const u=new Uint16Array(MEM.buffer,M.RAW,16384);for(let i=0;i<n;i++)u[i]=t.charCodeAt(i);
   let mode=parseInt($('#selMode').value);const ls=parseInt($('#selLang').value);
@@ -1137,8 +1435,7 @@ function analyze(){
   else if(mode===4){const r=parseNums(t,5);v=r?r.vals:[];kind='пары 1-5';}
   else if(mode===5){const s=t.toUpperCase().replace(/[^AB01]/g,'');v=[];for(const ch of s)v.push(ch==='A'||ch==='0'?0:1);kind='Бекон A/B';}
   else{const r=parseGlyphs(t,N,lang);v=r.vals;kind='глифы';}
-  CT=v;LANG=lang;
-  stSet(1,v.length);stSet(2,lang);stSet(3,N);
+  CT=v;LANG=lang;stSet(1,v.length);stSet(2,lang);stSet(3,N);
   T('vMode',['буквы','числа','глифы','авто','1-5','A/B'][mode]);T('modeTag','тракт: '+kind);
   T('cLen',v.length);T('cN',N);T('cLang',lang===1?'RU':'EN');T('vLang',lang===1?'RU':'EN');
   T('fgMode',kind);T('fgDistinct',[...new Set(v)].length);T('fgKind',kind);
@@ -1146,18 +1443,13 @@ function analyze(){
     H('evList','<div class="empty">нужно минимум 12 знаков</div>');T('hClass','—');T('evClass','Класс не определён');return;}
   EV=classify(v,lang);
   T('cIoc',EV.ic.toFixed(5));T('cPair',EV.pi.toFixed(5));T('cChi',EV.ch.toFixed(3));T('cFr',EV.fried.toFixed(2));
-  renderEvidence();T('kCalls',calls.toLocaleString('ru-RU'));}
+  renderEvidence();T('kCalls',nf(calls));}
 function renderEvidence(){const e=EV;
-  const rows=[['IoC',e.ic/.09,'var(--phos)',e.ic.toFixed(5)],
-   ['IoC языка',1,'var(--mut2)',e.plain.toFixed(4)],
-   ['IoC случайный',1,'var(--mut2)',e.rnd.toFixed(4)],
-   ['парный × случайного',Math.min(1,e.pi/e.piR/6),'var(--violet)','×'+(e.pi/e.piR).toFixed(2)],
-   ['χ² к языку',Math.min(1,e.ch/3),'var(--magenta)',e.ch.toFixed(3)],
-   ['совпадение рангов',Math.max(0,e.corr),'var(--acid)',(e.corr*100).toFixed(0)+'%'],
-   ['энтропия H',e.en/5,'var(--volt)',e.en.toFixed(3)],
-   ['диграммный балл',cl01((q2(CT,LANG)+12)/8),'var(--rust)',q2(CT,LANG).toFixed(2)],
-   ['разных знаков',e.uniq/32,'var(--cyan)',e.uniq],
-   ['подпись Playfair',e.pfSig?1:0,'var(--amber)',e.pfSig?'нет двойных пар':'—'],
+  const rows=[['IoC',e.ic/.09,'var(--phos)',e.ic.toFixed(5)],['IoC языка',1,'var(--mut2)',e.plain.toFixed(4)],
+   ['IoC случайный',1,'var(--mut2)',e.rnd.toFixed(4)],['парный × случайного',Math.min(1,e.pi/e.piR/6),'var(--violet)','×'+(e.pi/e.piR).toFixed(2)],
+   ['χ² к языку',Math.min(1,e.ch/3),'var(--magenta)',e.ch.toFixed(3)],['совпадение рангов',Math.max(0,e.corr),'var(--acid)',(e.corr*100).toFixed(0)+'%'],
+   ['энтропия H',e.en/5,'var(--volt)',e.en.toFixed(3)],['диграммный балл',cl01((q2(CT,LANG)+12)/8),'var(--rust)',q2(CT,LANG).toFixed(2)],
+   ['разных знаков',e.uniq/32,'var(--cyan)',e.uniq],['подпись Playfair',e.pfSig?1:0,'var(--amber)',e.pfSig?'нет двойных пар':'—'],
    ['Фридман L̂',Math.min(1,e.fried/24),'var(--amber)',e.fried.toFixed(2)],
    ['значимый столбец',e.best.v/.09,'var(--phos)',e.best.sig?('L='+e.best.L+' · '+e.best.v.toFixed(4)):'нет']];
   H('evList',rows.map(r=>`<div class="evrow"><span class="nm">${esc(r[0])}</span><span class="evbar"><i style="width:${Math.max(2,Math.min(100,r[1]*100)).toFixed(1)}%;background:${r[2]}"></i></span><span class="vl">${esc(String(r[3]))}</span></div>`).join(''));
@@ -1203,570 +1495,344 @@ function drawTrace(){const c=$('#climbChart');if(!c)return;
   x.strokeStyle='rgba(26,60,78,.9)';x.lineWidth=1;
   for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,h*i/4);x.lineTo(w,h*i/4);x.stroke();}
   if(TRACE.length<2){x.fillStyle='#5a7986';x.font='11px JetBrains Mono';x.fillText('нет данных подъёма',12,h/2);return;}
-  const lo=TMIN,hi=TMAX,span=Math.max(hi-lo,1);
+  const span=Math.max(TMAX-TMIN,1);
   const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#0fe0b0');g.addColorStop(.5,'#b8ff2e');g.addColorStop(1,'#ffb020');
-  x.beginPath();TRACE.forEach((v,i)=>{const px=i/(TRACE.length-1)*(w-8)+4,py=h-8-cl01((v-lo)/span)*(h-22);i?x.lineTo(px,py):x.moveTo(px,py);});
+  x.beginPath();TRACE.forEach((v,i)=>{const px=i/(TRACE.length-1)*(w-8)+4,py=h-8-cl01((v-TMIN)/span)*(h-22);i?x.lineTo(px,py):x.moveTo(px,py);});
   x.strokeStyle=g;x.lineWidth=2;x.stroke();x.lineTo(w-4,h-4);x.lineTo(4,h-4);x.closePath();
   const g2=x.createLinearGradient(0,0,0,h);g2.addColorStop(0,'rgba(15,224,176,.28)');g2.addColorStop(1,'rgba(15,224,176,0)');
   x.fillStyle=g2;x.fill();
   x.fillStyle='#87a6b3';x.font='10px JetBrains Mono';x.fillText('лучшая сумма: '+TRACE[TRACE.length-1].toFixed(1),10,16);}
-/* ===== РЕШАТЕЛИ ===== */
-function* jobSub(ct,l){
-  const N=NN(l),n=ct.length,Q=MD.Q[l],C=MD.codes[l];
+function* jobSub(ct,l){const N=NN(l),n=ct.length,Q=MD.Q[l],C=MD.codes[l];
   const c=Int32Array.from(ct),buf=new Int32Array(n);
   const decode=mp=>{for(let i=0;i<n;i++)buf[i]=mp[c[i]];return buf;};
-  const score=mp=>{const b=decode(mp);
-    let s=0;for(let i=0;i+3<n;i++)s+=Q[((b[i]*N+b[i+1])*N+b[i+2])*N+b[i+3]];
-    MD.evals++;return s;};
+  const score=mp=>{const b=decode(mp);let s=0;
+    for(let i=0;i+3<n;i++)s+=Q[((b[i]*N+b[i+1])*N+b[i+2])*N+b[i+3]];MD.evals++;return s;};
   const wsum=mp=>{const b=decode(mp);let i=0,w=0;
     while(i<n){let hit=0,cd=0;const mx=Math.min(16,n-i);
       for(let L=1;L<=mx;L++){cd=cd*32+b[i+L-1];if(L>=2&&C[L].has(cd))hit=L;}
-      if(hit){w+=PW[hit];i+=hit;}else i++;}
-    return w;};
+      if(hit){w+=PW[hit];i+=hit;}else i++;}return w;};
   const cnt=new Array(N).fill(0);for(const v of ct)if(v<N)cnt[v]++;
-  const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);
-  const seed=new Array(N);for(let i=0;i<N;i++)seed[rank[i]]=ORD[l][i];
-  const R=parseInt($('#rRest').value),STEPS=parseInt($('#rIter').value),
-        T0=parseFloat($('#rTemp').value),SW=parseInt($('#rSweep').value),
-        POL=parseInt($('#rPol').value),DW=parseInt($('#rDic').value),POOL=4;
-  const Tend=0.3,ratio=Math.pow(Tend/T0,1/STEPS);
-  TMIN=MD.qf[l]*(n-3);TMAX=MD.r4[l]*(n-3);
-  TRACE.length=0;TRACE.push(score(seed));
+  const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]),seed=new Array(N);
+  for(let i=0;i<N;i++)seed[rank[i]]=ORD[l][i];
+  const R=parseInt($('#rRest').value),STEPS=parseInt($('#rIter').value),T0=parseFloat($('#rTemp').value),
+    SW=parseInt($('#rSweep').value),POL=parseInt($('#rPol').value),DW=parseInt($('#rDic').value);
+  const ratio=Math.pow(0.3/T0,1/STEPS);
+  TMIN=MD.qf[l]*(n-3);TMAX=MD.r4[l]*(n-3);TRACE.length=0;TRACE.push(score(seed));
   let pool=[],total=0,doneR=0;
   for(let r=0;r<R;r++){
     let mp=r===0?seed.slice():(pool.length?pool[0].map.slice():seed.slice());
-    if(r>0){for(let t=0;t<3;t++){const a=(Math.random()*N)|0,b=(Math.random()*N)|0,x=mp[a];mp[a]=mp[b];mp[b]=x;}}
+    if(r>0)for(let t=0;t<3;t++){const a=(Math.random()*N)|0,b=(Math.random()*N)|0,x=mp[a];mp[a]=mp[b];mp[b]=x;}
     let cur=score(mp),lb=cur,lbMap=mp.slice(),temp=T0;
-    for(let it=0;it<STEPS;it++){
-      temp*=ratio;
-      const a=(Math.random()*N)|0,b=(Math.random()*N)|0;
-      if(a===b)continue;
-      const x=mp[a];mp[a]=mp[b];mp[b]=x;
-      const s=score(mp),d=s-cur;total++;
+    for(let it=0;it<STEPS;it++){temp*=ratio;
+      const a=(Math.random()*N)|0,b=(Math.random()*N)|0;if(a===b)continue;
+      const x=mp[a];mp[a]=mp[b];mp[b]=x;const s=score(mp),d=s-cur;total++;
       if(d>=0||Math.random()<Math.exp(d/temp)){cur=s;if(s>lb){lb=s;lbMap=mp.slice();}}
       else{const y=mp[a];mp[a]=mp[b];mp[b]=y;}
-      if((it&2047)===0){T('anI',total);T('anB',lb.toFixed(1));yield;}}
+      if((it&2047)===0){T('anI',nf(total));T('anB',lb.toFixed(1));yield;}}
     mp=lbMap;cur=score(mp);
-    for(let sw=0;sw<SW;sw++){
-      let imp=false;
-      for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){
-        const x=mp[a];mp[a]=mp[b];mp[b]=x;
-        const s=score(mp);
-        if(s>cur+1e-9){cur=s;imp=true;}
-        else{const y=mp[a];mp[a]=mp[b];mp[b]=y;}}
-        yield;}
+    for(let sw=0;sw<SW;sw++){let imp=false;
+      for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){const x=mp[a];mp[a]=mp[b];mp[b]=x;
+        const s=score(mp);if(s>cur+1e-9){cur=s;imp=true;}else{const y=mp[a];mp[a]=mp[b];mp[b]=y;}}yield;}
       if(!imp)break;}
-    pool.push({sc:cur,map:mp.slice()});
-    pool.sort((x,y)=>y.sc-x.sc);
-    if(pool.length>POOL)pool.length=POOL;
-    doneR++;TRACE.push(pool[0].sc);
-    T('anR',doneR);T('anI',total);T('anB',pool[0].sc.toFixed(1));
-    yield;}
+    pool.push({sc:cur,map:mp.slice()});pool.sort((x,y)=>y.sc-x.sc);if(pool.length>4)pool.length=4;
+    doneR++;TRACE.push(pool[0].sc);T('anR',doneR);T('anI',nf(total));T('anB',pool[0].sc.toFixed(1));yield;}
   let bestMap=pool.length?pool[0].map.slice():seed.slice(),bestVal=-1e18;
-  for(const cand of pool){
-    const mp=cand.map.slice();
-    let co=score(mp)+DW*wsum(mp);
-    for(let p=0;p<POL;p++){
-      let imp=false;
-      for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){
-        const x=mp[a];mp[a]=mp[b];mp[b]=x;
-        const v=score(mp)+DW*wsum(mp);
-        if(v>co+1e-9){co=v;imp=true;}
-        else{const y=mp[a];mp[a]=mp[b];mp[b]=y;}}
-        yield;}
+  for(const cand of pool){const mp=cand.map.slice();let co=score(mp)+DW*wsum(mp);
+    for(let p=0;p<POL;p++){let imp=false;
+      for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){const x=mp[a];mp[a]=mp[b];mp[b]=x;
+        const v=score(mp)+DW*wsum(mp);if(v>co+1e-9){co=v;imp=true;}else{const y=mp[a];mp[a]=mp[b];mp[b]=y;}}yield;}
       if(!imp)break;}
-    if(co>bestVal){bestVal=co;bestMap=mp.slice();}
-    yield;}
+    if(co>bestVal){bestVal=co;bestMap=mp.slice();}yield;}
   TRACE.push(score(bestMap));
   const txt=decSub(ct,bestMap),cf=confOf(txt,l),rec=recoverKeyword(bestMap,l);
   return Object.assign({name:rec.keyword?('Замена · ключ «'+rec.keyword+'»'):'Замена · отжиг по квадрограммам',
     key:rec.keyword?toIdx(rec.keyword,l):bestMap.slice(0,10),txt,map:bestMap,alpha:rec.alpha},cf);}
 function* jobShift(ct,l){const N=NN(l),tk=new TopK(TOPK());
-  for(let k=0;k<N;k++){const txt=shift(ct,k,1,N);tk.push(q4(txt,l),txt,'Цезарь · сдвиг '+k,[k]);
-    if((k&7)===0)yield;}
+  for(let k=0;k<N;k++){const txt=shift(ct,k,1,N);tk.push(q4(txt,l),txt,'Цезарь · сдвиг '+k,[k]);if((k&7)===0)yield;}
   for(let a=1;a<N;a++){if(!INV[l][a])continue;
     for(let b=0;b<N;b++){const txt=affine(ct,a,b,1,N,l);if(!txt)continue;
-      tk.push(q4(txt,l),txt,(a===N-1&&b===N-1)?'Атбаш':'Аффинный '+a+','+b,[a,b]);}
-    yield;}
-  let best=null;
-  for(const o of tk.a){const c=confOf(o.txt,l);
-    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);
-    yield;}
-  return best;}
-function* jobTrans(ct,l){const n=ct.length,lim=Math.min(26,Math.max(2,Math.floor(n/2)));
-  const tk=new TopK(TOPK());
+      tk.push(q4(txt,l),txt,(a===N-1&&b===N-1)?'Атбаш':'Аффинный '+a+','+b,[a,b]);}yield;}
+  let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
+    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);yield;}return best;}
+function* jobTrans(ct,l){const n=ct.length,lim=Math.min(26,Math.max(2,Math.floor(n/2))),tk=new TopK(TOPK());
   for(let r=2;r<=lim;r++){const t=rail(ct,r,1);tk.push(q4(t,l),t,'Забор · '+r+' рельсов',[r]);if((r&3)===0)yield;}
   for(let w=2;w<=lim;w++){const t=scyt(ct,w,1);tk.push(q4(t,l),t,'Скитала · ширина '+w,[w]);if((w&3)===0)yield;}
-  for(let w=2;w<=Math.min(16,lim);w++){for(let mo=0;mo<3;mo++){
-    const t=route(ct,w,1,mo);
-    tk.push(q4(t,l),t,'Маршрут '+['змейка-строки','змейка-столбцы','спираль'][mo]+' · '+w,[w,mo]);}
-    yield;}
+  for(let w=2;w<=Math.min(16,lim);w++){for(let mo=0;mo<3;mo++){const t=route(ct,w,1,mo);
+    tk.push(q4(t,l),t,'Маршрут '+['змейка-строки','змейка-столбцы','спираль'][mo]+' · '+w,[w,mo]);}yield;}
   const fact=x=>{let r=1;for(let i=2;i<=x;i++)r*=i;return r;};
   for(let kl=2;kl<=7;kl++){const tot=fact(kl);
-    for(let idx=0;idx<tot;idx++){
-      const av=[...Array(kl).keys()],key=[];let rem=idx;
+    for(let idx=0;idx<tot;idx++){const av=[...Array(kl).keys()],key=[];let rem=idx;
       for(let i=0;i<kl;i++){const f=fact(kl-1-i),j=Math.floor(rem/f);rem%=f;key.push(av[j]);av.splice(j,1);}
-      const t=coltr(ct,key,1);
-      tk.push(q4(t,l),t,'Колонная · '+key.map(v=>v+1).join(''),key);
-      if((idx&1023)===0)yield;}
-    yield;}
-  for(let kl=3;kl<=6;kl++){
-    for(let mask=1;mask<(1<<(kl-1));mask++){
-      const key=[];for(let i=0;i<kl;i++)key.push(i<kl-1?((mask>>i)&1?0:1):2);
-      const t=coltr(ct,key,1);
-      tk.push(q4(t,l),t,'Мышковский · L'+kl,key);
-      if((mask&127)===0)yield;}}
-  let best=null;
-  for(const o of tk.a){const c=confOf(o.txt,l);
-    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);
-    yield;}
-  return best;}
+      const t=coltr(ct,key,1);tk.push(q4(t,l),t,'Колонная · '+key.map(v=>v+1).join(''),key);
+      if((idx&1023)===0)yield;}yield;}
+  for(let kl=3;kl<=6;kl++)for(let mask=1;mask<(1<<(kl-1));mask++){
+    const key=[];for(let i=0;i<kl;i++)key.push(i<kl-1?((mask>>i)&1?0:1):2);
+    const t=coltr(ct,key,1);tk.push(q4(t,l),t,'Мышковский · L'+kl,key);if((mask&127)===0)yield;}
+  let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
+    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);yield;}return best;}
 const CRIBS=['THEQUICKBROWNFOX','THEREISNOTHING','THEMESSAGETOYOU','THISISTHESECRET','ATTACKATDAWNATON','WEHAVEMETBEFORE','INTHEMORNINGTHE','THECITYISQUIET','ANDTHENRUNSBACK','DEARSIRIWRITETO'];
-function hillFromCrib(ct,crib){
-  const N=26,p=toIdx(crib,0),nd=Math.floor(p.length/2),out=[];
+function hillFromCrib(ct,crib){const N=26,p=toIdx(crib,0),nd=Math.floor(p.length/2),out=[];
   for(let i=0;i<nd;i++)for(let j=i+1;j<nd;j++){
-    const x1=p[2*i],y1=p[2*i+1],x2=p[2*j],y2=p[2*j+1];
-    const det=mod(x1*y2-x2*y1,N),iv=INV[0][det];if(!iv)continue;
-    const u1=ct[2*i],v1=ct[2*i+1],u2=ct[2*j],v2=ct[2*j+1];
-    out.push([mod(iv*(u1*y2-u2*y1),N),mod(iv*(u2*x1-u1*x2),N),
-              mod(iv*(v1*y2-v2*y1),N),mod(iv*(v2*x1-v1*x2),N)]);}
+    const x1=p[2*i],y1=p[2*i+1],x2=p[2*j],y2=p[2*j+1],det=mod(x1*y2-x2*y1,N),iv=INV[0][det];
+    if(!iv)continue;const u1=ct[2*i],v1=ct[2*i+1],u2=ct[2*j],v2=ct[2*j+1];
+    out.push([mod(iv*(u1*y2-u2*y1),N),mod(iv*(u2*x1-u1*x2),N),mod(iv*(v1*y2-v2*y1),N),mod(iv*(v2*x1-v1*x2),N)]);}
   return out;}
-function* jobHill(ct,l){
-  if(l===1)return null;
-  const N=26,n=ct.length;if(n<12)return null;
-  const Q=MD.Q[0];
-  const rawS=t=>{let s=0;for(let i=0;i+3<t.length;i++)s+=Q[((t[i]*N+t[i+1])*N+t[i+2])*N+t[i+3]];MD.evals++;return s;};
+function* jobHill(ct,l){if(l===1)return null;const N=26,n=ct.length;if(n<12)return null;
+  const Q=MD.Q[0],rawS=t=>{let s=0;for(let i=0;i+3<t.length;i++)s+=Q[((t[i]*N+t[i+1])*N+t[i+2])*N+t[i+3]];MD.evals++;return s;};
   const tk=new TopK(TOPK());
-  const offer=(key,tag,map)=>{
-    const src=map?decSub(ct,map):ct;
-    const txt=hill2(src,key,1,N,0);if(!txt)return;
-    tk.push(rawS(txt),txt,'Hill · '+tag,key,map);};
-  for(const crib of CRIBS){
-    for(const k of hillFromCrib(ct,crib))offer(k,'криб «'+crib.slice(0,8)+'»');
-    yield;}
+  const offer=(key,tag,map)=>{const src=map?decSub(ct,map):ct,txt=hill2(src,key,1,N,0);
+    if(!txt)return;tk.push(rawS(txt),txt,'Hill · '+tag,key,map);};
+  for(const crib of CRIBS){for(const k of hillFromCrib(ct,crib))offer(k,'криб «'+crib.slice(0,8)+'»');yield;}
   const cnt=new Array(N).fill(0);for(const v of ct)cnt[v]++;
-  const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);
-  let map=new Array(N);for(let i=0;i<N;i++)map[rank[i]]=ORD[0][i];
-  for(let round=0;round<3;round++){
-    const norm=decSub(ct,map);
-    let bk=null,bs=-1e18;
-    for(const crib of CRIBS)for(const k of hillFromCrib(norm,crib)){
-      const t=hill2(norm,k,1,N,0);if(!t)continue;
-      const s=rawS(t);if(s>bs){bs=s;bk=k;}}
-    if(bk)offer(bk,'чередование r'+round,map);
-    yield;
-    const target=bk?hill2(norm,bk,1,N,0):norm;
-    let cur=rawS(target);
-    for(let sw=0;sw<3;sw++){
-      let imp=false;
-      for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){
-        const x=map[a];map[a]=map[b];map[b]=x;
-        const nn=decSub(ct,map);
-        const t=bk?hill2(nn,bk,1,N,0):nn;
+  const rank=[...Array(N).keys()].sort((a,b)=>cnt[b]-cnt[a]);let map=new Array(N);
+  for(let i=0;i<N;i++)map[rank[i]]=ORD[0][i];
+  for(let round=0;round<3;round++){const norm=decSub(ct,map);let bk=null,bs=-1e18;
+    for(const crib of CRIBS)for(const k of hillFromCrib(norm,crib)){const t=hill2(norm,k,1,N,0);
+      if(!t)continue;const s=rawS(t);if(s>bs){bs=s;bk=k;}}
+    if(bk)offer(bk,'чередование r'+round,map);yield;
+    const target=bk?hill2(norm,bk,1,N,0):norm;let cur=rawS(target);
+    for(let sw=0;sw<3;sw++){let imp=false;
+      for(let a=0;a<N;a++){for(let b=a+1;b<N;b++){const x=map[a];map[a]=map[b];map[b]=x;
+        const nn=decSub(ct,map),t=bk?hill2(nn,bk,1,N,0):nn;
         if(!t){const y=map[a];map[a]=map[b];map[b]=y;continue;}
-        const s=rawS(t);
-        if(s>cur+1e-9){cur=s;imp=true;}
-        else{const y=map[a];map[a]=map[b];map[b]=y;}}
-        yield;}
+        const s=rawS(t);if(s>cur+1e-9){cur=s;imp=true;}else{const y=map[a];map[a]=map[b];map[b]=y;}}yield;}
       if(!imp)break;}
-    if(bk)offer(bk,'после спуска по алфавиту',map);
-    yield;}
-  let m=Math.min(32,n);m-=m%2;
-  const head=ct.slice(0,m),hb=new Int32Array(m);
-  let bs2=-1e18,bk2=null;
-  for(let a=0;a<N;a++){
-    for(let b=0;b<N;b++){
-      for(let c2=0;c2<N;c2++)for(let d=0;d<N;d++){
-        const iv=INV[0][mod(a*d-b*c2,N)];if(!iv)continue;
-        const A=mod(iv*d,N),B=mod(iv*-b,N),C=mod(iv*-c2,N),D=mod(iv*a,N);
-        for(let i=0;i<m;i+=2){const x=head[i],y=head[i+1];hb[i]=(A*x+B*y)%N;hb[i+1]=(C*x+D*y)%N;}
-        let s=0;for(let i=0;i+3<m;i++)s+=Q[((hb[i]*N+hb[i+1])*N+hb[i+2])*N+hb[i+3]];
-        MD.evals++;
-        if(s>bs2){bs2=s;bk2=[a,b,c2,d];}}
-      yield;}}
+    if(bk)offer(bk,'после спуска по алфавиту',map);yield;}
+  let m=Math.min(32,n);m-=m%2;const head=ct.slice(0,m),hb=new Int32Array(m);let bs2=-1e18,bk2=null;
+  for(let a=0;a<N;a++){for(let b=0;b<N;b++){
+    for(let c2=0;c2<N;c2++)for(let d=0;d<N;d++){const iv=INV[0][mod(a*d-b*c2,N)];if(!iv)continue;
+      const A=mod(iv*d,N),B=mod(iv*-b,N),C=mod(iv*-c2,N),D=mod(iv*a,N);
+      for(let i=0;i<m;i+=2){const x=head[i],y=head[i+1];hb[i]=(A*x+B*y)%N;hb[i+1]=(C*x+D*y)%N;}
+      let s=0;for(let i=0;i+3<m;i++)s+=Q[((hb[i]*N+hb[i+1])*N+hb[i+2])*N+hb[i+3]];MD.evals++;
+      if(s>bs2){bs2=s;bk2=[a,b,c2,d];}}yield;}}
   if(bk2)offer(bk2,'полный квадрат 26⁴');
-  let best=null;
-  for(const o of tk.a){const c=confOf(o.txt,l);
+  let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
     if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt,map:o.extra,
-      alpha:o.extra?recoverKeyword(o.extra,0).alpha:null},c);
-    yield;}
-  return best;}
-function squareSeeds(ct,limit){
-  const cnt=new Array(25).fill(0);for(const v of ct)if(v<25)cnt[v]++;
-  const obs=[];for(let s=0;s<25;s++)if(cnt[s]>0)obs.push(s);
-  obs.sort((a,b)=>cnt[b]-cnt[a]);
-  const order=[];const seen=new Set();
+      alpha:o.extra?recoverKeyword(o.extra,0).alpha:null},c);yield;}return best;}
+function squareSeeds(ct,limit){const cnt=new Array(25).fill(0);for(const v of ct)if(v<25)cnt[v]++;
+  const obs=[];for(let s=0;s<25;s++)if(cnt[s]>0)obs.push(s);obs.sort((a,b)=>cnt[b]-cnt[a]);
+  const order=[],seen=new Set();
   for(const c of 'ETAOINSHRDLUCMFWYPVBGKQJXZ'){let i=PF_A.indexOf(c);if(i<0)i=PF_A.indexOf('I');
     if(!seen.has(i)){seen.add(i);order.push(i);}}
   for(let i=0;i<25;i++)if(!seen.has(i)){seen.add(i);order.push(i);}
-  const posOf=new Array(25).fill(0);const used=new Set();
-  obs.forEach((s,i)=>{posOf[s]=order[i];used.add(order[i]);});
-  let f=0;
+  const posOf=new Array(25).fill(0),used=new Set();
+  obs.forEach((s,i)=>{posOf[s]=order[i];used.add(order[i]);});let f=0;
   for(let s=0;s<25;s++)if(cnt[s]===0){while(used.has(f))f++;posOf[s]=f;used.add(f);}
   const seeds=[{p:posOf.slice(),l:order.slice()}];
-  const ks=MD.list[0].filter(w=>w.length>=4&&w.length<=11).slice(0,limit);
-  for(const k of ks){
-    const sq=makeSquare(k,5).map(c=>PF_A.indexOf(c));
-    seeds.push({p:posOf.slice(),l:sq.slice()});}
+  for(const k of MD.list[0].filter(w=>w.length>=4&&w.length<=11).slice(0,limit))
+    seeds.push({p:posOf.slice(),l:makeSquare(k,5).map(c=>PF_A.indexOf(c))});
   return seeds;}
-function* jobDig(ct,l){
-  if(l===1||ct.length<16)return null;
-  const n=ct.length,DP=MD.DP,Q=MD.Q[0];
-  const cArr=Int32Array.from(ct.map(v=>v<25?v:v%25));
-  const out=new Int32Array(n),pos=new Int32Array(25);
-  const tmpR=new Int32Array(16),tmpC=new Int32Array(16);
+function* jobDig(ct,l){if(l===1||ct.length<16)return null;
+  const n=ct.length,DP=MD.DP,Q=MD.Q[0],cArr=Int32Array.from(ct.map(v=>v<25?v:v%25));
+  const out=new Int32Array(n),pos=new Int32Array(25),tR=new Int32Array(16),tC=new Int32Array(16);
   const decPF=(P,L)=>{for(let i=0;i<25;i++)pos[P[i]]=i;
-    for(let i=0;i+1<n;i+=2){
-      const p1=pos[cArr[i]],p2=pos[cArr[i+1]];
-      const r1=(p1/5)|0,c1=p1%5,r2=(p2/5)|0,c2=p2%5;
-      let q1,q2;
+    for(let i=0;i+1<n;i+=2){const p1=pos[cArr[i]],p2=pos[cArr[i+1]];
+      const r1=(p1/5)|0,c1=p1%5,r2=(p2/5)|0,c2=p2%5;let q1,q2;
       if(r1===r2){q1=r1*5+mod(c1-1,5);q2=r2*5+mod(c2-1,5);}
-      else if(c1===c2){q1=mod(r1-1,5)*5+c1;q2=mod(r2-1,5)*5+c2;}
-      else{q1=r1*5+c2;q2=r2*5+c1;}
+      else if(c1===c2){q1=mod(r1-1,5)*5+c1;q2=mod(r2-1,5)*5+c2;}else{q1=r1*5+c2;q2=r2*5+c1;}
       out[i]=L[q1];out[i+1]=L[q2];}
-    if(n%2)out[n-1]=L[pos[cArr[n-1]]];
-    return out;};
-  const decBF=(P,L,per)=>{for(let i=0;i<25;i++)pos[P[i]]=i;
-    let k=0;
-    for(let i=0;i<n;i+=per){
-      const len=Math.min(per,n-i);
-      for(let j=0;j<len;j++){const p=pos[cArr[i+j]];tmpR[j]=(p/5)|0;tmpC[j]=p%5;}
-      for(let j=0;j<len;j++)out[k++]=L[tmpR[j]*5+tmpC[j]];}
-    return out;};
-  const score=(P,L,dec,per)=>{const o=dec(P,L,per);
-    let s=0;for(let i=0;i+1<n;i++)s+=DP[o[i]*25+o[i+1]];
-    let q=0;for(let i=0;i+3<n;i++)q+=Q[((o[i]*26+o[i+1])*26+o[i+2])*26+o[i+3]];
-    MD.evals++;
-    return .5*(s/(n-1))+.5*(q/(n-3));};
-  const limit=parseInt($('#rSq').value);
-  const seeds=squareSeeds(ct,limit);
-  const R=Math.max(3,Math.min(8,Math.round(limit/12)));
-  const STEPS=Math.max(1500,limit*40);
-  const tk=new TopK(TOPK());
+    if(n%2)out[n-1]=L[pos[cArr[n-1]]];return out;};
+  const decBF=(P,L,per)=>{for(let i=0;i<25;i++)pos[P[i]]=i;let k=0;
+    for(let i=0;i<n;i+=per){const len=Math.min(per,n-i);
+      for(let j=0;j<len;j++){const p=pos[cArr[i+j]];tR[j]=(p/5)|0;tC[j]=p%5;}
+      for(let j=0;j<len;j++)out[k++]=L[tR[j]*5+tC[j]];}return out;};
+  const score=(P,L,dec,per)=>{const o=dec(P,L,per);let s=0,q=0;
+    for(let i=0;i+1<n;i++)s+=DP[o[i]*25+o[i+1]];
+    for(let i=0;i+3<n;i++)q+=Q[((o[i]*26+o[i+1])*26+o[i+2])*26+o[i+3]];
+    MD.evals++;return .5*(s/(n-1))+.5*(q/(n-3));};
+  const limit=parseInt($('#rSq').value),seeds=squareSeeds(ct,limit);
+  const R=Math.max(3,Math.min(8,Math.round(limit/12))),STEPS=Math.max(1500,limit*40),tk=new TopK(TOPK());
   TMIN=MD.dpf;TMAX=MD.rd;TRACE.length=0;
-  for(let r=0;r<R;r++){
-    const s0=seeds[Math.min(r,seeds.length-1)];
-    let P=s0.p.slice(),L=s0.l.slice();
+  for(let r=0;r<R;r++){const s0=seeds[Math.min(r,seeds.length-1)];let P=s0.p.slice(),L=s0.l.slice();
     if(r>0&&tk.a.length){const b=tk.a[0].extra;P=b.p.slice();L=b.l.slice();
       for(let t=0;t<4;t++){const a=(Math.random()*25)|0,bb=(Math.random()*25)|0,x=P[a];P[a]=P[bb];P[bb]=x;}
       for(let t=0;t<4;t++){const a=(Math.random()*25)|0,bb=(Math.random()*25)|0,x=L[a];L[a]=L[bb];L[bb]=x;}}
-    let cur=score(P,L,decPF),lb=cur,bP=P.slice(),bL=L.slice(),temp=0.6;
-    const ratio=Math.pow(0.02/0.6,1/STEPS);
-    for(let it=0;it<STEPS;it++){
-      temp*=ratio;
-      const a=(Math.random()*25)|0,bb=(Math.random()*25)|0;if(a===bb)continue;
-      if(Math.random()<0.5){
-        const x=P[a];P[a]=P[bb];P[bb]=x;
-        const s=score(P,L,decPF),d=s-cur;
+    let cur=score(P,L,decPF),lb=cur,bP=P.slice(),bL=L.slice(),temp=0.6;const ratio=Math.pow(0.02/0.6,1/STEPS);
+    for(let it=0;it<STEPS;it++){temp*=ratio;const a=(Math.random()*25)|0,bb=(Math.random()*25)|0;if(a===bb)continue;
+      if(Math.random()<0.5){const x=P[a];P[a]=P[bb];P[bb]=x;const s=score(P,L,decPF),d=s-cur;
         if(d>=0||Math.random()<Math.exp(d/temp)){cur=s;if(s>lb){lb=s;bP=P.slice();bL=L.slice();}}
         else{const y=P[a];P[a]=P[bb];P[bb]=y;}}
-      else{
-        const x=L[a];L[a]=L[bb];L[bb]=x;
-        const s=score(P,L,decPF),d=s-cur;
+      else{const x=L[a];L[a]=L[bb];L[bb]=x;const s=score(P,L,decPF),d=s-cur;
         if(d>=0||Math.random()<Math.exp(d/temp)){cur=s;if(s>lb){lb=s;bP=P.slice();bL=L.slice();}}
         else{const y=L[a];L[a]=L[bb];L[bb]=y;}}
-      if((it&511)===0){T('anI',MD.evals);T('anB',lb.toFixed(3));yield;}}
+      if((it&511)===0){T('anI',nf(MD.evals));T('anB',lb.toFixed(3));yield;}}
     P=bP;L=bL;cur=lb;
-    for(let sw=0;sw<3;sw++){
-      let imp=false;
-      for(let a=0;a<25;a++){for(let bb=a+1;bb<25;bb++){
-        const x=L[a];L[a]=L[bb];L[bb]=x;
-        const s=score(P,L,decPF);
-        if(s>cur+1e-9){cur=s;imp=true;}else{const y=L[a];L[a]=L[bb];L[bb]=y;}}
-        yield;}
-      for(let a=0;a<25;a++){for(let bb=a+1;bb<25;bb++){
-        const x=P[a];P[a]=P[bb];P[bb]=x;
-        const s=score(P,L,decPF);
-        if(s>cur+1e-9){cur=s;imp=true;}else{const y=P[a];P[a]=P[bb];P[bb]=y;}}
-        yield;}
+    for(let sw=0;sw<3;sw++){let imp=false;
+      for(let a=0;a<25;a++){for(let bb=a+1;bb<25;bb++){const x=L[a];L[a]=L[bb];L[bb]=x;
+        const s=score(P,L,decPF);if(s>cur+1e-9){cur=s;imp=true;}else{const y=L[a];L[a]=L[bb];L[bb]=y;}}yield;}
+      for(let a=0;a<25;a++){for(let bb=a+1;bb<25;bb++){const x=P[a];P[a]=P[bb];P[bb]=x;
+        const s=score(P,L,decPF);if(s>cur+1e-9){cur=s;imp=true;}else{const y=P[a];P[a]=P[bb];P[bb]=y;}}yield;}
       if(!imp)break;}
-    const o=decPF(P,L);
-    tk.push(cur,Array.from(o),'Playfair · подъём квадрата',[],{p:P.slice(),l:L.slice()});
-    TRACE.push(cur);T('anR',r+1);
-    yield;}
-  for(let per=3;per<=8;per++){
-    const s0=seeds[0];
-    let P=s0.p.slice(),L=s0.l.slice();
+    tk.push(cur,Array.from(decPF(P,L)),'Playfair · подъём квадрата',[],{p:P.slice(),l:L.slice()});
+    TRACE.push(cur);T('anR',r+1);yield;}
+  for(let per=3;per<=8;per++){const s0=seeds[0];let P=s0.p.slice(),L=s0.l.slice();
     let cur=score(P,L,decBF,per),lb=cur,bP=P.slice(),bL=L.slice(),temp=0.5;
     const ST2=Math.max(800,limit*18),ratio=Math.pow(0.02/0.5,1/ST2);
-    for(let it=0;it<ST2;it++){
-      temp*=ratio;
-      const a=(Math.random()*25)|0,bb=(Math.random()*25)|0;if(a===bb)continue;
-      if(Math.random()<0.5){
-        const x=P[a];P[a]=P[bb];P[bb]=x;
-        const s=score(P,L,decBF,per),d=s-cur;
+    for(let it=0;it<ST2;it++){temp*=ratio;const a=(Math.random()*25)|0,bb=(Math.random()*25)|0;if(a===bb)continue;
+      if(Math.random()<0.5){const x=P[a];P[a]=P[bb];P[bb]=x;const s=score(P,L,decBF,per),d=s-cur;
         if(d>=0||Math.random()<Math.exp(d/temp)){cur=s;if(s>lb){lb=s;bP=P.slice();bL=L.slice();}}
         else{const y=P[a];P[a]=P[bb];P[bb]=y;}}
-      else{
-        const x=L[a];L[a]=L[bb];L[bb]=x;
-        const s=score(P,L,decBF,per),d=s-cur;
+      else{const x=L[a];L[a]=L[bb];L[bb]=x;const s=score(P,L,decBF,per),d=s-cur;
         if(d>=0||Math.random()<Math.exp(d/temp)){cur=s;if(s>lb){lb=s;bP=P.slice();bL=L.slice();}}
         else{const y=L[a];L[a]=L[bb];L[bb]=y;}}
       if((it&511)===0)yield;}
-    const o=decBF(bP,bL,per);
-    tk.push(lb,Array.from(o),'Bifid · период '+per,[per],{p:bP.slice(),l:bL.slice()});
-    TRACE.push(lb);
-    yield;}
-  let best=null;
-  for(const o of tk.a){
-    const txt=o.txt.map(v=>v<26?v:0);
-    const c=confOf(txt,0);
+    tk.push(lb,Array.from(decBF(bP,bL,per)),'Bifid · период '+per,[per],{p:bP.slice(),l:bL.slice()});
+    TRACE.push(lb);yield;}
+  let best=null;for(const o of tk.a){const txt=o.txt.map(v=>v<26?v:0),c=confOf(txt,0);
     const alpha=o.extra?o.extra.l.map(v=>PF_A[v]||'?').join(''):null;
-    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt,alpha},c);
-    yield;}
-  return best;}
+    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt,alpha},c);yield;}return best;}
 function squarePool(limit){const out=[makeSquare('',5)];
-  const ks=MD.list[0].filter(w=>w.length>=4&&w.length<=11).slice(0,limit);
-  for(const k of ks)out.push(makeSquare(k,5));return out;}
-function* jobFrac(ct,l){
-  const s=fromIdx(ct,l),uniq=[...new Set(s)],uniqN=[...new Set(ct)];
-  const tk=new TopK(TOPK());
-  const offer=(txt,name,key,alpha)=>{const idx=toIdx(txt,l);if(idx.length<10)return;
-    tk.push(q4(idx,l),idx,name,key,alpha);};
-  if(uniqN.length===2){
-    for(const flip of [0,1]){
-      const t=ct.map(v=>(v===uniqN[0])!==(flip===1)?'A':'B').join('');
+  for(const k of MD.list[0].filter(w=>w.length>=4&&w.length<=11).slice(0,limit))out.push(makeSquare(k,5));return out;}
+function* jobFrac(ct,l){const s=fromIdx(ct,l),uniq=[...new Set(s)],uniqN=[...new Set(ct)],tk=new TopK(TOPK());
+  const offer=(txt,name,key,alpha)=>{const idx=toIdx(txt,l);if(idx.length<10)return;tk.push(q4(idx,l),idx,name,key,alpha);};
+  if(uniqN.length===2){for(const flip of[0,1]){const t=ct.map(v=>(v===uniqN[0])!==(flip===1)?'A':'B').join('');
       offer(baconDec(t),'Бекон'+(flip?' · инверсия':''),[flip]);}
-    for(let k=1;k<NN(l);k++)offer(fromIdx(ct.map(c=>(c^k)%NN(l)),l),'XOR · ключ '+k,[k]);
-    yield;}
+    for(let k=1;k<NN(l);k++)offer(fromIdx(ct.map(c=>(c^k)%NN(l)),l),'XOR · ключ '+k,[k]);yield;}
   if(l===0){
-    if(uniqN.length<=5&&uniqN.every(v=>v<5)){
-      for(const sq of squarePool(80)){
-        let o='';for(let i=0;i+1<ct.length;i+=2)o+=sq[ct[i]*5+ct[i+1]]||'';
-        offer(o,'Polybius · числовые пары',toIdx(sq.join(''),0),sq.join(''));}
-      yield;}
-    if(uniq.length<=5&&uniq.every(c=>A5.indexOf(c)>=0)){
-      for(const w of [1,2,3,4,5,6,7,8,9,10,12]){
-        const base=w===1?s:fromIdx(scyt(ct,w,1),0);
-        for(const sq of squarePool(70))offer(fracDec(base,sq,A5),'ADFGX'+(w>1?' · ширина '+w:''),[w],sq.join(''));
-        yield;}}
+    if(uniqN.length<=5&&uniqN.every(v=>v<5)){for(const sq of squarePool(80)){
+      let o='';for(let i=0;i+1<ct.length;i+=2)o+=sq[ct[i]*5+ct[i+1]]||'';
+      offer(o,'Polybius · числовые пары',toIdx(sq.join(''),0),sq.join(''));}yield;}
+    if(uniq.length<=5&&uniq.every(c=>A5.indexOf(c)>=0))for(const w of[1,2,3,4,5,6,7,8,9,10,12]){
+      const base=w===1?s:fromIdx(scyt(ct,w,1),0);
+      for(const sq of squarePool(70))offer(fracDec(base,sq,A5),'ADFGX'+(w>1?' · ширина '+w:''),[w],sq.join(''));yield;}
     if(uniq.length<=6&&uniq.every(c=>A6.indexOf(c)>=0)){
       const sqs=[makeSquare('',6),...MD.list[0].slice(0,40).map(k=>makeSquare(k,6))];
-      for(const w of [1,2,3,4,5,6,7,8]){
-        const base=w===1?s:fromIdx(scyt(ct,w,1),0);
-        for(const sq of sqs)offer(fracDec(base,sq,A6),'ADFGVX'+(w>1?' · ширина '+w:''),[w],sq.join(''));
-        yield;}}}
-  let best=null;
-  for(const o of tk.a){const c=confOf(o.txt,l);
-    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt,alpha:o.extra},c);
-    yield;}
-  return best;}
-function* jobPoly(ct,l){
-  const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v));
-  const maxK=Math.min(parseInt($('#rMaxK').value),Math.max(2,Math.floor(n/4)));
-  const periods=[];
+      for(const w of[1,2,3,4,5,6,7,8]){const base=w===1?s:fromIdx(scyt(ct,w,1),0);
+        for(const sq of sqs)offer(fracDec(base,sq,A6),'ADFGVX'+(w>1?' · ширина '+w:''),[w],sq.join(''));yield;}}}
+  let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
+    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt,alpha:o.extra},c);yield;}return best;}
+function* jobPoly(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v));
+  const maxK=Math.min(parseInt($('#rMaxK').value),Math.max(2,Math.floor(n/4))),periods=[];
   for(let L=1;L<=maxK;L++){const v=cw('colioc',M.CT,n,L,M.COLA,N);periods.push({L,v});}
-  periods.sort((a,b)=>b.v-a.v);
-  const tk=new TopK(TOPK());
+  periods.sort((a,b)=>b.v-a.v);const tk=new TopK(TOPK());
   const modes=[[0,'Виженер'],[1,'Бофор'],[2,'Вариант'],[3,'Porta'],[6,'Гронсфельд'],[7,'Прогрессивный'],[8,'Тритемиус']];
-  const rawObj=t=>q4(t,l);
-  for(const p of periods.slice(0,5)){
-    for(const [mode,nm] of modes){
-      const L=mode===8?1:p.L,key=new Array(L).fill(0),opts=mode===6?10:N;
-      if(mode!==7&&mode!==8){
-        for(let j=0;j<L;j++){
-          const col=[];for(let i=j;i<n;i+=L)col.push(ct[i]);
-          let bs=-1e18,bk=0;
-          for(let k=0;k<opts;k++){let s=0;
-            for(const c of col)s+=lp[mode===1?mod(k-c,N):mode===2?mod(c+k,N):mod(c-k,N)];
-            if(s>bs){bs=s;bk=k;}}
-          key[j]=bk;}}
-      const dec=k=>poly(ct,k,mode,1,N,1);
-      let cur=rawObj(dec(key));
-      for(let pass=0;pass<3;pass++){
-        let imp=false;
-        for(let j=0;j<L;j++){let bk=key[j],bs=cur;
-          for(let k=0;k<opts;k++){if(k===key[j])continue;
-            key[j]=k;const s=rawObj(dec(key));if(s>bs+1e-9){bs=s;bk=k;imp=true;}}
-          key[j]=bk;cur=bs;}
-        if(!imp)break;}
-      const txt=dec(key);
-      tk.push(rawObj(txt),txt,nm+' · L'+L,key);
-      yield;}
-    yield;}
-  let best=null;
-  for(const o of tk.a){const c=confOf(o.txt,l);
-    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);
-    yield;}
-  return best;}
-function* jobAuto(ct,l){
-  const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v));
-  const tk=new TopK(TOPK());
-  for(let m=1;m<=Math.min(16,Math.floor(n/5));m++){
-    const o=new Array(n).fill(0);
+  for(const p of periods.slice(0,5)){for(const[mode,nm]of modes){
+    const L=mode===8?1:p.L,key=new Array(L).fill(0),opts=mode===6?10:N;
+    if(mode!==7&&mode!==8)for(let j=0;j<L;j++){const col=[];for(let i=j;i<n;i+=L)col.push(ct[i]);
+      let bs=-1e18,bk=0;for(let k=0;k<opts;k++){let s=0;
+        for(const c of col)s+=lp[mode===1?mod(k-c,N):mode===2?mod(c+k,N):mod(c-k,N)];
+        if(s>bs){bs=s;bk=k;}}key[j]=bk;}
+    const dec=k=>poly(ct,k,mode,1,N,1);let cur=q4(dec(key),l);
+    for(let pass=0;pass<3;pass++){let imp=false;
+      for(let j=0;j<L;j++){let bk=key[j],bs=cur;
+        for(let k=0;k<opts;k++){if(k===key[j])continue;key[j]=k;const s=q4(dec(key),l);
+          if(s>bs+1e-9){bs=s;bk=k;imp=true;}}key[j]=bk;cur=bs;}if(!imp)break;}
+    const txt=dec(key);tk.push(q4(txt,l),txt,nm+' · L'+L,key);yield;}yield;}
+  let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
+    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);yield;}return best;}
+function* jobAuto(ct,l){const N=NN(l),n=ct.length,lp=FREQ[l].map(v=>Math.log(v)),tk=new TopK(TOPK());
+  for(let m=1;m<=Math.min(16,Math.floor(n/5));m++){const o=new Array(n).fill(0);
     for(let i=m;i<n;i++)o[i]=mod(ct[i]-ct[i-m],N);
     for(let j=0;j<m;j++){let bk=0,bs=-1e18;
       for(let k=0;k<N;k++){o[j]=k;let s=0;
         for(let i=Math.max(0,j-2);i<Math.min(n-2,j+1);i++)s+=MD.T3[l][(o[i]*N+o[i+1])*N+o[i+2]];
-        if(s>bs){bs=s;bk=k;}}
-      o[j]=bk;}
+        if(s>bs){bs=s;bk=k;}}o[j]=bk;}
     const key=[];for(let j=0;j<m;j++)key.push(mod(ct[j]-o[j],N));
-    tk.push(q4(o,l),o,'Автоключ ШТ · m'+m,key);
-    yield;}
-  for(let m=1;m<=Math.min(12,Math.floor(n/8));m++){
-    const idxs=[],As=[];
+    tk.push(q4(o,l),o,'Автоключ ШТ · m'+m,key);yield;}
+  for(let m=1;m<=Math.min(12,Math.floor(n/8));m++){const idxs=[],As=[];
     for(let j=0;j<m;j++){const idx=[];for(let i=j;i<n;i+=m)idx.push(i);
-      const A=[];let acc=0,sg=1;
-      for(const i of idx){acc=mod(acc+sg*ct[i],N);A.push(acc);sg=-sg;}
+      const A=[];let acc=0,sg=1;for(const i of idx){acc=mod(acc+sg*ct[i],N);A.push(acc);sg=-sg;}
       idxs.push(idx);As.push(A);}
     const key=new Array(m).fill(0);
-    const dec=k=>{const o=new Array(n);
-      for(let j=0;j<m;j++){const idx=idxs[j],A=As[j];
-        for(let t=0;t<idx.length;t++)o[idx[t]]=mod(A[t]+(t%2===0?-1:1)*k[j],N);}
-      return o;};
+    const dec=k=>{const o=new Array(n);for(let j=0;j<m;j++){const idx=idxs[j],A=As[j];
+      for(let t=0;t<idx.length;t++)o[idx[t]]=mod(A[t]+(t%2===0?-1:1)*k[j],N);}return o;};
     for(let j=0;j<m;j++){let bk=0,bs=-1e18;const idx=idxs[j],A=As[j];
-      for(let k=0;k<N;k++){let s=0;
-        for(let t=0;t<idx.length;t++)s+=lp[mod(A[t]+(t%2===0?-1:1)*k,N)];
-        if(s>bs){bs=s;bk=k;}}
-      key[j]=bk;}
+      for(let k=0;k<N;k++){let s=0;for(let t=0;t<idx.length;t++)s+=lp[mod(A[t]+(t%2===0?-1:1)*k,N)];
+        if(s>bs){bs=s;bk=k;}}key[j]=bk;}
     let cur=q4(dec(key),l);
     for(let pass=0;pass<3;pass++){let imp=false;
       for(let j=0;j<m;j++){let bk=key[j],bs=cur;
-        for(let k=0;k<N;k++){if(k===key[j])continue;
-          key[j]=k;const s=q4(dec(key),l);if(s>bs+1e-9){bs=s;bk=k;imp=true;}}
-        key[j]=bk;cur=bs;}
-      if(!imp)break;}
-    const txt=dec(key);
-    tk.push(q4(txt,l),txt,'Автоключ ОТ · m'+m,key);
-    yield;}
-  let best=null;
-  for(const o of tk.a){const c=confOf(o.txt,l);
-    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);
-    yield;}
-  return best;}
-/* ===== КАСКАД ===== */
-function pushCand(meth,res,layer){
-  if(!res||!res.txt||res.txt.length<6)return 0;
-  const c={id:CSEQ++,meth,name:res.name,key:res.key||[],txt:res.txt.slice(0,400),
-   conf:res.conf,r4:res.r4,r3:res.r3,long:res.long,words:res.words,w:res.w,
-   list:res.list||[],layer,alpha:res.alpha||null,map:res.map||null};
+        for(let k=0;k<N;k++){if(k===key[j])continue;key[j]=k;const s=q4(dec(key),l);
+          if(s>bs+1e-9){bs=s;bk=k;imp=true;}}key[j]=bk;cur=bs;}if(!imp)break;}
+    const txt=dec(key);tk.push(q4(txt,l),txt,'Автоключ ОТ · m'+m,key);yield;}
+  let best=null;for(const o of tk.a){const c=confOf(o.txt,l);
+    if(!best||c.conf>best.conf)best=Object.assign({name:o.name,key:o.key,txt:o.txt},c);yield;}return best;}
+function pushCand(meth,res,layer){if(!res||!res.txt||res.txt.length<6)return 0;
+  const c={id:CSEQ++,meth,name:res.name,key:res.key||[],txt:res.txt.slice(0,400),conf:res.conf,
+    r4:res.r4,r3:res.r3,long:res.long,any:res.any,words:res.words,maxGap:res.maxGap,w:res.w,aware:res.aware,list:res.list||[],layer,alpha:res.alpha||null,map:res.map||null,readable:res.readable};
   const ex=CANDS.find(x=>x.name===c.name&&x.layer===c.layer);
   if(ex){if(c.conf>ex.conf)Object.assign(ex,c,{id:ex.id});return c.conf;}
   if(CANDS.length<200)CANDS.push(c);
   else{let w=0;for(let i=1;i<CANDS.length;i++)if(CANDS[i].conf<CANDS[w].conf)w=i;if(c.conf>CANDS[w].conf)CANDS[w]=c;}
   return c.conf;}
 const bestI=()=>{let b=0;for(let i=1;i<CANDS.length;i++)if(CANDS[i].conf>CANDS[b].conf)b=i;return b;};
-const solvedTh=()=>parseInt($('#rSolved').value);
-const longTh=()=>parseInt($('#rLong').value)/100;
-const peelTh=()=>parseInt($('#rPeel').value);
-const isSolved=()=>{if(!CANDS.length)return false;const b=CANDS[bestI()];
-  return b.conf>=solvedTh()&&b.long>=longTh();};
+const isSolved=()=>{if(!CANDS.length)return false;const b=CANDS[bestI()];return b.readable&&b.conf>=solvedTh();};
 function methodsOn(){const g={};$$('.sw[data-m]').forEach(s=>{g[s.dataset.m]=s.classList.contains('on');});return g;}
 const JOBS={sub:jobSub,shift:jobShift,trans:jobTrans,hill:jobHill,dig:jobDig,frac:jobFrac,poly:jobPoly,auto:jobAuto};
-function makeStages(ct,layer,ev){
-  const on=methodsOn(),plan=ev?ev.plan:['sub','shift','trans'];
+function makeStages(ct,layer,ev){const on=methodsOn(),plan=ev?ev.plan:['sub','shift','trans'];
   const order=[...plan];METHODS.forEach(m=>{if(!order.includes(m.id))order.push(m.id);});
   return order.filter(id=>on[id]).map(id=>({id,ct,layer,gen:JOBS[id](ct,LANG),state:'wait',conf:0,ms:0,found:null,t0:0}));}
-function renderLayers(){
-  T('layTag',LAYERS.length+' слоёв');
-  H('layerList',LAYERS.length?LAYERS.map(L=>`<div class="layer peeled">
-    <div class="lh"><span class="ln">Слой ${L.depth}</span>
-      <span class="chip a">${esc(L.method)}</span>
-      <span class="chip c">увер. ${L.conf.toFixed(1)}</span>
-      <span class="chip d">длинные ${(L.long*100).toFixed(0)}%</span>
-      <span class="lm">→ следующий класс: ${esc(L.nextClass)}</span></div>
+function renderLayers(){T('layTag',LAYERS.length+' слоёв');
+  H('layerList',LAYERS.length?LAYERS.map(L=>`<div class="layer peeled"><div class="lh"><span class="ln">Слой ${L.depth}</span>
+    <span class="chip a">${esc(L.method)}</span><span class="chip c">увер. ${L.conf.toFixed(1)}</span>
+    <span class="chip d">длинные ${(L.long*100).toFixed(0)}%</span>
+    <span class="lm">→ следующий класс: ${esc(L.nextClass)}</span></div>
     <div class="lt">${esc(fromIdx(L.txt,LANG).slice(0,150))}${L.txt.length>150?'…':''}</div>
     <div class="lt" style="color:var(--mut2);margin-top:4px">улики после снятия: IoC ${L.nextIoc.toFixed(5)} · парный ×${L.nextPair.toFixed(2)} · знаков ${L.nextUniq}</div>
   </div>`).join(''):'<div class="empty">Запустите каскад — здесь появится цепочка снятых слоёв.</div>');}
-function startAttack(){
-  if(!W){toast('Ядро не готово');return;}
-  analyze();
-  if(CT.length<12){toast('Нужно минимум 12 знаков');return;}
+function startAttack(){if(!W){toast('Ядро не готово');return;}
+  analyze();if(CT.length<12){toast('Нужно минимум 12 знаков');return;}
   BUDGET=parseInt($('#rBudget').value)*1000;SPENT=0;CANDS=[];CSEQ=0;SEL=-1;LAST=null;MSTAT={};
-  MD.evals=0;TRACE=[];SOLVE_MS=0;calls=0;LAYER=0;LAYERS=[];
-  MAXDEPTH=parseInt($('#rDepth').value);
-  cw('srand',(CT.length*2654435761+12345)|0);
-  CURCT=CT.slice();
+  MD.evals=0;TRACE=[];SOLVE_MS=0;calls=0;LAYER=0;LAYERS=[];MAXDEPTH=parseInt($('#rDepth').value);
+  cw('srand',(CT.length*2654435761+12345)|0);CURCT=CT.slice();
   STAGES=makeStages(CURCT,0,EV);ST_IDX=0;RUN=true;
-  CL('doneBanner','on',false);CL('budgetBanner','on',false);T('hState','каскад');
-  renderLayers();
-  log('Слой 0',EV.cls+' · '+EV.why,'ok');
-  log('План',EV.plan.map(p=>MB[p].n).join(' → '),'info');
+  CL('doneBanner','on',false);CL('budgetBanner','on',false);T('hState','каскад');renderLayers();
+  log('Слой 0',EV.cls+' · '+EV.why,'ok');log('План',EV.plan.map(p=>MB[p].n).join(' → '),'info');
   beep(660,.06,'square',.04);renderStages();renderCands();drawTrace();
   cancelAnimationFrame(RAF);RAF=requestAnimationFrame(frame);}
-function descend(){
-  const pool=CANDS.filter(c=>c.layer===LAYER&&c.conf>=peelTh()).sort((a,b)=>b.conf-a.conf);
+function descend(){const pool=CANDS.filter(c=>c.layer===LAYER&&c.conf>=peelTh()).sort((a,b)=>b.conf-a.conf);
   if(!pool.length||LAYER+1>=MAXDEPTH)return false;
-  const top=pool[0];
-  LAYER++;
-  CURCT=top.txt.slice();
-  const ev=classify(CURCT,LANG);
+  const top=pool[0];LAYER++;CURCT=top.txt.slice();const ev=classify(CURCT,LANG);
   LAYERS.push({depth:LAYER-1,method:top.name,conf:top.conf,long:top.long,txt:CURCT.slice(),
     nextClass:ev.cls,nextIoc:ev.ic,nextPair:ev.pi/ev.piR,nextUniq:ev.uniq});
-  EV=ev;
-  T('cIoc',ev.ic.toFixed(5));T('cPair',ev.pi.toFixed(5));T('cChi',ev.ch.toFixed(3));T('cFr',ev.fried.toFixed(2));
+  EV=ev;T('cIoc',ev.ic.toFixed(5));T('cPair',ev.pi.toFixed(5));T('cChi',ev.ch.toFixed(3));T('cFr',ev.fried.toFixed(2));
   renderEvidence();renderLayers();
   log('Снят слой '+(LAYER-1),top.name+' · уверен. '+top.conf.toFixed(1)+' → новый класс: '+ev.cls,'ok');
-  STAGES=makeStages(CURCT,LAYER,ev);ST_IDX=0;
-  TRACE=[];beep(880,.08,'triangle',.04);
-  renderStages();
-  return true;}
-function frame(){
-  if(!RUN)return;
-  const t0=performance.now();
+  STAGES=makeStages(CURCT,LAYER,ev);ST_IDX=0;TRACE=[];beep(880,.08,'triangle',.04);renderStages();return true;}
+function frame(){if(!RUN)return;const t0=performance.now();
   while(performance.now()-t0<11){
     if(ST_IDX>=STAGES.length){
-      if(isSolved()){RUN=false;CL('doneBanner','on',true);SOLVE_MS=SPENT;finish('раскрыто на слое '+LAYER);chord();return;}
-      if(descend())continue;
-      RUN=false;finish('каскад завершён · слоёв '+LAYER);return;}
-    const s=STAGES[ST_IDX];
-    if(s.state==='wait'){s.state='run';s.t0=performance.now();}
-    let r;
-    try{r=s.gen.next();}catch(e){s.state='done';s.found='ошибка: '+e.message;ST_IDX++;log('Стадия',MB[s.id].n+': '+e.message,'warn');continue;}
-    if(r.done){
-      s.ms=performance.now()-s.t0;s.state='done';
-      const res=r.value;
-      if(res){s.conf=pushCand(s.id,res,s.layer);s.found=res.name;
-        MSTAT[s.id]=Math.max(MSTAT[s.id]||0,s.conf);
-        if(s.conf>=solvedTh()&&res.long>=longTh())s.state='hit';}
+      if(isSolved()){RUN=false;CL('doneBanner','on',true);SOLVE_MS=SPENT;finish('раскрыто на слое '+LAYER);return;}
+      if(descend())continue;RUN=false;finish('каскад завершён · слоёв '+LAYER);return;}
+    const s=STAGES[ST_IDX];if(s.state==='wait'){s.state='run';s.t0=performance.now();}
+    let r;try{r=s.gen.next();}catch(e){s.state='done';s.found='ошибка: '+e.message;ST_IDX++;log('Стадия',MB[s.id].n+': '+e.message,'warn');continue;}
+    if(r.done){s.ms=performance.now()-s.t0;s.state='done';const res=r.value;
+      if(res){s.conf=pushCand(s.id,res,s.layer);s.found=res.name;MSTAT[s.id]=Math.max(MSTAT[s.id]||0,s.conf);
+        if(res.readable&&s.conf>=solvedTh())s.state='hit';}
       ST_IDX++;
-      if(isSolved()){RUN=false;CL('doneBanner','on',true);SOLVE_MS=SPENT;finish('раскрыто: '+(res?res.name:''));chord();return;}
-    }
-  }
-  SPENT+=performance.now()-t0;
-  renderStages();renderCands();renderMethods();drawTrace();
-  T('nLayer',LAYER);T('nEval',MD.evals.toLocaleString('ru-RU'));
-  T('nTime',(SPENT/1000).toFixed(2)+' с');
+      if(isSolved()){RUN=false;CL('doneBanner','on',true);SOLVE_MS=SPENT;finish('раскрыто: '+(res?res.name:''));return;}}}
+  SPENT+=performance.now()-t0;renderStages();renderCands();renderMethods();drawTrace();
+  T('nLayer',LAYER);T('nEval',nf(MD.evals));T('nTime',(SPENT/1000).toFixed(2)+' с');
   const pb=$('#progBar');if(pb)pb.style.width=Math.min(100,ST_IDX/Math.max(1,STAGES.length)*100)+'%';
   if(SPENT>=BUDGET){RUN=false;CL('budgetBanner','on',true);finish('бюджет исчерпан');return;}
   RAF=requestAnimationFrame(frame);}
-function finish(reason){
-  const b=CANDS.length?CANDS[bestI()]:null;
-  const ok=b&&b.conf>=solvedTh()&&b.long>=longTh();
+function finish(reason){const b=CANDS.length?CANDS[bestI()]:null,ok=b&&b.readable&&b.conf>=solvedTh();
   T('pTag',reason);T('hState',ok?'раскрыто':(b&&b.conf>40?'частично':'не раскрыто'));
   T('hConf',b?b.conf.toFixed(1):'—');T('sTime',(SOLVE_MS||SPENT).toFixed(0));
-  T('sRate',(MD.evals/Math.max(SPENT/1000,.001)/1e6).toFixed(1));
-  T('kCalls',calls.toLocaleString('ru-RU'));
-  log('Каскад',reason+' · '+(SPENT/1000).toFixed(2)+' с · слоёв '+LAYER+' · длинных слов '+(b?(b.long*100).toFixed(0)+'%':'—'),ok?'ok':'warn');
+  T('sRate',(MD.evals/Math.max(SPENT/1000,.001)/1e6).toFixed(1));T('kCalls',nf(calls));
+  log('Каскад',reason+' · '+(SPENT/1000).toFixed(2)+' с · слоёв '+LAYER+' · длинных '+(b?(b.long*100).toFixed(0)+'%':'—'),ok?'ok':'warn');
   if(b){selectCand(b.id);if(ok)chord();else beep(300,.14,'triangle',.04);}
   renderStages();renderCands();renderMethods();renderLayers();drawTrace();}
-function renderStages(){
-  T('nStage',ST_IDX+'/'+STAGES.length);T('nCand',CANDS.length);T('nLayer',LAYER);
+function renderStages(){T('nStage',ST_IDX+'/'+STAGES.length);T('nCand',CANDS.length);T('nLayer',LAYER);
   H('stages',STAGES.map(s=>{const m=MB[s.id];
     const cls=s.state==='run'?'run':(s.state==='hit'?'hit':(s.state==='wait'?'off':''));
     const ic=s.state==='hit'?'✔':(s.state==='run'?'▶':(s.state==='done'?'·':'○'));
-    return `<div class="stage ${cls}"><span class="ic">${ic}</span>
-      <span class="bd"><span class="nm" style="color:${m.c}">${m.n}</span>
+    return `<div class="stage ${cls}"><span class="ic">${ic}</span><span class="bd"><span class="nm" style="color:${m.c}">${m.n}</span>
       <span class="ds">${esc(s.found||m.w)}${s.ms?' · '+s.ms.toFixed(0)+' мс':''}</span></span>
       <span class="sc">${s.conf?s.conf.toFixed(1):''}</span></div>`;}).join('')||'<div class="empty">Запустите каскад.</div>');}
-function renderMethods(){
-  H('methGrid',METHODS.map(m=>{const v=MSTAT[m.id];
-    return `<div class="methcard" style="border-color:${v>60?m.c+'88':'var(--line)'}">
-      <b style="color:${m.c}">${m.n}</b><span class="a">${m.w}</span>
-      <span class="s" style="color:${v>60?'var(--acid)':(v!==undefined?'var(--mut)':'var(--mut2)')}">${v!==undefined?('балл '+v.toFixed(1)):'не запускалось'}</span></div>`;}).join(''));}
-function renderCands(){
-  const ms=[...new Set(CANDS.map(c=>c.meth))],cur=$('#fFam').value;
+function renderMethods(){H('methGrid',METHODS.map(m=>{const v=MSTAT[m.id];
+  return `<div class="methcard" style="border-color:${v>60?m.c+'88':'var(--line)'}">
+    <b style="color:${m.c}">${m.n}</b><span class="a">${m.w}</span>
+    <span class="s" style="color:${v>60?'var(--acid)':(v!==undefined?'var(--mut)':'var(--mut2)')}">${v!==undefined?('балл '+v.toFixed(1)):'не запускалось'}</span></div>`;}).join(''));}
+function renderCands(){const ms=[...new Set(CANDS.map(c=>c.meth))],cur=$('#fFam').value;
   H('fFam','<option value="-1">Все методы</option>'+ms.map(m=>`<option value="${m}">${MB[m].n}</option>`).join(''));
   $('#fFam').value=ms.includes(cur)?cur:'-1';
   const fv=$('#fFam').value,sort=$('#fSort').value,q=$('#fSearch').value.toLowerCase();
-  let rows=CANDS.slice();
-  if(fv!=='-1')rows=rows.filter(r=>r.meth===fv);
+  let rows=CANDS.slice();if(fv!=='-1')rows=rows.filter(r=>r.meth===fv);
   if(q)rows=rows.filter(r=>(r.name||'').toLowerCase().includes(q)||fromIdx(r.txt,LANG).toLowerCase().includes(q));
   rows.sort((a,b)=>sort==='long'?b.long-a.long:sort==='q4'?b.r4-a.r4:sort==='layer'?a.layer-b.layer:b.conf-a.conf);
   T('candTag',rows.length+' записей');T('bestConf',CANDS.length?CANDS[bestI()].conf.toFixed(1):'—');
-  H('candBody',rows.length?rows.map((r,i)=>{
-    const col=MB[r.meth].c;
-    const real=r.conf>=solvedTh()&&r.long>=longTh();
+  H('candBody',rows.length?rows.map((r,i)=>{const col=MB[r.meth].c,real=r.readable&&r.conf>=solvedTh();
     const co=real?'var(--acid)':r.conf>40?'var(--amber)':'var(--err)';
     const vd=real?'ВЗЛОМАНО':r.long>=longTh()*.6?'ЧАСТИЧНО':r.conf>30?'СЛАБО':'МУСОР';
     const key=r.alpha?r.alpha.slice(0,18):(r.key.length<=6?r.key.join(','):fromIdx(r.key.slice(0,16),LANG));
@@ -1778,68 +1844,49 @@ function renderCands(){
       <td>${r.words}</td><td style="color:var(--info)">${r.r4.toFixed(2)}</td><td class="mut">${r.layer}</td><td style="color:${co}">${vd}</td></tr>`;}).join('')
     :'<tr><td colspan="9" class="empty">кандидатов нет</td></tr>');
   $$('#candBody tr[data-i]').forEach(tr=>tr.onclick=()=>{selectCand(parseInt(tr.dataset.i));openDrawer();beep(720,.04,'sine',.03);});}
-function segHTML(a,l){
-  const n=a.length;if(!n)return '';const A=ab(l),ev=wordEv(a,l);
+function segHTML(a,l){const n=a.length;if(!n)return '';const A=ab(l),ev=wordEv(a,l);
   if(!HI)return esc(fromIdx(a,l));
   const mark=new Uint8Array(n);
   for(const[i,L]of ev.segs){if(L>=4){for(let j=0;j<L;j++)mark[i+j]=2;}
     else if(L===3){for(let j=0;j<L;j++)if(!mark[i+j])mark[i+j]=1;}}
   let html='',run='',mode=0;
-  const flush=()=>{if(!run)return;
-    html+=mode===2?'<span class="W">'+esc(run)+'</span>':mode===1?'<span class="w">'+esc(run)+'</span>':esc(run);run='';};
-  for(let i=0;i<n;i++){
-    if(mark[i]!==mode){flush();mode=mark[i];}
-    run+=A[a[i]]||'?';}
-  flush();return html;}
-function chipsHTML(list){
-  if(!list||!list.length)return '<span class="wchip weak">слов не найдено — текст не раскрыт</span>';
+  const flush=()=>{if(!run)return;html+=mode===2?'<span class="W">'+esc(run)+'</span>':mode===1?'<span class="w">'+esc(run)+'</span>':esc(run);run='';};
+  for(let i=0;i<n;i++){if(mark[i]!==mode){flush();mode=mark[i];}run+=A[a[i]]||'?';}flush();return html;}
+function chipsHTML(list){if(!list||!list.length)return '<span class="wchip weak">слов не найдено — текст не раскрыт</span>';
   const seen=new Set(),out=[];
   for(const w of list){if(seen.has(w.t))continue;seen.add(w.t);
     out.push(`<span class="wchip${w.L>=4?'':' weak'}">${esc(w.t)}<span style="color:var(--mut2)"> ·${w.L}</span></span>`);}
   return out.join('');}
-function numStr(a,l,mode){if(!a.length)return '—';
-  return a.map(v=>mode===1?v:v+1).join(mode===1?' ':'-');}
-function symStr(a,s){const S=Array.from(s||'♠♥♦♣');if(!S.length||!a.length)return '—';
-  return a.map(v=>S[v%S.length]).join('');}
+function numStr(a,mode){if(!a.length)return '—';return a.map(v=>mode===1?v:v+1).join(mode===1?' ':'-');}
+function symStr(a,s){const S=Array.from(s||'♠♥♦♣');if(!S.length||!a.length)return '—';return a.map(v=>S[v%S.length]).join('');}
 function selectCand(id){const c=CANDS.find(x=>x.id===id);if(!c)return;SEL=id;LAST=c;
-  T('gVal',c.conf.toFixed(0));
-  const ga=$('#gArc');if(ga)ga.style.strokeDashoffset=465-465*cl01(c.conf/100);
-  const real=c.conf>=solvedTh()&&c.long>=longTh();
+  T('gVal',c.conf.toFixed(0));const ga=$('#gArc');if(ga)ga.style.strokeDashoffset=465-465*cl01(c.conf/100);
+  const real=c.readable&&c.conf>=solvedTh();
   const v=real?['ВЗЛОМАНО','var(--acid)']:c.long>=longTh()*.6?['ЧАСТИЧНО','var(--amber)']:['НЕ РАСКРЫТО','var(--err)'];
   H('gVerd',`<span class="chip" style="color:${v[1]};border-color:${v[1]}66">${v[0]}</span>`);
-  T('vMeth',c.name);
-  T('vKey',c.alpha?c.alpha.slice(0,24):(c.key.length<=6?c.key.join(','):fromIdx(c.key.slice(0,20),LANG)));
-  T('vLongCov',(c.long*100).toFixed(0)+'%');T('vWords',c.words);
-  T('vQ',n4(c.r4,LANG).toFixed(2));
-  H('vPt',segHTML(c.txt,LANG));
-  H('vChips',chipsHTML(c.list));
+  T('vMeth',c.name);T('vKey',c.alpha?c.alpha.slice(0,24):(c.key.length<=6?c.key.join(','):fromIdx(c.key.slice(0,20),LANG)));
+  T('vLongCov',(c.long*100).toFixed(0)+'%');T('vWords',c.words);T('vAware',((c.aware||0)*100).toFixed(0)+'%');
+  H('vPt',segHTML(c.txt,LANG));H('vChips',chipsHTML(c.list));
   T('vAlpha',c.alpha||(c.map?recoverKeyword(c.map,LANG).alpha:'—'));
-  T('vNum',numStr(c.txt,LANG,0).slice(0,880));
-  T('vSym',symStr(c.txt,$('#fgSym').value).slice(0,380));
+  T('vNum',numStr(c.txt,0).slice(0,880));T('vSym',symStr(c.txt,$('#fgSym').value).slice(0,380));
   renderCands();}
-function openDrawer(){const c=LAST;if(!c)return;
-  T('dTitle',c.name+' · '+c.conf.toFixed(1));
+function openDrawer(){const c=LAST;if(!c)return;T('dTitle',c.name+' · '+c.conf.toFixed(1));
   H('dKv',`<dt>Метод</dt><dd>${esc(MB[c.meth].n)}</dd><dt>Ключ</dt><dd>${esc(c.alpha||c.key.join(','))}</dd>
    <dt>Язык</dt><dd>${LANG===1?'Русский (32)':'English (26)'}</dd><dt>Слой</dt><dd>${c.layer}</dd>
-   <dt>Длинные слова</dt><dd>${(c.long*100).toFixed(1)}% букв</dd><dt>Квадрограммы</dt><dd>${c.r4.toFixed(3)}</dd>
-   <dt>Словарный вес</dt><dd>${c.w.toFixed(3)} (эталон ${MD.wref[LANG].toFixed(3)})</dd>`);
-  H('dPt',segHTML(c.txt,LANG));
-  H('dChips',chipsHTML(c.list));
-  T('dAlpha',c.alpha||(c.map?recoverKeyword(c.map,LANG).alpha:'—'));
-  T('dNum',numStr(c.txt,LANG,0));
+   <dt>Длинные слова</dt><dd>${(c.long*100).toFixed(1)}% букв</dd><dt>Осознанность</dt><dd>${((c.aware||0)*100).toFixed(0)}%</dd>
+   <dt>Квадрограммы</dt><dd>${c.r4.toFixed(3)}</dd><dt>Словарный вес</dt><dd>${c.w.toFixed(3)} / ${MD.wref[LANG].toFixed(3)}</dd>`);
+  H('dPt',segHTML(c.txt,LANG));H('dChips',chipsHTML(c.list));
+  T('dAlpha',c.alpha||(c.map?recoverKeyword(c.map,LANG).alpha:'—'));T('dNum',numStr(c.txt,0));
   CL('drawer','on',true);CL('scrim','on',true);}
 function closeDrawer(){CL('drawer','on',false);CL('scrim','on',false);}
-/* ===== КУЗНИЦА / ЛАБОРАТОРИЯ ===== */
 const FORGE=[['none','Без слоя','—'],['keysub','Ключевая замена','KEYWORD'],['caesar','Цезарь','13'],['affine','Аффинный','5,8'],
- ['atbash','Атбаш','—'],['sub','Случайная замена','—'],['vig','Виженер','CRYPTO'],['beau','Бофор','SHADOW'],
- ['varb','Вариант Бофор','LANTERN'],['porta','Porta','LANTERN'],['gron','Гронсфельд','31415'],
- ['prog','Прогрессивный','KEY'],['trit','Тритемиус','—'],['akp','Автоключ ОТ','KEY'],['akc','Автоключ ШТ','KEY'],
- ['hill','Hill 2×2','3,3,2,5'],['rail','Забор','5'],['scyt','Скитала','7'],['col','Колонная','3,1,4,2,5'],
- ['mysz','Мышковский','2,1,2,3,1'],['route','Маршрут','6'],['playfair','Playfair','MONARCHY'],
- ['bifid','Bifid','MONARCHY|5'],['polybius','Polybius','MONARCHY'],['adfgx','ADFGX','MONARCHY'],
- ['adfgvx','ADFGVX','MONARCHY'],['bacon','Бекон','—'],['xor','XOR','9']];
-function apply(kind,text,key,l,dir){
-  if(kind==='none')return String(text);
+['atbash','Атбаш','—'],['sub','Случайная замена','—'],['vig','Виженер','CRYPTO'],['beau','Бофор','SHADOW'],
+['varb','Вариант Бофор','LANTERN'],['porta','Porta','LANTERN'],['gron','Гронсфельд','31415'],['prog','Прогрессивный','KEY'],
+['trit','Тритемиус','—'],['akp','Автоключ ОТ','KEY'],['akc','Автоключ ШТ','KEY'],['hill','Hill 2×2','3,3,2,5'],
+['rail','Забор','5'],['scyt','Скитала','7'],['col','Колонная','3,1,4,2,5'],['mysz','Мышковский','2,1,2,3,1'],
+['route','Маршрут','6'],['playfair','Playfair','MONARCHY'],['bifid','Bifid','MONARCHY|5'],['polybius','Polybius','MONARCHY'],
+['adfgx','ADFGX','MONARCHY'],['adfgvx','ADFGVX','MONARCHY'],['bacon','Бекон','—'],['xor','XOR','9']];
+function apply(kind,text,key,l,dir){if(kind==='none')return String(text);
   const N=NN(l),a=toIdx(text,l),kn=String(key).split(/[,\s|]+/).map(Number),kw=String(key).split('|')[0];
   switch(kind){
     case 'keysub':{const m=keyAlphabet(kw,l);return fromIdx(dir?decSub(a,m):encSub(a,m),l);}
@@ -1851,8 +1898,7 @@ function apply(kind,text,key,l,dir){
     case 'beau':return fromIdx(poly(a,toIdx(kw,l),1,dir,N,1),l);
     case 'varb':return fromIdx(poly(a,toIdx(kw,l),2,dir,N,1),l);
     case 'porta':return fromIdx(poly(a,toIdx(kw,l),3,dir,N,1),l);
-    case 'gron':{const k=String(key).replace(/\D/g,'').split('').map(Number);
-      return fromIdx(poly(a,k.length?k:[3,1,4],6,dir,N,1),l);}
+    case 'gron':{const k=String(key).replace(/\D/g,'').split('').map(Number);return fromIdx(poly(a,k.length?k:[3,1,4],6,dir,N,1),l);}
     case 'prog':return fromIdx(poly(a,toIdx(kw,l),7,dir,N,kn[1]||1),l);
     case 'trit':return fromIdx(poly(a,[0],8,dir,N,1),l);
     case 'akp':return fromIdx(poly(a,toIdx(kw,l),4,dir,N,1),l);
@@ -1871,89 +1917,58 @@ function apply(kind,text,key,l,dir){
     case 'adfgx':{const sq=makeSquare(kw,5);return dir?fracDec(text,sq,A5):fracEnc(text,sq,A5);}
     case 'adfgvx':{const sq=makeSquare(kw,6);return dir?fracDec(text,sq,A6):fracEnc(text,sq,A6);}
     case 'bacon':return dir?baconDec(text):baconEnc(text);
-    case 'xor':return fromIdx(a.map(c=>(c^(kn[0]||9))%N),l);
-  }
+    case 'xor':return fromIdx(a.map(c=>(c^(kn[0]||9))%N),l);}
   return null;}
-function forge(){
-  if(!W)return;
-  const pt=$('#fgPt').value,l=/[а-яёА-ЯЁ]/.test(pt)?1:0;
-  const k1=$('#fgMeth').value,key1=$('#fgKey').value;
-  const k2=$('#fgMeth2').value,key2=$('#fgKey2').value;
-  let ct=apply(k1,pt,key1,l,0);
-  if(ct===null){toast('Необратимый ключ первого слоя');return;}
-  if(k2!=='none'){const c2=apply(k2,ct,key2,l,0);
-    if(c2===null){toast('Необратимый ключ второго слоя');return;}ct=c2;}
-  const idx=toIdx(ct,l),out=$('#fgOut').value,sep=$('#fgSep').value;
-  let text;
-  if(out==='letters')text=ct;
-  else if(out==='sym')text=symStr(idx,$('#fgSym').value);
+function forge(){if(!W)return;const pt=$('#fgPt').value,l=/[а-яёА-ЯЁ]/.test(pt)?1:0;
+  const k1=$('#fgMeth').value,key1=$('#fgKey').value,k2=$('#fgMeth2').value,key2=$('#fgKey2').value;
+  let ct=apply(k1,pt,key1,l,0);if(ct===null){toast('Необратимый ключ первого слоя');return;}
+  if(k2!=='none'){const c2=apply(k2,ct,key2,l,0);if(c2===null){toast('Необратимый ключ второго слоя');return;}ct=c2;}
+  const idx=toIdx(ct,l),out=$('#fgOut').value,sep=$('#fgSep').value;let text;
+  if(out==='letters')text=ct;else if(out==='sym')text=symStr(idx,$('#fgSym').value);
   else text=idx.map(v=>out==='num'?v+1:v).join(sep===''?'':sep);
   T('fgBox',text||'—');
-  let back=k2!=='none'?apply(k2,ct,key2,l,1):ct;
-  if(back!==null)back=apply(k1,back,key1,l,1);
+  let back=k2!=='none'?apply(k2,ct,key2,l,1):ct;if(back!==null)back=apply(k1,back,key1,l,1);
   const ok=back!==null&&cleanS(back).startsWith(cleanS(pt).slice(0,Math.min(16,cleanS(pt).length)));
   T('fgIdent','тождество: '+(ok?'✓ enc↔dec':'≈'));
   const fi=$('#fgIdent');if(fi)fi.className='badge'+(ok?'':' bad');
   const A=ab(l),sy=Array.from($('#fgSym').value);
   H('fgMap',A.split('').map((c,i)=>`<div class="symcell" title="${c} = ${i+1}">${esc(sy[i%sy.length]||'?')}<b>${i+1}</b></div>`).join(''));
   beep(540,.06,'triangle',.04);}
-function labRun(){
-  if(!W)return;
+function labRun(){if(!W)return;
   const kind=$('#labMeth').value,dir=parseInt($('#labDir').value),key=$('#labKey').value,input=$('#labIn').value;
-  const l=/[а-яёА-ЯЁ]/.test(input)?1:LANG;
-  if(!input.trim()){toast('Пустой вход');return;}
+  const l=/[а-яёА-ЯЁ]/.test(input)?1:LANG;if(!input.trim()){toast('Пустой вход');return;}
   const out=apply(kind,input,key,l,dir),lo=$('#labOut');
   if(out===null){if(lo)lo.value='НЕОБРАТИМЫЙ КЛЮЧ';H('labHi','—');return;}
   const idx=toIdx(out,l),fmt=$('#labFmt').value;
-  if(lo){
-    if(fmt==='num')lo.value=numStr(idx,l,0);
-    else if(fmt==='zero')lo.value=numStr(idx,l,1);
+  if(lo){if(fmt==='num')lo.value=numStr(idx,0);else if(fmt==='zero')lo.value=numStr(idx,1);
     else if(fmt==='sym')lo.value=symStr(idx,$('#fgSym').value);
-    else if(fmt==='hex')lo.value=idx.map(v=>v.toString(16).padStart(2,'0')).join(' ');
-    else lo.value=out;}
+    else if(fmt==='hex')lo.value=idx.map(v=>v.toString(16).padStart(2,'0')).join(' ');else lo.value=out;}
   H('labHi',segHTML(idx,l));
   const back=apply(kind,out,key,l,1-dir);
   const id=back!==null&&cleanS(back).startsWith(cleanS(input).slice(0,Math.min(12,cleanS(input).length)));
-  T('labIdent','тождество: '+(id?'✓':'≈'));
-  const li=$('#labIdent');if(li)li.className='badge'+(id?'':' bad');
+  T('labIdent','тождество: '+(id?'✓':'≈'));const li=$('#labIdent');if(li)li.className='badge'+(id?'':' bad');
   beep(600,.05,'sine',.035);}
-/* ===== ПРИМЕРЫ ===== */
 const S_EN="THEQUICKBROWNFOXJUMPSOVERTHELAZYDOGANDTHENRUNSBACKHOMEBEFORENIGHTFALLSTHECITYISQUIETANDTHESTATIONLIGHTSTURNFROMGREENTOREDWHILEWEWAITFORTHELASTTRAIN";
 const S_RU="СЪЕШЬЖЕЕЩЕЭТИХМЯГКИХФРАНЦУЗСКИХБУЛОКДАВЫПЕЙЧАЮИПОТОММЫПОЙДЕМНАСТАНЦИЮПЕРЕДОТХОДОМПОСЛЕДНЕГОПОЕЗДАВГОРОД";
 const SYM='♠♥♦♣♪♫☼►◄↕‼¶§▬↨↑↓→←∟↔▲▼●○■□';
-function loadEx(k){
-  if(!W)return;
-  let txt='',l=0,mode=3;const sq=makeSquare('MONARCHY',5);
-  const g=s=>symStr(toIdx(s,0),SYM);
-  const A=(m,t,key)=>apply(m,t,key,0,0);
-  if(k==='keysub')txt=A('keysub',S_EN,'KEYWORD');
-  else if(k==='caesar')txt=A('caesar',S_EN,'13');
-  else if(k==='affine')txt=A('affine',S_EN,'5,8');
-  else if(k==='atbash')txt=A('atbash',S_EN,'');
-  else if(k==='sub')txt=A('sub',S_EN,'');
-  else if(k==='vig')txt=A('vig',S_EN,'CRYPTO');
-  else if(k==='beau')txt=A('beau',S_EN,'SHADOW');
-  else if(k==='varb')txt=A('varb',S_EN,'LANTERN');
-  else if(k==='porta')txt=A('porta',S_EN,'LANTERN');
-  else if(k==='gron')txt=A('gron',S_EN,'31415');
-  else if(k==='prog')txt=A('prog',S_EN,'KEY');
-  else if(k==='trit')txt=A('trit',S_EN,'');
-  else if(k==='akp')txt=A('akp',S_EN,'KEY');
-  else if(k==='akc')txt=A('akc',S_EN,'KEY');
-  else if(k==='hill')txt=A('hill',S_EN,'3,3,2,5');
-  else if(k==='rail')txt=A('rail',S_EN,'5');
-  else if(k==='scyt')txt=A('scyt',S_EN,'7');
-  else if(k==='col')txt=A('col',S_EN,'3,1,4,2,5');
-  else if(k==='mysz')txt=A('mysz',S_EN,'2,1,2,3,1');
-  else if(k==='route')txt=A('route',S_EN,'6');
-  else if(k==='playfair')txt=pfEnc(S_EN,sq);
-  else if(k==='bifid')txt=bifid(S_EN,sq,5,1);
+function loadEx(k){if(!W)return;let txt='',l=0,mode=3;const sq=makeSquare('MONARCHY',5);
+  const g=s=>symStr(toIdx(s,0),SYM),A=(m,t,key)=>apply(m,t,key,0,0);
+  if(k==='keysub')txt=A('keysub',S_EN,'KEYWORD');else if(k==='caesar')txt=A('caesar',S_EN,'13');
+  else if(k==='affine')txt=A('affine',S_EN,'5,8');else if(k==='atbash')txt=A('atbash',S_EN,'');
+  else if(k==='sub')txt=A('sub',S_EN,'');else if(k==='vig')txt=A('vig',S_EN,'CRYPTO');
+  else if(k==='beau')txt=A('beau',S_EN,'SHADOW');else if(k==='varb')txt=A('varb',S_EN,'LANTERN');
+  else if(k==='porta')txt=A('porta',S_EN,'LANTERN');else if(k==='gron')txt=A('gron',S_EN,'31415');
+  else if(k==='prog')txt=A('prog',S_EN,'KEY');else if(k==='trit')txt=A('trit',S_EN,'');
+  else if(k==='akp')txt=A('akp',S_EN,'KEY');else if(k==='akc')txt=A('akc',S_EN,'KEY');
+  else if(k==='hill')txt=A('hill',S_EN,'3,3,2,5');else if(k==='rail')txt=A('rail',S_EN,'5');
+  else if(k==='scyt')txt=A('scyt',S_EN,'7');else if(k==='col')txt=A('col',S_EN,'3,1,4,2,5');
+  else if(k==='mysz')txt=A('mysz',S_EN,'2,1,2,3,1');else if(k==='route')txt=A('route',S_EN,'6');
+  else if(k==='playfair')txt=pfEnc(S_EN,sq);else if(k==='bifid')txt=bifid(S_EN,sq,5,1);
   else if(k==='polybius'){txt=fracEnc(S_EN,sq,'12345').split('').join(' ');mode=1;}
   else if(k==='adfgx')txt=fracEnc(S_EN,sq,A5);
   else if(k==='adfgvx')txt=fracEnc(S_EN,makeSquare('MONARCHY',6),A6);
   else if(k==='bacon')txt=baconEnc(S_EN.slice(0,44));
-  else if(k==='xor')txt=A('xor',S_EN,'9');
-  else if(k==='gkey'){txt=g(A('keysub',S_EN,'KEYWORD'));mode=2;}
+  else if(k==='xor')txt=A('xor',S_EN,'9');else if(k==='gkey'){txt=g(A('keysub',S_EN,'KEYWORD'));mode=2;}
   else if(k==='nkey'){txt=toIdx(A('keysub',S_EN,'KEYWORD'),0).map(v=>v+1).join('-');mode=1;}
   else if(k==='ghill'){txt=g(A('hill',S_EN,'3,3,2,5'));mode=2;}
   else if(k==='subcol')txt=A('col',A('keysub',S_EN,'KEYWORD'),'3,1,4,2,5');
@@ -1963,9 +1978,7 @@ function loadEx(k){
   else txt=A('col',A('vig',S_EN,'SHADOW'),'3,1,4,2');
   $('#ct').value=txt;$('#selLang').value=l;$('#selMode').value=mode;
   analyze();log('Пример',k+' · '+txt.length+' символов · '+(EV?EV.cls:'—'),'info');}
-/* ===== SELF-TEST ===== */
-function selfTest(){
-  const R=[],add=(n,ok,note)=>R.push({name:n,ok:!!ok,note:note||''});
+function selfTest(){const R=[],add=(n,ok,note)=>R.push({name:n,ok:!!ok,note:note||''});
   const n=48;stSet(3,26);
   const src=[];for(let i=0;i<n;i++)src.push((i*7)%26);wr(M.SEG,src);
   const rt=()=>cw('eqbuf',M.SEG,M.T2,n)===1;
@@ -2043,7 +2056,7 @@ function selfTest(){
   add('Мусор получает < 15 баллов',rc.conf<15,rc.conf.toFixed(1)+' · длинных '+(rc.long*100).toFixed(0)+'%');
   const shuf=ti.slice();for(let i=shuf.length-1;i>0;i--){const j=(i*7+3)%(i+1);const t=shuf[i];shuf[i]=shuf[j];shuf[j]=t;}
   const sc2=confOf(shuf,0);
-  add('Перемешанный (верные частоты) < 20',sc2.conf<20,sc2.conf.toFixed(1)+' · длинных '+(sc2.long*100).toFixed(0)+'%');
+  add('Перемешанный (верные частоты) < 20',sc2.conf<20,sc2.conf.toFixed(1)+' · осознанность '+(sc2.aware*100).toFixed(0)+'%');
   const sq=makeSquare('MONARCHY',5),sq6=makeSquare('MONARCHY',6);
   add('Playfair enc↔dec',cleanS(pfDec(pfEnc(REF[0],sq),sq)).replace(/X/g,'').startsWith(REFJ.slice(0,12)),'I/J объединены');
   const bfe=bifid(REF[0],sq,5,1),bfd=bifid(bfe,sq,5,-1,REFJ.length);
@@ -2069,7 +2082,8 @@ function selfTest(){
   add('Hill решён',hr&&hr.conf>60,hr?hr.conf.toFixed(1):'—');
   const pr=run(jobPoly(toIdx(apply('vig',S_EN,'CRYPTO',0,0),0),0));
   add('Виженер решён',pr&&pr.conf>60,pr?pr.conf.toFixed(1):'—');
-  const gk=toIdx(symStr(kct,SYM),0);const gr=run(jobSub(gk,0));
+  /* ИСПРАВЛЕНО: глифы парсятся через parseGlyphs (частотный тракт), а не toIdx */
+  const gk=parseGlyphs(symStr(kct,SYM),26,0).vals;const gr=run(jobSub(gk,0));
   add('Глифы+замена вскрываются',gr&&gr.conf>60,gr?gr.conf.toFixed(1)+' · длинных '+(gr.long*100).toFixed(0)+'%':'—');
   add('Словарь обучен',MD.list[0].length>400,MD.list[0].length+' слов');
   add('Квадрограммная таблица',MD.nq[0]>3000,MD.nq[0]+' ненулевых');
@@ -2100,12 +2114,11 @@ function honesty(kind){
   const w=c.list.filter(x=>x.L>=4).map(x=>x.t).slice(0,8).join(' ')||'нет длинных слов';
   H('honestOut',`<b style="color:var(--phos)">${label}</b><br>
    уверенность <b style="color:${c.conf>70?'var(--acid)':'var(--err)'}">${c.conf.toFixed(1)}</b> ·
-   длинные слова <b>${(c.long*100).toFixed(0)}%</b> · вес ${c.w.toFixed(3)} / эталон ${MD.wref[0].toFixed(3)}<br>
-   <span class="mut"> verdict: ${c.conf>=solvedTh()&&c.long>=longTh()?'РАСКРЫТО':'НЕ РАСКРЫТО'} · ${esc(w)}</span>`);
+   длинные слова <b>${(c.long*100).toFixed(0)}%</b> · осознанность <b>${(c.aware*100).toFixed(0)}%</b><br>
+   <span class="mut">verdict: ${c.readable&&c.conf>=solvedTh()?'РАСКРЫТО':'НЕ РАСКРЫТО'} · ${esc(w)}</span>`);
   beep(c.conf>70?880:300,.08,'triangle',.04);}
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast('Буфер недоступен'));else toast('Буфер недоступен');}
 function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
-/* ===== BIND ===== */
 function bind(){
   const opts=FORGE.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
   H('fgMeth',opts);H('fgMeth2',opts);H('labMeth',opts);
@@ -2148,7 +2161,7 @@ function bind(){
     layers:LAYERS.map(L=>({depth:L.depth,method:L.method,conf:+L.conf.toFixed(2),long:+L.long.toFixed(3),nextClass:L.nextClass})),
     solveMs:(SOLVE_MS||SPENT).toFixed(0),evaluations:MD.evals,wasmCalls:calls,
     methods:Object.entries(MSTAT).map(([k,v])=>({method:MB[k].n,score:+v.toFixed(2)})),
-    candidates:CANDS.map(c=>({method:c.name,conf:+c.conf.toFixed(2),longWords:+c.long.toFixed(3),words:c.list.map(w=>w.t),layer:c.layer,alphabet:c.alpha,text:fromIdx(c.txt,LANG)}))},null,2)],{type:'application/json'}),'cipherlab-report.json');toast('Отчёт выгружен');};
+    candidates:CANDS.map(c=>({method:c.name,conf:+c.conf.toFixed(2),longWords:+c.long.toFixed(3),aware:+(c.aware||0).toFixed(3),words:c.list.map(w=>w.t),layer:c.layer,alphabet:c.alpha,text:fromIdx(c.txt,LANG)}))},null,2)],{type:'application/json'}),'cipherlab-report.json');toast('Отчёт выгружен');};
   $('#fFam').onchange=renderCands;$('#fSort').onchange=renderCands;$('#fSearch').oninput=renderCands;
   $('#copyPt').onclick=()=>copy(LAST?fromIdx(LAST.txt,LANG):'');
   $('#dClose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
@@ -2221,7 +2234,6 @@ function bind(){
     const id=en.target.id;$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}}),{threshold:.04});
   $$('section').forEach(s=>io.observe(s));
   window.addEventListener('resize',()=>{if(EV){drawFreq();drawCols();}drawTrace();});}
-/* ===== BOOT ===== */
 function boot(){
   try{
     step('проверка base64','');
@@ -2259,12 +2271,12 @@ function boot(){
     T('kMem',(MEM.buffer.byteLength/1048576).toFixed(2));T('kLex',M.LEX.toLocaleString('ru-RU'));
     T('sTest',p+'/'+R.length);T('testTag',p+'/'+R.length);
     T('coreTag','активно · wasm32 · '+EX.length+' экспортов');
-    T('calibNote','Уверенность = вес квадрограмм × калиброванная языковая оценка + остальное × словарные улики с весом (L−2)^1.5. Эталон слов '+MD.wref[0].toFixed(3)+'. «Раскрыто» требует найденных длинных слов, а не только балла.');
+    T('calibNote','Уверенность = вес квадрограмм × калиброванная языковая оценка + остальное × словарные улики с весом (L−2)^1.5. Осознанность по триграммам отсекает перемешанный текст. Эталон слов '+MD.wref[0].toFixed(3)+'. «Раскрыто» требует найденных длинных слов И языкового профиля, а не только балла.');
     H('lexView',[...MD.list[0],...MD.list[1]].slice(0,480).map(x=>'<b>'+esc(x)+'</b>').join(' · ')+' …');
     renderMethods();renderStages();renderLayers();drawTrace();
     T('pill','ядро '+(BYTES.length/1024).toFixed(1)+' КБ · '+EX.length+' эксп.');
     const pl=$('#pill');if(pl)pl.className='pill ok';
-    bootState('ok','Ядро работает — '+EX.length+' экспортов, '+trained+' слов, честная оценка по длинным словам');
+    bootState('ok','Ядро работает — '+EX.length+' экспортов, '+trained+' слов, честная оценка по длинным словам и осознанности');
     log('WASM','base64 → '+BYTES.length+' Б → Instance '+initMs.toFixed(1)+' мс · '+EX.length+' экспортов','ok');
     log('Модель',trained+' слов · '+MD.nq[0]+' 4-грамм · эталон словарных улик '+MD.wref[0].toFixed(3),'ok');
     log('Self-test',p+'/'+R.length,p>=R.length-2?'ok':'warn');
